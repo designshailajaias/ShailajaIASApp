@@ -6,6 +6,10 @@ export interface IQuestion {
     correctIndex: number;
     explanation: string;
     subject?: string;
+    sectionIndex?: number;
+    questionHi?: string;
+    optionsHi?: string[];
+    explanationHi?: string;
 }
 
 export interface IQuiz extends Document {
@@ -42,6 +46,19 @@ const QuestionSchema = new Schema<IQuestion>(
         subject: {
             type: String,
             trim: true,
+        },
+        sectionIndex: {
+            type: Number,
+            default: 0,
+        },
+        questionHi: {
+            type: String,
+        },
+        optionsHi: [{
+            type: String,
+        }],
+        explanationHi: {
+            type: String,
         },
     },
     { _id: false }

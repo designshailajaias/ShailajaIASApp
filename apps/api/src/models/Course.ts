@@ -14,15 +14,59 @@ export interface IFaqItem {
     answer: string;
 }
 
+export interface IStudyBlock {
+    blockId: string;
+    type: 'paragraph' | 'heading3' | 'list' | 'ordered_list' | 'box' | 'grid2' | 'html';
+    htmlEn: string;
+    htmlHi?: string;
+    boxLabel?: string;
+}
+
+export interface IStudySection {
+    sectionId: string;
+    timestampSeconds: number;
+    shortTitleEn: string;
+    shortTitleHi?: string;
+    titleEn: string;
+    titleHi?: string;
+    blocks: IStudyBlock[];
+    summaryBullets?: string[];
+    recallPrompts?: string[];
+}
+
+export interface IPyqItem {
+    id: string;
+    sectionIndex: number;
+    year: string;
+    question: string;
+    outline: string[];
+}
+
+export interface IFlashcardItem {
+    id: string;
+    sectionIndex: number;
+    front: string;
+    back: string;
+}
+
 export interface IVideoItem {
     _id?: Types.ObjectId;
     title: string;
     description?: string;
     videoProvider: VideoProvider;
     videoUrl: string;
+    durationSeconds?: number;
     // Notes section
     notesText?: string;
     pdfFiles: IPdfFile[];
+    // Study Mode rich content
+    introHtmlEn?: string;
+    introHtmlHi?: string;
+    chapterKickEn?: string;
+    chapterKickHi?: string;
+    studySections?: IStudySection[];
+    pyqs?: IPyqItem[];
+    flashcards?: IFlashcardItem[];
     // Prelims Practice section
     prelimsQuizId?: Types.ObjectId;
     prelimsDiscussionVideoUrl?: string;
@@ -146,6 +190,57 @@ const FaqItemSchema = new Schema<IFaqItem>(
     { _id: false }
 );
 
+const StudyBlockSchema = new Schema<IStudyBlock>(
+    {
+        blockId: { type: String, required: true, trim: true },
+        type: {
+            type: String,
+            enum: ['paragraph', 'heading3', 'list', 'ordered_list', 'box', 'grid2', 'html'],
+            default: 'paragraph',
+        },
+        htmlEn: { type: String, default: '' },
+        htmlHi: { type: String, default: '' },
+        boxLabel: { type: String, trim: true },
+    },
+    { _id: false }
+);
+
+const StudySectionSchema = new Schema<IStudySection>(
+    {
+        sectionId: { type: String, required: true, trim: true },
+        timestampSeconds: { type: Number, default: 0 },
+        shortTitleEn: { type: String, default: '' },
+        shortTitleHi: { type: String, default: '' },
+        titleEn: { type: String, default: '' },
+        titleHi: { type: String, default: '' },
+        blocks: { type: [StudyBlockSchema], default: [] },
+        summaryBullets: { type: [String], default: [] },
+        recallPrompts: { type: [String], default: [] },
+    },
+    { _id: false }
+);
+
+const PyqItemSchema = new Schema<IPyqItem>(
+    {
+        id: { type: String, required: true },
+        sectionIndex: { type: Number, default: 0 },
+        year: { type: String, default: '' },
+        question: { type: String, default: '' },
+        outline: { type: [String], default: [] },
+    },
+    { _id: false }
+);
+
+const FlashcardItemSchema = new Schema<IFlashcardItem>(
+    {
+        id: { type: String, required: true },
+        sectionIndex: { type: Number, default: 0 },
+        front: { type: String, default: '' },
+        back: { type: String, default: '' },
+    },
+    { _id: false }
+);
+
 const VideoItemSchema = new Schema<IVideoItem>(
     {
         title: { type: String, default: 'Untitled Video', trim: true },
@@ -156,8 +251,16 @@ const VideoItemSchema = new Schema<IVideoItem>(
             default: 'youtube',
         },
         videoUrl: { type: String, default: '', trim: true },
+        durationSeconds: { type: Number, default: 0 },
         notesText: String,
         pdfFiles: { type: [PdfFileSchema], default: [] },
+        introHtmlEn: String,
+        introHtmlHi: String,
+        chapterKickEn: String,
+        chapterKickHi: String,
+        studySections: { type: [StudySectionSchema], default: [] },
+        pyqs: { type: [PyqItemSchema], default: [] },
+        flashcards: { type: [FlashcardItemSchema], default: [] },
         prelimsQuizId: {
             type: Schema.Types.ObjectId,
             ref: 'Quiz',

@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import mongoose from 'mongoose';
-import { CourseNode, TestSeries, MainsTestSeries } from '../models/index.js';
+import { CourseNode, TestSeries, MainsTestSeries, Quiz, MainsPracticeTest } from '../models/index.js';
+import { parseStudyExcelBuffer, parseStudyGoogleSheet } from '../services/study-sheet.service.js';
 
 // @desc    Get all root-level courses (tree structure)
 // @route   GET /api/courses
@@ -110,6 +111,9 @@ const sanitizeVideos = (videosList: any[]) => {
             mainsPracticeTestId: v.mainsPracticeTestId && String(v.mainsPracticeTestId).trim() !== '' && mongoose.Types.ObjectId.isValid(v.mainsPracticeTestId) ? v.mainsPracticeTestId : null,
             pdfFiles: Array.isArray(v.pdfFiles) ? v.pdfFiles.filter((p: any) => p && (p.title?.trim() || p.pdfUrl?.trim())) : [],
             faqs: Array.isArray(v.faqs) ? v.faqs.filter((f: any) => f && (f.question?.trim() || f.answer?.trim())) : [],
+            studySections: Array.isArray(v.studySections) ? v.studySections : [],
+            pyqs: Array.isArray(v.pyqs) ? v.pyqs : [],
+            flashcards: Array.isArray(v.flashcards) ? v.flashcards : [],
             isPracticeLocked: !!v.isPracticeLocked,
             isHelpLocked: !!v.isHelpLocked,
         };
@@ -506,5 +510,118 @@ export const getVideosCatalog = async (_req: Request, res: Response): Promise<vo
         res.status(500).json({ success: false, message: 'Server error' });
     }
 };
+
+// @desc    Import Study Mode chapter content from Excel workbook or Google Sheet URL
+// @route   POST /api/courses/:id/import-study-sheet
+// @access  Private/Admin
+export const importStudySheet = async (req: Request, res: Response): Promise<void> => {
+    try {
+        const course = await CourseNode.findById(req.params.id);
+        if (!course) {
+            res.status(404).json({ success: false, message: 'Course node not found' });
+            return;
+        }
+
+        const videoIndex = parseInt(req.body.videoIndex, 10) || 0;
+        const sheetUrl = req.body.sheetUrl as string | undefined;
+        const file = (req as Request & { file?: Express.Multer.File }).file;
+        const user = (req as Request & { user: { _id: string } }).user;
+
+        if (!file && !sheetUrl?.trim()) {
+            res.status(400).json({ success: false, message: 'Provide an Excel file (.xlsx) or a Google Sheet URL' });
+            return;
+        }
+
+        const parsed = file
+            ? parseStudyExcelBuffer(file.buffer)
+            : await parseStudyGoogleSheet(sheetUrl!.trim());
+
+        if (!Array.isArray(course.videos) || course.videos.length === 0) {
+            course.videos = [{
+                title: parsed.chapterTitle || course.title,
+                videoProvider: 'youtube',
+                videoUrl: parsed.videoUrl || '',
+                pdfFiles: [],
+                faqs: [],
+            }] as any;
+        }
+
+        const targetIdx = Math.min(Math.max(0, videoIndex), course.videos.length - 1);
+        const video = course.videos[targetIdx];
+
+        if (parsed.chapterTitle) video.title = parsed.chapterTitle;
+        if (parsed.videoUrl) video.videoUrl = parsed.videoUrl;
+        if (parsed.durationSeconds) video.durationSeconds = parsed.durationSeconds;
+        if (parsed.chapterKickEn) video.chapterKickEn = parsed.chapterKickEn;
+        if (parsed.chapterKickHi) video.chapterKickHi = parsed.chapterKickHi;
+        if (parsed.introHtmlEn) video.introHtmlEn = parsed.introHtmlEn;
+        if (parsed.introHtmlHi) video.introHtmlHi = parsed.introHtmlHi;
+        if (parsed.studySections.length > 0) video.studySections = parsed.studySections;
+        if (parsed.pyqs.length > 0) video.pyqs = parsed.pyqs;
+        if (parsed.flashcards.length > 0) video.flashcards = parsed.flashcards;
+
+        // Auto-create/update linked Prelims Quiz if MCQs tab had questions
+        if (parsed.mcqs.length > 0) {
+            const quizDoc = await Quiz.create({
+                date: new Date(),
+                title: `${video.title || course.title} · Prelims Practice`,
+                tags: ['prelims-practice', 'course-practice', 'study-mode'],
+                questions: parsed.mcqs.map((m) => ({
+                    question: m.question,
+                    options: m.options,
+                    correctIndex: m.correctIndex,
+                    explanation: m.explanation,
+                    subject: m.subject || course.title,
+                    sectionIndex: m.sectionIndex,
+                    questionHi: m.questionHi,
+                    optionsHi: m.optionsHi,
+                    explanationHi: m.explanationHi,
+                })),
+                createdBy: user._id,
+            });
+            video.prelimsQuizId = quizDoc._id;
+        }
+
+        // Auto-create/update linked Mains Practice Test if Mains tab had questions
+        if (parsed.mains.length > 0) {
+            const mptDoc = await MainsPracticeTest.create({
+                title: `${video.title || course.title} · Mains Practice`,
+                subjectCategory: 'General Studies',
+                questions: parsed.mains.map((mq) => ({
+                    questionText: mq.questionText,
+                    marks: mq.marks,
+                    wordLimit: mq.wordLimit,
+                    difficultyLevel: mq.difficultyLevel,
+                    modelAnswer: mq.modelAnswer,
+                    approach: mq.approach,
+                    topicTags: mq.topicTags || [],
+                    sectionIndex: mq.sectionIndex,
+                })),
+                isPublished: true,
+                createdBy: user._id,
+            });
+            video.mainsPracticeTestId = mptDoc._id;
+        }
+
+        await course.save();
+
+        res.json({
+            success: true,
+            data: course,
+            summary: {
+                sections: parsed.studySections.length,
+                mcqs: parsed.mcqs.length,
+                mains: parsed.mains.length,
+                pyqs: parsed.pyqs.length,
+                flashcards: parsed.flashcards.length,
+                warnings: parsed.warnings,
+            },
+        });
+    } catch (error) {
+        console.error('importStudySheet error:', error);
+        res.status(400).json({ success: false, message: (error as Error).message || 'Failed to import study sheet' });
+    }
+};
+
 
 

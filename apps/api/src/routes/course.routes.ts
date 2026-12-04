@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import multer from 'multer';
 import {
     getCourses,
     getCourse,
@@ -11,8 +12,11 @@ import {
     updateCourseTaskCards,
     getTestsCatalog,
     getVideosCatalog,
+    importStudySheet,
 } from '../controllers/course.controller.js';
 import { protect, adminOnly } from '../middlewares/auth.middleware.js';
+
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024 } });
 
 const router: ReturnType<typeof Router> = Router();
 
@@ -60,6 +64,11 @@ router.post('/', protect, adminOnly, createCourse);
 // @desc    Update lock switches for a course node
 // @access  Private/Admin
 router.put('/:id/lock-status', protect, adminOnly, updateLockStatus);
+
+// @route   POST /api/courses/:id/import-study-sheet
+// @desc    Import Study Mode chapter data from Excel or Google Sheet
+// @access  Private/Admin
+router.post('/:id/import-study-sheet', protect, adminOnly, upload.single('file'), importStudySheet);
 
 // @route   PUT /api/courses/:id
 // @desc    Update course node

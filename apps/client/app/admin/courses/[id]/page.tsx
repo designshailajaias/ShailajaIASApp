@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useAuth } from '../../AuthContext';
+import StudyModeEditor from '@/components/admin/StudyModeEditor';
+import type { VideoItem as SharedVideoItem } from '@/components/study-mode/types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 
@@ -43,6 +45,17 @@ interface VideoItem {
     // Help & FAQ
     helpContactInfo?: string;
     faqs: FaqItem[];
+    // Study Mode Content
+    durationSeconds?: number;
+    introHtmlEn?: string;
+    introHtmlHi?: string;
+    chapterKickEn?: string;
+    chapterKickHi?: string;
+    studySections?: SharedVideoItem['studySections'];
+    pyqs?: SharedVideoItem['pyqs'];
+    flashcards?: SharedVideoItem['flashcards'];
+    isPracticeLocked?: boolean;
+    isHelpLocked?: boolean;
 }
 
 interface CourseNode {
@@ -940,6 +953,22 @@ export default function CourseBuilderPage() {
                                                 )}
                                             </div>
                                         </div>
+
+                                        {/* ─── SECTION: STUDY MODE CONTENT (SECTIONS, BLOCKS, SUMMARY, RECALL, PYQ, CARDS) ─── */}
+                                        {selectedNode && (
+                                            <StudyModeEditor
+                                                nodeId={selectedNode._id}
+                                                videoIndex={selectedVideoIndex}
+                                                video={currentVid as SharedVideoItem}
+                                                token={token}
+                                                onUpdateField={updateCurrentVideoField}
+                                                onImportedReload={() => {
+                                                    fetchCourseTree();
+                                                    fetchAvailableQuizzes();
+                                                    fetchAvailableMpt();
+                                                }}
+                                            />
+                                        )}
 
                                         {/* ─── SECTION: PRELIMS PRACTICE ─────────────────────────────── */}
                                         <div className="p-4 rounded-xl border border-gray-200 bg-slate-50/70 space-y-3">

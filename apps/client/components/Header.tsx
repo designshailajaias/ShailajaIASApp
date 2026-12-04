@@ -10,8 +10,13 @@ export default function Header() {
     const router = useRouter();
     const { isLoggedIn, user } = useStudentAuth();
 
-    // Don't show on admin or mentor pages
-    if (pathname?.startsWith('/admin') || pathname === '/mentor' || pathname?.startsWith('/mentor/')) return null;
+    // Don't show on admin, mentor, or full-screen course Study Mode pages
+    if (
+        pathname?.startsWith('/admin') ||
+        pathname === '/mentor' ||
+        pathname?.startsWith('/mentor/') ||
+        (pathname?.startsWith('/courses/') && pathname !== '/courses')
+    ) return null;
 
 
     return (

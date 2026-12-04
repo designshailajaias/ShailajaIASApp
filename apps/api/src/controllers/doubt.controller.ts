@@ -10,6 +10,11 @@ import { Doubt, User } from '../models/index.js';
 export const createDoubt = async (req: AuthRequest, res: Response): Promise<void> => {
     try {
         const {
+            type,
+            courseId,
+            chapterId,
+            sectionTitle,
+            videoTimestamp,
             testSeries,
             testSeriesUniqueId,
             testItemTitle,
@@ -33,6 +38,11 @@ export const createDoubt = async (req: AuthRequest, res: Response): Promise<void
 
         const doubt = new Doubt({
             student: req.user?._id,
+            type: type === 'error_report' ? 'error_report' : 'doubt',
+            courseId: courseId || undefined,
+            chapterId: chapterId || undefined,
+            sectionTitle: sectionTitle || undefined,
+            videoTimestamp: typeof videoTimestamp === 'number' ? videoTimestamp : undefined,
             testSeries: testSeries || undefined,
             testSeriesUniqueId: testSeriesUniqueId || undefined,
             testItemTitle: testItemTitle || undefined,

@@ -33,6 +33,7 @@ import {
   masterTagRoutes,
   taskCardSetRoutes,
   taskCardGroupRoutes,
+  studyAnnotationRoutes,
 } from "./routes/index.js";
 
 
@@ -117,6 +118,7 @@ app.use('/api/mentor-portal', mentorPortalRoutes);
 app.use('/api/master-tags', masterTagRoutes);
 app.use('/api/task-card-sets', taskCardSetRoutes);
 app.use('/api/task-card-groups', taskCardGroupRoutes);
+app.use('/api/study-annotations', studyAnnotationRoutes);
 
 
 // 404 handler

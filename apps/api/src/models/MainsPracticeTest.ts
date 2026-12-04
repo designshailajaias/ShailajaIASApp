@@ -8,6 +8,7 @@ export interface IMainsQuestionItem {
     modelAnswer: string;
     approach?: string;
     topicTags?: string[];
+    sectionIndex?: number;
 }
 
 export interface IMainsPracticeTest extends Document {
@@ -54,6 +55,10 @@ const MainsQuestionItemSchema = new Schema<IMainsQuestionItem>(
         topicTags: {
             type: [String],
             default: [],
+        },
+        sectionIndex: {
+            type: Number,
+            default: 0,
         },
     },
     { _id: true }

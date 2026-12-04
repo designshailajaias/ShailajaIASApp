@@ -27,4 +27,5 @@ export { default as mentorPortalRoutes } from './mentorPortal.routes.js';
 export { default as masterTagRoutes } from './masterTag.routes.js';
 export { default as taskCardSetRoutes } from './taskCardSet.routes.js';
 export { default as taskCardGroupRoutes } from './taskCardGroup.routes.js';
+export { default as studyAnnotationRoutes } from './studyAnnotation.routes.js';
 

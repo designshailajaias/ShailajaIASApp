@@ -59,8 +59,15 @@ export default function Breadcrumbs() {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }, [pathname]);
 
-    // Don't show on landing page, admin pages, or mentor pages
-    if (!pathname || pathname === '/' || pathname.startsWith('/admin') || pathname === '/mentor' || pathname.startsWith('/mentor/')) return null;
+    // Don't show on landing page, admin pages, mentor pages, or full-screen Study Mode
+    if (
+        !pathname ||
+        pathname === '/' ||
+        pathname.startsWith('/admin') ||
+        pathname === '/mentor' ||
+        pathname.startsWith('/mentor/') ||
+        (pathname.startsWith('/courses/') && pathname !== '/courses')
+    ) return null;
 
     const segments = pathname.split('/').filter(Boolean);
 

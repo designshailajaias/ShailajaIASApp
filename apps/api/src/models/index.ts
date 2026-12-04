@@ -28,4 +28,12 @@ export { MentorNote, type IMentorNote, type IMentorSessionNote } from './MentorN
 export { MentorshipRequest, type IMentorshipRequest, type MentorshipRequestType, type MentorshipRequestStatus } from './MentorshipRequest.js';
 export { TaskCardSet, type ITaskCardSet, type ITaskCard } from './TaskCardSet.js';
 export { TaskCardGroup, type ITaskCardGroup, type IGroupSetItem } from './TaskCardGroup.js';
+export {
+    StudyAnnotation,
+    type IStudyAnnotation,
+    type IHighlightAnnotation,
+    type IInlineNoteAnnotation,
+    type ITextBoxAnnotation,
+    type IInkStrokeAnnotation,
+} from './StudyAnnotation.js';
 

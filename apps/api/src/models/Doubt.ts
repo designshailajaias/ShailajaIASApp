@@ -10,6 +10,11 @@ export interface IDoubtMessage {
 
 export interface IDoubt extends Document {
     student: Types.ObjectId;
+    type?: 'doubt' | 'error_report';
+    courseId?: Types.ObjectId;
+    chapterId?: Types.ObjectId;
+    sectionTitle?: string;
+    videoTimestamp?: number;
     testSeries?: Types.ObjectId;
     testSeriesUniqueId?: string;
     testItemTitle?: string;
@@ -62,6 +67,31 @@ const DoubtSchema = new Schema<IDoubt>(
             ref: 'User',
             required: true,
             index: true,
+        },
+        type: {
+            type: String,
+            enum: ['doubt', 'error_report'],
+            default: 'doubt',
+            index: true,
+        },
+        courseId: {
+            type: Schema.Types.ObjectId,
+            ref: 'CourseNode',
+            required: false,
+        },
+        chapterId: {
+            type: Schema.Types.ObjectId,
+            ref: 'CourseNode',
+            required: false,
+        },
+        sectionTitle: {
+            type: String,
+            required: false,
+            trim: true,
+        },
+        videoTimestamp: {
+            type: Number,
+            required: false,
         },
         testSeries: {
             type: Schema.Types.ObjectId,

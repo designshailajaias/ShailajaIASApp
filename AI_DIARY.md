@@ -1803,6 +1803,35 @@ Admin creates content
      - **CI/CD & Environment Specs**: Created `.github/workflows/deploy.yml` for automated linting, typechecking, and ECR deployment, along with `.env.example` templates for both API and Client.
      - **Full Plan Document**: Documented in `cloud_migration_plan.md`.
 
+### Session: 2026-12-04 — Course Module Upgrade to Study Mode (Phase 1: Rigid 760px Notes, Pen/Annotations, YouTube Sync & Admin CMS/Importer)
+- **Who:** AI (Antigravity)
+- **Goal:** Replace the Course player (`/courses/[id]`) with the **Study Mode** experience (`brief.pdf`, `2_Tech-document_PDF-export.pdf`, `ShailajaIAS Study Mode · Demo (Copy).html`), reusing existing course content and delivering a 100% rigid responsive 760px book-page notes canvas with editable markings and device pen/stylus support.
+- **Backend Infrastructure (`apps/api`):**
+  1. **Extended Course Models (`Course.ts`, `Quiz.ts`, `MainsPracticeTest.ts`)**: Added Study Mode fields on `VideoItemSchema` (`introHtmlEn/Hi`, `chapterKickEn/Hi`, `durationSeconds`, `studySections[]` with permanent `blockId`s, `summaryBullets[]`, `recallPrompts[]`, `pyqs[]`, `flashcards[]`), plus `sectionIndex` & Hindi fields on `Quiz` and `MainsPracticeTest` questions for subchapter filtering.
+  2. **New `StudyAnnotation` Model & Routes (`/api/study-annotations`)**: Created `models/StudyAnnotation.ts`, `controllers/studyAnnotation.controller.ts`, and `routes/studyAnnotation.routes.ts` to persist per-student `highlights[]`, `inlineNotes[]`, `textBoxes[]`, `inkStrokes[]`, `recallProgress`, `flashcardProgress`, `mcqAnswers`, `bookmarks`, and `lastVideoTime` uniquely keyed per `{ userId, chapterId, videoIndex }`.
+  3. **Extended `Doubt` Model (`Doubt.ts`, `doubt.controller.ts`)**: Added `type: 'doubt' | 'error_report'`, `courseId`, `chapterId`, `sectionTitle`, and `videoTimestamp` so Study Mode's "Ask Doubt" and "Report Error" dialogs flow directly into `/profile` and `/admin/doubts`.
+  4. **Study Book Sheet Importer (`services/study-sheet.service.ts` & `POST /api/courses/:id/import-study-sheet`)**: Parses multi-tab `.xlsx` workbooks or public Google Sheet URLs (`Chapters`, `Blocks`, `MCQs`, `Mains`, `Summary`, `Recall`, `PYQs`, `Cards`, `Media`) directly into a course node.
+- **Frontend Study Mode (`apps/client`):**
+  1. **Self-Hosted Pinned Fonts (`public/fonts/`)**: Bundled 18 `.woff2` files for `Source Serif 4`, `Noto Serif Devanagari`, `Noto Sans Devanagari`, and `Caveat` with `study-fonts.css` to ensure identical glyph line-breaks across all devices.
+  2. **Distraction-Free Full-Screen Chrome**: Hidden global `Header`, `Breadcrumbs`, and `BottomNav` on `/courses/[id]` (keeping `/courses` catalog untouched).
+  3. **100% Rigid `760px` Responsive Notes Canvas (`StudyNotesCanvas.tsx`, `annotationHelpers.ts`, `study-mode.css`)**: Zero-reflow 760px sheet (`628px` text + `100px` right margin) scaled proportionally via `ResizeObserver` (`fitScale()`), CSS `zoom` + `transform: scale()` fallback, manual `40%–200%` zoom, `Day / Sepia / Night` themes, mobile margin tab collapsing (`.tbtab`), and English/Hindi switching.
+  4. **Editable Markings & Device Pen / Stylus Ink (`StudyEditToolbar.tsx`, `StudyNotesCanvas.tsx`)**: Word-snapped 4-color Highlights & Underlines (block-offset anchored), draggable 120-char Text Boxes (`blockId + dx/dy`), auto-detected device stylus (`pointerType === 'pen'`) + manual Pen & Marker SVG ink layer (`blockId + dy`), 1-finger vs 2-finger touch gesture arbitration, Eraser, Undo (`Ctrl+Z`), and debounced MongoDB sync.
+  5. **YouTube IFrame API Sync & 4-Tab Practice (`StudyVideoPlayer.tsx`, `StudyPracticePanel.tsx`)**: Bidirectional timestamp seek/highlight sync, chapter overlay, Prelims MCQs, Mains (Answer Outline + Mentorship Answer Upload + Discussion Video), PYQs, and 3D-flip Flashcards with swipe support.
+  6. **Admin CMS (`components/admin/StudyModeEditor.tsx` inside `admin/courses/[id]/page.tsx`)**: Visual subchapter/block/Summary/Recall/PYQ/Flashcard editor + Excel/Google Sheet importer, while keeping legacy `notesText` & `pdfFiles[]` automatic fallback intact.
+- **Verification:** `pnpm --filter api exec tsc --noEmit`, `pnpm --filter api build`, `pnpm --filter client exec tsc --noEmit`, and `pnpm --filter client build` (all 58 routes) passed with 0 errors.
+
+### Session: 2026-11-15 — Shailaja IAS UI Design Kit for Claude & Investor
+- **Who:** AI (Antigravity)
+- **Goal:** Create a standalone, self-contained UI Design Kit (`Shailaja-IAS-UI-Kit` and `Shailaja-IAS-UI-Kit.zip`) for the investor to feed directly into Claude Projects for rapid visual redesign without requiring full repository access or local dev server setup.
+- **What Was Built & Packaged:**
+  1. **`1-Design-Tokens/`**: `style.json` (design system tokens) and `globals.css` (custom CSS classes and animations).
+  2. **`2-Interactive-HTML-Prototypes/`**: 4 standalone single-file HTML mockups (`Landing-Page-v1.html`, `Mentorship-Cockpit-v2.html`, `Mentor-Portal-v1.html`, and `Video-Course-Player.html`) enabling instant interactive previews in Claude Artifacts.
+  3. **`3-Page-Components/`**: Core Next.js 14 React components (`Landing-Page.tsx`, `Mentorship-Dashboard.tsx`, `Mentor-Portal.tsx`, `Resources-Page.tsx`, `Prelims-Test-Series.tsx`, `Mains-Test-Series.tsx`).
+  4. **`4-Assets/`**: Official brand assets (`symbol.png`, `name.png`).
+  5. **`CLAUDE_SYSTEM_PROMPT.md`**: Pre-engineered prompt for the investor to paste into Claude Project Instructions specifying brand colors (`#1E3A5F`, `#D97706`), serif/sans typography, card styling, and outputting single-file HTML Claude Artifacts.
+  6. **`README_FOR_INVESTOR.md`**: Non-technical, 3-step setup guide explaining how to create a Claude Project, upload the kit, and test new screen designs.
+  7. **`Shailaja-IAS-UI-Kit.zip`**: Packaged 1.4MB archive created at the project root for seamless handoff.
+
 ### Session: 2026-10-29 — Resolution of All 18 Failed QA Testcases from Bugsheet.xlsx
 - **Who:** AI (Antigravity)
 - **Goal:** Resolve all 18 failed QA test cases across both sheets of `Bugsheet.xlsx` (6 in Admin Portal Bugsheet, 12 in User Webpage) following strict user approval protocol.
