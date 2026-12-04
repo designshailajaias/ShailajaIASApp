@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useLayoutEffect, useRef, useState, useCallback, memo } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback, memo } from 'react';
 import {
     StudySection,
     StudyBlock,
@@ -33,6 +33,9 @@ interface StudyBlockViewProps {
     searchQuery: string;
 }
 
+const EMPTY_HIGHLIGHTS: HighlightAnnotation[] = [];
+const EMPTY_INLINE_NOTES: InlineNoteAnnotation[] = [];
+
 const StudyBlockView = memo(function StudyBlockView({
     block,
     lang,
@@ -41,12 +44,19 @@ const StudyBlockView = memo(function StudyBlockView({
     searchQuery,
 }: StudyBlockViewProps) {
     const ref = useRef<HTMLDivElement>(null);
+    const prevSigRef = useRef<string>('');
     const canonicalHtml = (lang === 'hi' && block.htmlHi) ? block.htmlHi : block.htmlEn;
+
+    const sig = `${canonicalHtml}\x00${highlights.map((h) => `${h.id}:${h.startOffset}-${h.endOffset}:${h.style}:${h.color}`).join(',')}\x00${inlineNotes.map((n) => `${n.id}:${n.offset}:${n.text}`).join(',')}\x00${searchQuery}`;
 
     useLayoutEffect(() => {
         if (!ref.current) return;
+        // Skip resetting innerHTML if this block's rendered decorations did not change
+        // (crucial during active highlight/underline drag previews so start/end Text nodes stay attached)
+        if (prevSigRef.current === sig) return;
+        prevSigRef.current = sig;
         applyBlockDecorations(ref.current, canonicalHtml, highlights, inlineNotes, searchQuery);
-    }, [canonicalHtml, highlights, inlineNotes, searchQuery]);
+    }, [sig, canonicalHtml, highlights, inlineNotes, searchQuery]);
 
     return (
         <div
@@ -177,6 +187,50 @@ export default function StudyNotesCanvas({
     const [recallChecked, setRecallChecked] = useState<Record<number, 'check' | 'reveal' | null>>({});
 
     const hi = lang === 'hi';
+
+    // Pre-index annotations per block with stable array identities
+    const highlightsByBlock = useMemo(() => {
+        const map = new Map<string, HighlightAnnotation[]>();
+        for (const h of highlights) {
+            const arr = map.get(h.blockId);
+            if (arr) arr.push(h);
+            else map.set(h.blockId, [h]);
+        }
+        return map;
+    }, [highlights]);
+
+    const inlineNotesByBlock = useMemo(() => {
+        const map = new Map<string, InlineNoteAnnotation[]>();
+        for (const n of inlineNotes) {
+            const arr = map.get(n.blockId);
+            if (arr) arr.push(n);
+            else map.set(n.blockId, [n]);
+        }
+        return map;
+    }, [inlineNotes]);
+
+    const latestRef = useRef({
+        activeTool,
+        mmode,
+        activeColor,
+        blockTops,
+        textBoxes,
+        onAddHighlights,
+        onAddInkStroke,
+        onMoveTextBox,
+        onRequestCreateTextBox,
+    });
+    latestRef.current = {
+        activeTool,
+        mmode,
+        activeColor,
+        blockTops,
+        textBoxes,
+        onAddHighlights,
+        onAddInkStroke,
+        onMoveTextBox,
+        onRequestCreateTextBox,
+    };
 
     // ─── Rigid 760px Fit Scaling ──────────────────────────────────────────────
     const computeScale = useCallback(() => {
@@ -432,12 +486,13 @@ export default function StudyNotesCanvas({
         }
     };
 
-    const updatePreview = (range: Range) => {
+    const updatePreview = (range: Range, modeOverride?: AnnotationMode) => {
         const { r, k } = pageK();
+        const curMmode = modeOverride ?? latestRef.current.mmode;
         const rects = Array.from(range.getClientRects())
             .filter((q) => q.width >= 1)
             .map((q) => {
-                if (mmode === 'ul') {
+                if (curMmode === 'ul') {
                     return {
                         left: (q.left - r.left) * k,
                         width: q.width * k,
@@ -525,12 +580,15 @@ export default function StudyNotesCanvas({
                 const w = wordAtPoint(e.clientX, e.clientY, notesRef.current);
                 if (w) {
                     dragRef.current.end = w;
-                    updatePreview(buildOrderedRange(dragRef.current.start, w));
+                    if (dragRef.current.start.node.isConnected && w.node.isConnected) {
+                        updatePreview(buildOrderedRange(dragRef.current.start, w));
+                    }
                 }
             }
         };
 
         const handleEnd = (e: PointerEvent) => {
+            const cur = latestRef.current;
             touchesRef.current.delete(e.pointerId);
 
             // Finalize TextBox drag
@@ -544,7 +602,7 @@ export default function StudyNotesCanvas({
                         const finalLeft = parseFloat(tbEl.style.left) || m.origDx;
                         const finalTop = parseFloat(tbEl.style.top) || m.origTop;
                         const anchor = nearestBlockForY(notesRef.current, finalTop);
-                        onMoveTextBox(m.tb.id, anchor.blockId, finalLeft, finalTop - anchor.blockTop);
+                        cur.onMoveTextBox(m.tb.id, anchor.blockId, finalLeft, finalTop - anchor.blockTop);
                     }
                 }
             }
@@ -561,7 +619,7 @@ export default function StudyNotesCanvas({
                         Number(x.toFixed(1)),
                         Number((y - anchor.blockTop).toFixed(1)),
                     ]);
-                    onAddInkStroke({
+                    cur.onAddInkStroke({
                         id: `ink_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
                         blockId: anchor.blockId,
                         baseOffsetY: anchor.blockTop,
@@ -577,11 +635,11 @@ export default function StudyNotesCanvas({
             if (tapPendRef.current && tapPendRef.current.id === e.pointerId) {
                 const p = tapPendRef.current;
                 tapPendRef.current = null;
-                if (e.type === 'pointerup' && activeTool === 'note' && notesRef.current) {
+                if (e.type === 'pointerup' && cur.activeTool === 'note' && notesRef.current) {
                     const nx = Math.max(4, Math.min(p.px, 760 - 94));
                     const ny = Math.max(4, p.py - 10);
                     const anchor = nearestBlockForY(notesRef.current, ny);
-                    onRequestCreateTextBox(anchor.blockId, nx, ny - anchor.blockTop);
+                    cur.onRequestCreateTextBox(anchor.blockId, nx, ny - anchor.blockTop);
                 }
             }
 
@@ -591,18 +649,19 @@ export default function StudyNotesCanvas({
 
             // Finalize Highlight / Underline
             if (dragRef.current && dragRef.current.id === e.pointerId && notesRef.current) {
-                const range = buildOrderedRange(dragRef.current.start, dragRef.current.end);
+                const { start, end } = dragRef.current;
                 dragRef.current = null;
                 setPreviewRects([]);
-                if (activeTool === 'mark') {
+                if (cur.activeTool === 'mark' && start.node.isConnected && end.node.isConnected) {
+                    const range = buildOrderedRange(start, end);
                     const items = rangeToBlockHighlights(
                         range,
                         notesRef.current,
-                        mmode === 'ul' ? 'ul' : 'hl',
-                        activeColor
+                        cur.mmode === 'ul' ? 'ul' : 'hl',
+                        cur.activeColor
                     );
                     if (items.length > 0) {
-                        onAddHighlights(items);
+                        cur.onAddHighlights(items);
                     }
                 }
             }
@@ -616,17 +675,7 @@ export default function StudyNotesCanvas({
             window.removeEventListener('pointerup', handleEnd);
             window.removeEventListener('pointercancel', handleEnd);
         };
-    }, [
-        activeTool,
-        mmode,
-        activeColor,
-        blockTops,
-        textBoxes,
-        onAddHighlights,
-        onAddInkStroke,
-        onMoveTextBox,
-        onRequestCreateTextBox,
-    ]);
+    }, [rdRef]);
 
     const handleNotesClick = (e: React.MouseEvent<HTMLElement>) => {
         const target = e.target as HTMLElement;
@@ -685,7 +734,16 @@ export default function StudyNotesCanvas({
                         <>
                             {chapterKick && <p className="kick">{chapterKick}</p>}
                             <h1>{chapterTitle}</h1>
-                            {introHtml && <div dangerouslySetInnerHTML={{ __html: introHtml }} />}
+                            {introHtml && (
+                                <StudyBlockView
+                                    key="INTRO"
+                                    block={{ blockId: 'INTRO', type: 'html', htmlEn: introHtml, htmlHi: introHtml }}
+                                    lang={lang}
+                                    highlights={highlightsByBlock.get('INTRO') ?? EMPTY_HIGHLIGHTS}
+                                    inlineNotes={inlineNotesByBlock.get('INTRO') ?? EMPTY_INLINE_NOTES}
+                                    searchQuery={searchQuery}
+                                />
+                            )}
 
                             {sections.map((sec, sIdx) => {
                                 const secTitle = (hi && sec.titleHi) ? sec.titleHi : sec.titleEn;
@@ -722,8 +780,8 @@ export default function StudyNotesCanvas({
                                                 key={blk.blockId}
                                                 block={blk}
                                                 lang={lang}
-                                                highlights={highlights.filter((h) => h.blockId === blk.blockId)}
-                                                inlineNotes={inlineNotes.filter((n) => n.blockId === blk.blockId)}
+                                                highlights={highlightsByBlock.get(blk.blockId) ?? EMPTY_HIGHLIGHTS}
+                                                inlineNotes={inlineNotesByBlock.get(blk.blockId) ?? EMPTY_INLINE_NOTES}
                                                 searchQuery={searchQuery}
                                             />
                                         ))}

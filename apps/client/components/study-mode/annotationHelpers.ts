@@ -104,10 +104,34 @@ export function caretAtPoint(x: number, y: number): { node: Node; offset: number
 
 export function wordAtPoint(x: number, y: number, notesRoot: HTMLElement): WordRef | null {
     const c = caretAtPoint(x, y);
-    if (!c || !isValidTextNodeForMarking(c.node, notesRoot)) return null;
-    const textNode = c.node as Text;
+    if (!c) return null;
+
+    let candidateNode: Node | null = c.node;
+    let candidateOffset = c.offset;
+
+    // Chrome/Safari can sometimes return an Element container with a child index offset
+    if (candidateNode.nodeType === Node.ELEMENT_NODE) {
+        const el = candidateNode as Element;
+        const child = el.childNodes[candidateOffset] || el.childNodes[Math.max(0, candidateOffset - 1)] || null;
+        if (child) {
+            if (child.nodeType === Node.TEXT_NODE) {
+                candidateNode = child;
+                candidateOffset = el.childNodes[candidateOffset] ? 0 : (child.nodeValue?.length || 0);
+            } else {
+                const tw = document.createTreeWalker(child, NodeFilter.SHOW_TEXT);
+                const firstText = tw.nextNode();
+                if (firstText) {
+                    candidateNode = firstText;
+                    candidateOffset = el.childNodes[candidateOffset] ? 0 : (firstText.nodeValue?.length || 0);
+                }
+            }
+        }
+    }
+
+    if (!isValidTextNodeForMarking(candidateNode, notesRoot)) return null;
+    const textNode = candidateNode as Text;
     const txt = textNode.nodeValue || '';
-    let a = Math.min(c.offset, txt.length);
+    let a = Math.min(candidateOffset, txt.length);
     let b = a;
     while (a > 0 && /\S/.test(txt[a - 1])) a--;
     while (b < txt.length && /\S/.test(txt[b])) b++;

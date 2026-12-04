@@ -1803,6 +1803,17 @@ Admin creates content
      - **CI/CD & Environment Specs**: Created `.github/workflows/deploy.yml` for automated linting, typechecking, and ECR deployment, along with `.env.example` templates for both API and Client.
      - **Full Plan Document**: Documented in `cloud_migration_plan.md`.
 
+### Session: 2026-12-04 (Bugfix) — Study Mode Highlight/Underline DOM Fix & Working PDF Export
+- **Who:** AI (Antigravity)
+- **What:** Fixed two reported defects on `/courses/[id]` Study Mode:
+  1. **Highlight & Underline Marking (`StudyNotesCanvas.tsx`, `annotationHelpers.ts`, `study-mode.css`)**:
+     - Root cause: `StudyNotesCanvas` passed fresh `.filter()` arrays to `StudyBlockView` on every render; calling `setPreviewRects(...)` during `pointerdown` re-rendered `StudyBlockView` and executed `applyBlockDecorations` -> `blockEl.innerHTML = canonicalHtml`, detaching `dragRef.current.start.node` before `pointerup`.
+     - Fixed by pre-indexing `highlightsByBlock` / `inlineNotesByBlock` with `useMemo`, guarding `StudyBlockView` with a serialized signature `prevSigRef`, stabilizing `window` pointer listeners via `latestRef`, making `introHtml` highlightable via `<StudyBlockView blockId="INTRO" />`, hardening `wordAtPoint` for Chrome `caretPositionFromPoint` Element containers, and strengthening `.uul` CSS (`text-decoration-line/style/thickness/skip-ink`).
+  2. **Download as PDF (`pdfExport.ts`, `StudyDialogs.tsx`, `courses/[id]/page.tsx`)**:
+     - Installed `jspdf` + `html2canvas` in `apps/client` and built `components/study-mode/pdfExport.ts`.
+     - Replaced the Phase 2 placeholder-only modal in `DownloadPdfDialog` with real Study PDF generation (`Download PDF` + `Print / Vector PDF`), supporting Full notes / Summary sheet, `With my markings` toggle (highlights, underlines, text boxes, SVG pen ink strokes anchored to paginated `760×1075` pages), `2 pages per landscape A4` / `1 page per portrait A4`, and direct handout file downloads (`downloadAttachmentFile`).
+- **Verification:** `pnpm --filter client exec tsc --noEmit && pnpm --filter client build` exited 0 (58 routes). Verified end-to-end in headless Chrome CDP against `/courses/6a9c731c2d957b43dd72978e` (verified `.uhl`, `.uul`, and downloaded valid `62,387`-byte `%PDF-` file with 0 runtime exceptions).
+
 ### Session: 2026-12-04 — Course Module Upgrade to Study Mode (Phase 1: Rigid 760px Notes, Pen/Annotations, YouTube Sync & Admin CMS/Importer)
 - **Who:** AI (Antigravity)
 - **Goal:** Replace the Course player (`/courses/[id]`) with the **Study Mode** experience (`brief.pdf`, `2_Tech-document_PDF-export.pdf`, `ShailajaIAS Study Mode · Demo (Copy).html`), reusing existing course content and delivering a 100% rigid responsive 760px book-page notes canvas with editable markings and device pen/stylus support.

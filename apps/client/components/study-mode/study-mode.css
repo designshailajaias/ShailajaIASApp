@@ -457,9 +457,11 @@
 
 .uhl { border-radius: 2px; }
 .uul {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-thickness: 2.5px;
     text-underline-offset: 3px;
+    text-decoration-skip-ink: none;
 }
 .unote {
     display: inline-flex;

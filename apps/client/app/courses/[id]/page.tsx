@@ -1530,9 +1530,18 @@ export default function CourseStudyModePage() {
 
             <DownloadPdfDialog
                 isOpen={downloadOpen}
+                courseTitle={rootCourse?.title}
                 chapterTitle={chapterTitle}
+                chapterKick={chapterKick}
+                introHtml={introHtml}
+                sections={sections}
+                viewMode={viewMode}
                 pdfFiles={activeVideo?.pdfFiles || []}
                 lang={lang}
+                highlights={annotations.highlights}
+                inlineNotes={annotations.inlineNotes}
+                textBoxes={annotations.textBoxes}
+                inkStrokes={annotations.inkStrokes}
                 onClose={() => setDownloadOpen(false)}
             />
 

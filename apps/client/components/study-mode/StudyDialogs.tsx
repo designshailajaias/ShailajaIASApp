@@ -5,10 +5,21 @@ import Link from 'next/link';
 import {
     StudySection,
     StudyLang,
+    StudyViewMode,
     PdfFile,
     TextBoxAnnotation,
+    HighlightAnnotation,
+    InlineNoteAnnotation,
+    InkStrokeAnnotation,
     formatTime,
 } from './types';
+import {
+    downloadStudyPdf,
+    printStudyPdf,
+    downloadAttachmentFile,
+    PdfContentKind,
+    PdfLayoutKind,
+} from './pdfExport';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 
@@ -317,19 +328,55 @@ export function DoubtOrReportDialog({
 // 3. Download PDF Dialog (Phase 1: attached PDFs + clean print view)
 export function DownloadPdfDialog({
     isOpen,
+    courseTitle,
     chapterTitle,
+    chapterKick,
+    introHtml,
+    sections,
+    viewMode,
     pdfFiles,
     lang,
+    highlights,
+    inlineNotes,
+    textBoxes,
+    inkStrokes,
     onClose,
 }: {
     isOpen: boolean;
+    courseTitle?: string;
     chapterTitle: string;
+    chapterKick?: string;
+    introHtml?: string;
+    sections: StudySection[];
+    viewMode: StudyViewMode;
     pdfFiles: PdfFile[];
     lang: StudyLang;
+    highlights: HighlightAnnotation[];
+    inlineNotes: InlineNoteAnnotation[];
+    textBoxes: TextBoxAnnotation[];
+    inkStrokes: InkStrokeAnnotation[];
     onClose: () => void;
 }) {
+    const [content, setContent] = useState<PdfContentKind>(viewMode === 'summary' ? 'summary' : 'notes');
+    const [layout, setLayout] = useState<PdfLayoutKind>('two');
+    const [includeMarkings, setIncludeMarkings] = useState(true);
+    const [exporting, setExporting] = useState(false);
+    const [progressText, setProgressText] = useState('');
+    const [errorText, setErrorText] = useState('');
+    const [doneText, setDoneText] = useState('');
+
+    useEffect(() => {
+        if (isOpen) {
+            setContent(viewMode === 'summary' ? 'summary' : 'notes');
+            setErrorText('');
+            setDoneText('');
+            setProgressText('');
+        }
+    }, [isOpen, viewMode]);
+
     if (!isOpen) return null;
     const hi = lang === 'hi';
+    const marksCount = highlights.length + inlineNotes.length + textBoxes.length + inkStrokes.length;
 
     const getFullUrl = (url: string) => {
         if (!url) return '';
@@ -337,55 +384,255 @@ export function DownloadPdfDialog({
         return `${API_URL}${url.startsWith('/') ? '' : '/'}${url}`;
     };
 
+    const handleDownloadNotesPdf = async () => {
+        if (exporting) return;
+        setExporting(true);
+        setErrorText('');
+        setDoneText('');
+        setProgressText(hi ? 'PDF तैयार हो रहा है...' : 'Preparing PDF...');
+        try {
+            await downloadStudyPdf({
+                courseTitle,
+                chapterTitle,
+                chapterKick,
+                introHtml,
+                sections,
+                lang,
+                content,
+                layout,
+                includeMarkings: includeMarkings && content === 'notes',
+                highlights,
+                inlineNotes,
+                textBoxes,
+                inkStrokes,
+                onProgress: (lbl) => setProgressText(lbl),
+            });
+            setDoneText(hi ? 'PDF डाउनलोड शुरू हो गया है।' : 'PDF downloaded successfully.');
+        } catch (err) {
+            console.error('Study PDF download error:', err);
+            setErrorText(hi ? 'PDF बनाने में समस्या आई। कृपया Print PDF आज़माएँ।' : 'Could not generate PDF file directly. Please try Print / Save Vector PDF below.');
+        } finally {
+            setExporting(false);
+            setProgressText('');
+        }
+    };
+
+    const handlePrintVectorPdf = async () => {
+        if (exporting) return;
+        setErrorText('');
+        setDoneText('');
+        try {
+            await printStudyPdf({
+                courseTitle,
+                chapterTitle,
+                chapterKick,
+                introHtml,
+                sections,
+                lang,
+                content,
+                layout,
+                includeMarkings: includeMarkings && content === 'notes',
+                highlights,
+                inlineNotes,
+                textBoxes,
+                inkStrokes,
+            });
+        } catch (err) {
+            console.error('Study PDF print error:', err);
+            setErrorText(hi ? 'प्रिंट विंडो नहीं खुल सकी।' : 'Could not open print preview.');
+        }
+    };
+
     return (
         <div className="fixed inset-0 z-[80] bg-black/50 flex items-center justify-center p-4" onClick={onClose}>
             <div
                 role="dialog"
+                aria-label={hi ? 'PDF डाउनलोड करें' : 'Download PDF'}
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-[420px] rounded-2xl p-4 flex flex-col gap-3 shadow-2xl"
+                className="w-full max-w-[460px] rounded-2xl p-4 flex flex-col gap-3.5 shadow-2xl max-h-[90vh] overflow-y-auto"
                 style={{ background: 'var(--sm-chrome)', color: 'var(--sm-ink)' }}
             >
                 <div className="flex justify-between items-center">
-                    <h3 className="text-base font-bold m-0">{hi ? 'PDF डाउनलोड करें' : 'Download Study Material'}</h3>
+                    <div>
+                        <h3 className="text-base font-bold m-0">{hi ? 'PDF डाउनलोड करें' : 'Download Study PDF'}</h3>
+                        <p className="text-xs text-[var(--sm-mute)] m-0 mt-0.5 truncate max-w-[360px]">
+                            {chapterTitle}
+                        </p>
+                    </div>
                     <button type="button" onClick={onClose} className="w-8 h-8 rounded-lg bg-[var(--sm-soft)] cursor-pointer">✕</button>
                 </div>
 
-                <p className="text-xs text-[var(--sm-mute)] m-0">
-                    Chapter: <strong>{chapterTitle}</strong>
-                </p>
+                {/* Content choice */}
+                <div className="border border-[var(--sm-line)] rounded-xl p-3 flex flex-col gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--sm-mute)]">
+                        {hi ? 'सामग्री' : 'CONTENT'}
+                    </span>
+                    <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+                        <input
+                            type="radio"
+                            name="pdf-content"
+                            checked={content === 'notes'}
+                            onChange={() => setContent('notes')}
+                            className="accent-[var(--sm-acc)]"
+                        />
+                        <span>{hi ? 'पूरे नोट्स' : 'Full notes'}</span>
+                    </label>
+                    <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+                        <input
+                            type="radio"
+                            name="pdf-content"
+                            checked={content === 'summary'}
+                            onChange={() => setContent('summary')}
+                            className="accent-[var(--sm-acc)]"
+                        />
+                        <span>{hi ? 'सारांश शीट' : 'Summary sheet'}</span>
+                    </label>
+                </div>
 
-                {pdfFiles.length > 0 && (
-                    <div className="flex flex-col gap-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--sm-mute)]">
-                            Course PDF Handouts
-                        </span>
-                        {pdfFiles.map((p, idx) => (
-                            <a
-                                key={idx}
-                                href={getFullUrl(p.pdfUrl)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-between p-2.5 rounded-xl border border-[var(--sm-line)] hover:bg-[var(--sm-soft)] text-sm font-semibold"
-                            >
-                                <span className="truncate">📄 {p.title || `Handout ${idx + 1}`}</span>
-                                <span className="text-xs text-[var(--sm-acc)]">Open PDF ↗</span>
-                            </a>
-                        ))}
+                {/* With my markings toggle */}
+                {content === 'notes' && (
+                    <div className="border border-[var(--sm-line)] rounded-xl p-3 flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                            <div className="text-sm font-semibold">
+                                {hi ? 'मेरे निशानों के साथ' : 'With my markings'}
+                            </div>
+                            <div className="text-[11px] text-[var(--sm-mute)]">
+                                {marksCount > 0
+                                    ? (hi ? `${marksCount} हाइलाइट / नोट्स / पेन स्ट्रोक शामिल होंगे` : `Includes ${marksCount} highlight, underline, text box & pen marks`)
+                                    : (hi ? 'अभी तक कोई निशान नहीं बनाया गया' : 'Highlights, underlines, text boxes & pen strokes')}
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            role="switch"
+                            aria-checked={includeMarkings}
+                            onClick={() => setIncludeMarkings((v) => !v)}
+                            className={`w-11 h-6 rounded-full transition-colors relative shrink-0 cursor-pointer ${
+                                includeMarkings ? 'bg-[var(--sm-acc)]' : 'bg-slate-300'
+                            }`}
+                        >
+                            <span
+                                className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                                    includeMarkings ? 'translate-x-[22px]' : 'translate-x-[2px]'
+                                }`}
+                            />
+                        </button>
                     </div>
                 )}
 
-                <div className="p-3 rounded-xl bg-[var(--sm-soft)] text-xs text-[var(--sm-mute)] leading-relaxed">
-                    <strong>Phase 2 Server Book PDF:</strong> Automated 2-up landscape A4 book PDFs with your highlights, text boxes, and stylus pen strokes stamped onto the pages will be enabled in the Phase 2 export pipeline.
+                {/* Sheet layout choice */}
+                <div className="border border-[var(--sm-line)] rounded-xl p-3 flex flex-col gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--sm-mute)]">
+                        {hi ? 'लेआउट' : 'PAGE LAYOUT'}
+                    </span>
+                    <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+                        <input
+                            type="radio"
+                            name="pdf-layout"
+                            checked={layout === 'two'}
+                            onChange={() => setLayout('two')}
+                            className="accent-[var(--sm-acc)]"
+                        />
+                        <span>{hi ? 'लैंडस्केप A4 पर 2 पेज (अनुशंसित)' : '2 pages per landscape A4 sheet (recommended)'}</span>
+                    </label>
+                    <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+                        <input
+                            type="radio"
+                            name="pdf-layout"
+                            checked={layout === 'one'}
+                            onChange={() => setLayout('one')}
+                            className="accent-[var(--sm-acc)]"
+                        />
+                        <span>{hi ? 'पोर्ट्रेट A4 पर 1 पेज' : '1 page per portrait A4 sheet'}</span>
+                    </label>
                 </div>
 
-                <div className="flex justify-end gap-2">
+                {/* Course Handouts (if attached) */}
+                {pdfFiles.length > 0 && (
+                    <div className="flex flex-col gap-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--sm-mute)]">
+                            {hi ? 'अटैच्ड PDF हैंडआउट' : 'Attached Course PDF Handouts'}
+                        </span>
+                        {pdfFiles.map((p, idx) => {
+                            const fullUrl = getFullUrl(p.pdfUrl);
+                            const title = p.title || `Handout ${idx + 1}`;
+                            return (
+                                <div
+                                    key={idx}
+                                    className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[var(--sm-line)] text-sm font-semibold"
+                                >
+                                    <span className="truncate flex-1">📄 {title}</span>
+                                    <div className="flex items-center gap-2 shrink-0">
+                                        <button
+                                            type="button"
+                                            onClick={() => downloadAttachmentFile(fullUrl, title)}
+                                            className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--sm-soft)] text-[var(--sm-acc)] hover:opacity-90 cursor-pointer"
+                                        >
+                                            ⬇ Download
+                                        </button>
+                                        <a
+                                            href={fullUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-xs text-[var(--sm-mute)] hover:underline"
+                                        >
+                                            Open ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
+
+                {errorText && (
+                    <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+                        {errorText}
+                    </div>
+                )}
+                {doneText && (
+                    <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 font-medium">
+                        ✓ {doneText}
+                    </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <button
                         type="button"
-                        onClick={onClose}
-                        className="h-10 px-4 rounded-[10px] border border-[var(--sm-line)] font-semibold cursor-pointer"
+                        onClick={handlePrintVectorPdf}
+                        disabled={exporting}
+                        className="h-10 px-3 rounded-[10px] border border-[var(--sm-line)] text-xs font-semibold cursor-pointer hover:bg-[var(--sm-soft)] disabled:opacity-50"
                     >
-                        Close
+                        {hi ? 'प्रिंट / वेक्टर PDF' : 'Print / Vector PDF'}
                     </button>
+
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            className="h-10 px-3.5 rounded-[10px] border border-[var(--sm-line)] text-sm font-semibold cursor-pointer"
+                        >
+                            {hi ? 'बंद करें' : 'Close'}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={handleDownloadNotesPdf}
+                            disabled={exporting}
+                            className="h-10 px-4 rounded-[10px] bg-[var(--sm-acc)] text-white text-sm font-semibold cursor-pointer hover:opacity-95 disabled:opacity-60 flex items-center gap-2"
+                        >
+                            {exporting ? (
+                                <>
+                                    <span className="inline-block w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                                    <span>{progressText || (hi ? 'बन रहा है...' : 'Generating...')}</span>
+                                </>
+                            ) : (
+                                <>
+                                    <span>⬇</span>
+                                    <span>{hi ? 'PDF डाउनलोड करें' : 'Download PDF'}</span>
+                                </>
+                            )}
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
