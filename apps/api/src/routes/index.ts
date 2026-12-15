@@ -28,4 +28,6 @@ export { default as masterTagRoutes } from './masterTag.routes.js';
 export { default as taskCardSetRoutes } from './taskCardSet.routes.js';
 export { default as taskCardGroupRoutes } from './taskCardGroup.routes.js';
 export { default as studyAnnotationRoutes } from './studyAnnotation.routes.js';
+export { default as iconRoutes } from './icon.routes.js';
+export { default as studyBookRoutes } from './studyBook.routes.js';
 

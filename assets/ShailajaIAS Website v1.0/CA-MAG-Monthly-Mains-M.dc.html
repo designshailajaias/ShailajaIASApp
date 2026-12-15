@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monthly magazines, Mains (Mobile)</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF8}
+a{color:#1E3A5F}a:hover{color:#B45309}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+.cov{display:block;border-radius:8px;transition:transform .18s ease, box-shadow .18s ease}.cov:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(15,23,42,0.18)}
+.pop{animation:popIn .18s ease both}
+.sheet{animation:sheetIn .22s ease both}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes sheetIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.pop,.sheet{animation:none}.cov{transition:none}.cov:hover{transform:none}}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; box-sizing: border-box; background: #FAFAF8; font-family: Inter, system-ui, sans-serif; color: #1E3A5F; display: flex; flex-direction: column; position: relative">
+<sc-if value="{{showTop}}" hint-placeholder-val="{{ true }}"><header style="background: #FFFFFF; height: 52px; padding: 0 4px 0 12px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #F1F5F9">
+    <a href="Home-Mobile.dc.html" aria-label="Shailaja IAS home" style="display: inline-flex; align-items: center; gap: 7px; text-decoration: none; flex-grow: 1; min-width: 0"><img src="./assets/ed0f0b5ce52bc9726dca7808d6142f5f.png" alt="" width="30" height="30" style="width: 30px; height: 30px"><img src="./assets/42b1c262658b9abd888e1a17348e4283.png" alt="Shailaja IAS" width="96" height="19" style="width: 96px; height: auto"></a>
+    <a href="Premium-Mobile.dc.html" aria-label="Premium mentorship" title="Premium mentorship" style="width: 36px; height: 36px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #E9C46A; background: #FFFBEB; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z" fill="#D29713"></path><path d="M5 21h14" stroke="#D29713" stroke-width="2" stroke-linecap="round"></path></svg></a>
+    <a href="ComingSoon-Mobile.dc.html" aria-label="Search" style="cursor: pointer; box-sizing: border-box; text-align: center; text-decoration: none; width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #1E3A5F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></a>
+    <a href="Menu-Mobile.dc.html" aria-label="Menu" style="cursor: pointer; box-sizing: border-box; text-align: center; text-decoration: none; width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #1E3A5F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></a>
+  </header></sc-if>
+<div style="position: sticky; top: 0; z-index: 30; height: 48px; padding: 0 14px; display: flex; align-items: stretch; background: #FFFFFF; border-bottom: 1px solid #F1F5F9; transform: translateY({{secY}}px); transition: transform .2s ease"><nav aria-label="Magazine sections" style="display: flex; align-items: center; gap: 6px; align-self: stretch; min-width: 0"><a href="CA-Hub-M.dc.html" style="color: #64748B; text-decoration: none; font-size: 12px; font-weight: 500; white-space: nowrap">CA</a><span aria-hidden="true" style="display: inline-flex"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span><a href="CA-MAG-M.dc.html" style="color: #64748B; text-decoration: none; font-size: 12px; font-weight: 500; white-space: nowrap">Magazines</a><span aria-hidden="true" style="display: inline-flex"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span><span style="display: flex; align-self: stretch; gap: 16px; margin-left: 2px"><sc-if value="{{isPre}}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="true" onClick="{{pickPre}}" style="display: inline-flex; align-items: center; align-self: stretch; padding: 3px 1px 0; box-sizing: border-box; border: none; background: none; border-bottom: 3.5px solid #D97706; color: #1E3A5F; font-weight: 700; font-size: 13px; white-space: nowrap">Prelims</button></sc-if><sc-if value="{{notIsPre}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="false" onClick="{{pickPre}}" style="display: inline-flex; align-items: center; align-self: stretch; padding: 3px 1px 0; box-sizing: border-box; border: none; background: none; border-bottom: 3.5px solid transparent; color: #475569; font-weight: 500; font-size: 13px; white-space: nowrap">Prelims</button></sc-if><sc-if value="{{isMains}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{pickMains}}" style="display: inline-flex; align-items: center; align-self: stretch; padding: 3px 1px 0; box-sizing: border-box; border: none; background: none; border-bottom: 3.5px solid #D97706; color: #1E3A5F; font-weight: 700; font-size: 13px; white-space: nowrap">Mains</button></sc-if><sc-if value="{{notIsMains}}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{pickMains}}" style="display: inline-flex; align-items: center; align-self: stretch; padding: 3px 1px 0; box-sizing: border-box; border: none; background: none; border-bottom: 3.5px solid transparent; color: #475569; font-weight: 500; font-size: 13px; white-space: nowrap">Mains</button></sc-if></span></nav></div><div role="navigation" aria-label="Magazine type" style="position: sticky; top: {{rowTop}}px; z-index: 31; height: 42px; padding: 0 14px; display: flex; align-items: stretch; gap: 22px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: top .2s ease"><a href="CA-MAG-Monthly-M.dc.html" aria-current="page" style="display: inline-flex; align-items: center; align-self: stretch; padding-top: 3px; box-sizing: border-box; border-bottom: 3px solid #D97706; color: #1E3A5F; font-weight: 700; text-decoration: none; font-size: 13px; white-space: nowrap">Monthly</a><a href="CA-MAG-Yearly-M.dc.html" style="display: inline-flex; align-items: center; align-self: stretch; padding-top: 3px; box-sizing: border-box; border-bottom: 3px solid transparent; color: #475569; font-weight: 500; text-decoration: none; font-size: 13px; white-space: nowrap">Yearly compilations</a></div>
+<main style="padding: 14px 14px 28px; display: flex; flex-direction: column; gap: 16px; flex-grow: 1">
+<div style="display: flex; flex-direction: column; gap: 3px"><h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #1E3A5F">{{exam}} monthly magazines</h1><p style="margin: 0; font-size: 12px; color: #64748B">Newest first</p></div>
+<sc-for list="{{years}}" as="y" hint-placeholder-count="3"><section style="display: flex; flex-direction: column; gap: 8px"><button type="button" onClick="{{y.toggle}}" aria-expanded="{{y.open}}" style="display: flex; align-items: center; gap: 10px; padding: 0; min-height: 44px; border: none; background: none; text-align: left; color: #1E3A5F"><span style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700">{{y.year}}</span><span style="font-size: 12px; color: #64748B">{{y.count}}</span><span style="flex-grow: 1; height: 1px; background: #E5E7EB"></span><sc-if value="{{y.open}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; color: #64748B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></span></sc-if><sc-if value="{{y.closed}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; color: #64748B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></sc-if></button><sc-if value="{{y.open}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{y.issues}}" as="m" hint-placeholder-count="6"><article style="display: flex; align-items: stretch; background: #FFFFFF; border: 1px solid #E5E7EB; border-left: 5px solid {{m.color}}; border-radius: 10px; overflow: hidden"><div style="flex-grow: 1; min-width: 0; display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 12px"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 600; color: #1E3A5F; white-space: nowrap">{{m.short}}</span><sc-if value="{{m.latest}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #0F766E">Latest</span></sc-if></span><a href="https://claude.ai/artifact/B7SRFWgWqLug5kzmqgGEPn" aria-label="Read {{m.aria}} online" style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 48px; height: 48px; font-size: 10px; font-weight: 600; color: #1E3A5F; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>Read</a><a href="ComingSoon-Mobile.dc.html" aria-label="Download {{m.aria}} PDF" style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 48px; height: 48px; font-size: 10px; font-weight: 600; color: #64748B; text-decoration: none"><img src="./assets/cd4e6d883a233bd2ee23315e97f74471.svg" alt="" width="24" height="24" style="width: 24px; height: 24px; flex-shrink: 0">PDF</a><a href="ComingSoon-Mobile.dc.html" aria-label="{{extraLabel}}, {{m.aria}}" style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 60px; height: 48px; font-size: 10px; font-weight: 600; color: #64748B; text-decoration: none"><img src="{{extraIcon}}" alt="" width="24" height="24" style="width: 24px; height: 24px; flex-shrink: 0">{{extraShort}}</a></div></article></sc-for></div></sc-if></section></sc-for>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mains": {"editor": "boolean", "default": true}, "scrolledDemo": {"editor": "boolean", "default": false}, "$preview": {"width": 390, "height": 1250}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.demo = !!(props.scrolledDemo ?? false);
+    this.state = { hid: !!(props.scrolledDemo ?? false), mains: !!(props.mains ?? true), open: { '2026': true, '2025': false, '2024': false } };
+  }
+  componentDidMount() {
+    var self = this; this.lastY = 0;
+    this.onScroll = function () {
+      var y = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
+      if (y > self.lastY + 4 && y > 140 && !self.state.hid) self.setState({ hid: true });
+      else if (y < self.lastY - 4 && self.state.hid && !self.demo) self.setState({ hid: false });
+      self.lastY = y;
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); }
+  renderVals() {
+    var self = this, S = this.state;
+    var COL = ['#1E3A5F','#0F766E','#D97706','#3B5B92','#B8860B','#4D7C0F','#9F1239','#0369A1','#A16207','#6B21A8','#C2410C','#475569'];
+    var M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var years = [['2026', 11], ['2025', 12], ['2024', 12]].map(function (y) {
+      var open = !!S.open[y[0]];
+      var issues = [];
+      for (var i = y[1] - 1; i >= 0; i--) {
+        var latest = y[0] === '2026' && i === 10;
+        issues.push({ num: String(i + 1), color: COL[i], month: M[i], bar: latest ? '#D97706' : 'transparent', mon: M[i].slice(0, 3).toUpperCase(), yr: y[0], label: M[i] + ' ' + y[0], short: M[i].slice(0, 3) + ' ' + y[0], latest: latest, aria: M[i] + ' ' + y[0] });
+      }
+      return { year: y[0], count: y[1] + ' issues', open: open, closed: !open, issues: issues,
+        toggle: function () { var o = Object.assign({}, S.open); o[y[0]] = !open; self.setState({ open: o }); } };
+    });
+    var mains = S.mains;
+    var hid = !!this.state.hid;
+    return {
+      secY: hid ? -48 : 0, rowTop: hid ? 0 : 48, showTop: !this.demo,
+      years: years,
+      isPre: !mains, notIsPre: mains, isMains: mains, notIsMains: !mains,
+      pickPre: function () { self.setState({ mains: false }); },
+      pickMains: function () { self.setState({ mains: true }); },
+      exam: mains ? 'Mains' : 'Prelims',
+      cover: mains ? '#134E4A' : '#163C68',
+      extraLabel: mains ? 'Infographic Magazine' : 'MCQ Magazine',
+      extraShort: mains ? 'Infographic' : 'MCQs',
+      extraIcon: mains ? './assets/7b9857a629a9072b0b140d6fdfad86a6.svg' : './assets/bf6273126d4ac67bef547423aad44012.svg',
+      sub: mains ? 'Mains Magazine with its Infographic Magazine, newest first.' : 'Prelims Magazine with its MCQ Magazine, newest first.'
+    };
+  }
+}
+</script>
+</body>
+</html>

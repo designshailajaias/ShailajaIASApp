@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/shailaja/styles.css">
+<script src="_ds/organic-a479cf62-204d-45ff-95c3-3cf40c061ce0/_ds_bundle.js"></script>
+<script src="preview-mode.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+  :root {
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-heading: "Inter", system-ui, sans-serif;
+    --font-heading-weight: 600;
+    --color-ok-fg: var(--color-accent-2-700);
+    --color-ok-bd: var(--color-accent-2-300);
+    --color-ok-bg: var(--color-accent-2-100);
+  }
+  /* .btn-ghost ships the base accent; small ghost labels need the deep step for AA. */
+  .btn-ghost { color: var(--color-accent-700); }
+  body { margin: 0; background: #FAFAF8; -webkit-font-smoothing: antialiased; }
+  h2, h3, h4 { font-weight: 600; letter-spacing: -0.01em; }
+  a { color: var(--color-accent-700); }
+  a:hover { color: var(--color-accent-700); }
+  .noscroll::-webkit-scrollbar { height: 0; width: 0; }
+  @keyframes dcm-clear { from { transform: none; opacity: 1; } to { transform: translateY(-22px) scale(0.975); opacity: 0; } }
+  @keyframes dcm-clear-fade { from { opacity: 1; } to { transform: translateY(-12px); opacity: 0; } }
+  @keyframes dcm-forward { from { transform: translateY(12px) scale(0.97); opacity: 0.35; } to { transform: none; opacity: 1; } }
+  @keyframes dcm-sliver-rise { from { transform: none; } to { transform: translateY(-8px); } }
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="width: 100%; max-width: 390px; min-height: 844px; margin: 0 auto; background: var(--color-bg); font-family: var(--font-body); color: var(--color-text); display: flex; flex-direction: column; position: relative;">
+
+  <header style="position: sticky; top: 0; z-index: 30; background: #FFFFFF">
+<div style="height: 52px; padding: 0 4px 0 12px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #E5E7EB">
+<a href="Home-Mobile.dc.html" aria-label="Shailaja IAS home" style="display: inline-flex; align-items: center; gap: 7px; text-decoration: none; flex-grow: 1; min-width: 0"><img src="./assets/b9e12c8be8245416b7be76e45b49df66.png" alt="" width="30" height="30" style="width: 30px; height: 30px"><img src="./assets/4b4e4e2679a2f386d0f27e1fe7f94aec.png" alt="Shailaja IAS" width="96" height="19" style="width: 96px; height: auto"></a>
+<a href="Premium-Mobile.dc.html" aria-label="Premium mentorship" style="width: 36px; height: 36px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #E9C46A; background: #FFFBEB"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z" fill="#D29713"/><path d="M5 21h14" stroke="#D29713" stroke-width="2" stroke-linecap="round"/></svg></a>
+<a href="ComingSoon-Mobile.dc.html" aria-label="Search" style="cursor: pointer; box-sizing: border-box; text-align: center; text-decoration: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #1E3A5F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></a>
+<a href="Menu-Mobile.dc.html" aria-label="Menu" style="cursor: pointer; box-sizing: border-box; text-align: center; text-decoration: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #1E3A5F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></a>
+</div>
+<div role="tablist" style="height: 46px; padding: 0 14px; display: flex; justify-content: space-between; align-items: stretch; border-bottom: 1px solid #E5E7EB">
+<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+<sc-if value="{{ tab.active }}" hint-placeholder-val="{{ false }}"><button role="tab" aria-selected="true" onClick="{{ tab.select }}" style="display: inline-flex; align-items: center; gap: 5px; align-self: stretch; padding: 3px 0 0; background: none; border: none; border-bottom: 3.5px solid #D97706; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 700; color: #1E3A5F; white-space: nowrap; cursor: pointer">{{ tab.shortLabel }}<sc-if value="{{ tab.badge }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; color: #475569; background: #F1F5F9; border-radius: 999px; padding: 0 5px; line-height: 16px">{{ tab.badge }}</span></sc-if></button></sc-if>
+<sc-if value="{{ tab.inactive }}" hint-placeholder-val="{{ true }}"><button role="tab" aria-selected="false" onClick="{{ tab.select }}" style="display: inline-flex; align-items: center; gap: 5px; align-self: stretch; padding: 3px 0 0; background: none; border: none; border-bottom: 3.5px solid transparent; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #64748B; white-space: nowrap; cursor: pointer">{{ tab.shortLabel }}<sc-if value="{{ tab.badge }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; color: #475569; background: #F1F5F9; border-radius: 999px; padding: 0 5px; line-height: 16px">{{ tab.badge }}</span></sc-if></button></sc-if>
+</sc-for>
+</div>
+
+</header>
+
+  <div style="{{ pmBarStyle }}">
+    <div style="min-width: 0; flex: 1;">
+      <div style="{{ pmLockNoteStyle }}">Preview</div>
+      <div style="font-size: 11.5px; color: var(--color-neutral-700); text-wrap: pretty;">{{ pmJoinNote }}</div>
+    </div>
+    <span style="font-family: var(--font-heading); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap;">{{ pmJoinPrice }}</span>
+    <button class="btn btn-primary" onClick="{{ pmJoin }}" style="min-height: 38px; white-space: nowrap;">{{ pmJoinLabel }}</button>
+  </div>
+
+  <main style="{{ mainStyle }}">
+
+    <sc-if value="{{ isDaily }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="padding: 12px 14px 4px"><dc-import name="DailyLog" hint-size="100%,260px"></dc-import></div>
+
+        <div style="padding: 8px 14px 16px"><dc-import name="TaskCard" hint-size="100%,470px"></dc-import></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isRoadmap }}" hint-placeholder-val="{{ false }}">
+      <div><dc-import name="Roadmap" hint-size="100%,740px"></dc-import></div>
+    </sc-if>
+
+    <sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
+      <div><dc-import name="Chat" hint-size="100%,680px"></dc-import></div>
+      </sc-if>
+
+    <sc-if value="{{ isUploads }}" hint-placeholder-val="{{ false }}">
+      <div><dc-import name="Uploads" hint-size="100%,640px"></dc-import></div>
+      </sc-if>
+
+    <sc-if value="{{ isMentorship }}" hint-placeholder-val="{{ false }}">
+      <div><dc-import name="Sessions" hint-size="100%,760px"></dc-import></div>
+      </sc-if>
+  </main>
+
+  <sc-if value="{{ plainNav }}" hint-placeholder-val="{{ true }}">
+    <nav style="position: sticky; bottom: 0; margin-top: auto; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--color-bg); border-top: 1px solid var(--color-divider); box-shadow: var(--shadow-md); padding: 6px 4px 10px; z-index: 20;">
+      <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+        <button onClick="{{ tab.select }}" aria-selected="{{ tab.active }}" style="{{ tab.style }}">
+          <span style="{{ tab.dotStyle }}"></span>
+          <span style="{{ tab.labelStyle }}">{{ tab.shortLabel }}</span>
+          <sc-if value="{{ tab.badge }}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; top: 2px; right: 12px; font-size: 9px; font-variant-numeric: tabular-nums; color: var(--color-accent-700); background: var(--color-accent-100); border: 1px solid var(--color-accent-300); border-radius: 999px; padding: 0 4px; line-height: 14px;">{{ tab.badge }}</span>
+          </sc-if>
+        </button>
+      </sc-for>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{ pillNav }}" hint-placeholder-val="{{ false }}">
+    <nav style="position: sticky; bottom: 0; margin-top: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; background: var(--color-bg); border-top: 1px solid var(--color-divider); box-shadow: 0 -8px 24px -12px color-mix(in srgb, var(--color-neutral-900) 34%, transparent), 0 -1px 0 var(--color-divider); padding: 8px 8px 12px; z-index: 20;">
+      <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+        <button onClick="{{ tab.select }}" aria-selected="{{ tab.active }}" style="{{ tab.pillStyle }}">
+          <span style="position: relative; display: grid; place-items: center;">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <sc-for list="{{ tab.icon }}" as="p" hint-placeholder-count="3">
+                <path d="{{ p }}"></path>
+              </sc-for>
+            </svg>
+          </span>
+          <sc-if value="{{ tab.badge }}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; top: 4px; right: 50%; margin-right: -22px; min-width: 16px; height: 16px; display: grid; place-items: center; padding: 0 4px; font-size: 9px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; color: var(--color-bg); background: var(--color-accent-700); border-radius: 999px;">{{ tab.badge }}</span>
+          </sc-if>
+          <span style="{{ tab.pillLabelStyle }}">{{ tab.shortLabel }}</span>
+        </button>
+      </sc-for>
+    </nav>
+  </sc-if>
+
+  <div style="{{ pmToastStyle }}">{{ pmToastText }}</div>
+
+  <sc-if value="{{ dialogOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="dialog-backdrop" style="position: absolute; inset: 0; background: color-mix(in srgb, var(--color-neutral-900) 34%, transparent); display: flex; align-items: flex-end; z-index: 45;" onClick="{{ closeDialog }}">
+      <div class="dialog" onClick="{{ stopBubble }}" style="width: 100%; background: var(--color-bg); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-lg); padding: var(--space-4);">
+        <h4 style="margin: 0; font-family: var(--font-display); font-size: 19px; line-height: 1.2; text-wrap: pretty;">{{ dialogTitle }}</h4>
+        <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: var(--color-neutral-700); text-wrap: pretty;">{{ dialogBody }}</p>
+
+        <sc-if value="{{ dialogHasReason }}" hint-placeholder-val="{{ false }}">
+          <label style="display: block; margin-top: var(--space-3);">
+            <span style="display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700); margin-bottom: 4px;">Reason</span>
+            <select class="input" value="{{ dialogReason }}" onChange="{{ setDialogReason }}" style="width: 100%; min-height: 44px;">
+              <sc-for list="{{ reasonOptions }}" as="o" hint-placeholder-count="4">
+                <option value="{{ o }}">{{ o }}</option>
+              </sc-for>
+            </select>
+          </label>
+        </sc-if>
+
+        <sc-if value="{{ dialogHasReturn }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: var(--space-3);">
+            <span style="display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700); margin-bottom: 5px;">Return</span>
+            <div style="display: flex; gap: 5px;">
+              <button onClick="{{ pickFixed }}" aria-pressed="{{ returnFixed }}" style="{{ returnFixedStyle }}">On a set date</button>
+              <button onClick="{{ pickOpen }}" aria-pressed="{{ returnOpen }}" style="{{ returnOpenStyle }}">Open-ended</button>
+            </div>
+            <sc-if value="{{ returnFixed }}" hint-placeholder-val="{{ true }}">
+              <input class="input" type="date" value="{{ dialogDate }}" onChange="{{ setDialogDate }}" style="width: 100%; min-height: 44px; margin-top: 6px;">
+            </sc-if>
+            <sc-if value="{{ returnOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size: 11.5px; color: var(--color-neutral-700); margin-top: 6px; text-wrap: pretty;">Your mentor resumes you when you tell them you are ready.</div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ dialogHasList }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: var(--space-3); display: flex; flex-direction: column; gap: 5px;">
+            <sc-for list="{{ dialogList }}" as="it" hint-placeholder-count="2">
+              <div style="display: flex; align-items: baseline; gap: 7px; font-size: 12.5px;">
+                <span style="color: var(--color-accent-700);">•</span>
+                <span>{{ it }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; gap: var(--space-2); margin-top: var(--space-4);">
+          <sc-if value="{{ dialogTwoWay }}" hint-placeholder-val="{{ true }}">
+            <button class="btn btn-secondary" onClick="{{ closeDialog }}" style="flex: 1 1 0; min-height: 46px;">{{ dialogNo }}</button>
+          </sc-if>
+          <button class="btn btn-primary" onClick="{{ dialogYes }}" style="flex: 1 1 0; min-height: 46px;">{{ dialogYesLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ chartOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="dialog-backdrop" style="position: absolute; inset: 0; background: color-mix(in srgb, var(--color-neutral-900) 34%, transparent); display: flex; align-items: flex-end; z-index: 40;" onClick="{{ closeChart }}">
+      <div class="dialog" style="width: 100%; background: var(--color-bg); border-top: 1px solid var(--color-divider); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-lg); padding: var(--space-4);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3);">
+          <div>
+            <div style="font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-neutral-700);">Hours logged per day</div>
+            <div style="font-family: var(--font-heading); font-size: 17px;">Last four weeks</div>
+          </div>
+          <button class="btn btn-secondary" onClick="{{ closeChart }}" style="min-height: 40px;">Close</button>
+        </div>
+        <div style="display: grid; grid-template-columns: 28px 1fr; gap: var(--space-2);">
+          <div style="display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; height: 130px; font-size: 9.5px; color: var(--color-neutral-700); font-variant-numeric: tabular-nums;">
+            <span>8 h</span><span>4 h</span><span>0</span>
+          </div>
+          <div>
+            <div style="position: relative; height: 130px; border-left: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider);">
+              <span style="position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--color-neutral-200);"></span>
+              <div style="position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2px; padding: 0 2px;">
+                <sc-for list="{{ chartDays }}" as="c" hint-placeholder-count="28">
+                  <span style="flex: 1; display: flex; align-items: flex-end; height: 100%;" title="{{ c.title }}">
+                    <span style="{{ c.barStyle }}"></span>
+                  </span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: flex; gap: 2px; padding: 5px 2px 0;">
+              <sc-for list="{{ chartWeeks }}" as="w" hint-placeholder-count="4">
+                <span style="flex: 1; text-align: center; font-size: 9px; color: var(--color-neutral-700); font-variant-numeric: tabular-nums;">{{ w }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: var(--space-3); font-size: 11px; color: var(--color-neutral-700); font-variant-numeric: tabular-nums;">{{ chartSummary }}</div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 390, &quot;height&quot;: 844}, &quot;navMode&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;bottom&quot;, &quot;pill&quot;, &quot;top&quot;], &quot;default&quot;: &quot;pill&quot;, &quot;tsType&quot;: &quot;\&quot;bottom\&quot; | \&quot;pill\&quot; | \&quot;top\&quot;&quot;}, &quot;accountStatus&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;active&quot;, &quot;break&quot;, &quot;inactive&quot;], &quot;default&quot;: &quot;active&quot;, &quot;tsType&quot;: &quot;\&quot;active\&quot; | \&quot;break\&quot; | \&quot;inactive\&quot;&quot;, &quot;section&quot;: &quot;Mentor-set&quot;}, &quot;whiteBg&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;}, &quot;previewLocked&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;}, &quot;stickyOffset&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 0, &quot;min&quot;: 0, &quot;max&quot;: 160, &quot;unit&quot;: &quot;px&quot;, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Preview mode&quot;}, &quot;joinPrice&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Preview mode&quot;}, &quot;joinLabel&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Join Now&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Preview mode&quot;}, &quot;joinNote&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Preview only — tabs are browsable, actions are locked.&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Preview mode&quot;}, &quot;showJoinBar&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Preview mode&quot;}, &quot;onJoin&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot;}}">
+const TABS = [
+  { id: 'daily', label: 'Today', short: 'Today', badge: '3', kicker: 'Prelims track · CSE 2027',
+    icon: ['m3 17 2 2 4-4', 'm3 7 2 2 4-4', 'M13 6h8', 'M13 12h8', 'M13 18h8'] },
+  { id: 'roadmap', label: 'Roadmap', short: 'Roadmap', badge: '', kicker: 'Subject plan · CSE 2027',
+    icon: ['M9 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0', 'M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15', 'M21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0'] },
+  { id: 'chat', label: 'Chat', short: 'Chat', badge: '2', kicker: 'Mentor thread',
+    icon: ['M7.9 20A9 9 0 1 0 4 16.1L2 22Z'] },
+  { id: 'uploads', label: 'Uploads', short: 'Uploads', badge: '', kicker: 'Answer scripts',
+    icon: ['M12 3v12', 'm17 8-5-5-5 5', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'] },
+  { id: 'mentorship', label: 'Sessions', short: 'Sessions', badge: '', kicker: 'Consistency record',
+    icon: ['M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2', 'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0'] },
+];
+
+const TASKS = [
+  { day: 'Day 94', title: 'Modern India — Company rule',
+    video: { title: 'From Plassey to Buxar: the Company as sovereign', len: '41 min', url: 'about:blank' },
+    notes: { title: 'Active recall — Company charters and treaties', meta: '9 prompts', url: 'about:blank' },
+    test: { title: 'Sectional Test 12 — Early colonial rule', meta: '20 Q · 25 min', url: 'about:blank' },
+    completedAt: '22 Aug 2026, 21:14' },
+  { day: 'Day 95', title: 'Modern India — Land revenue systems',
+    video: { title: 'Permanent Settlement, Ryotwari, Mahalwari', len: '46 min', url: 'about:blank' },
+    notes: { title: 'Active recall — revenue systems compared', meta: '10 prompts', url: 'about:blank' },
+    test: { title: 'Sectional Test 13 — Modern India II', meta: '25 Q · 30 min', url: 'about:blank' },
+    completedAt: '23 Aug 2026, 22:02' },
+  { day: 'Day 96', title: 'Modern India — Revolt of 1857',
+    video: { title: 'Revolt of 1857: causes, spread, consequences', len: '48 min', url: 'about:blank' },
+    notes: { title: 'Active recall — 1857: actors, centres, aftermath', meta: '12 prompts', url: 'about:blank' },
+    test: { title: 'Sectional Test 14 — Modern India I', meta: '25 Q · 30 min', url: 'about:blank' } },
+  { day: 'Day 97', title: 'Polity — Union Executive',
+    video: { title: 'President, PM and the Council of Ministers', len: '52 min', url: 'about:blank' },
+    notes: { title: 'Active recall — Articles 52–78 at a glance', meta: '15 prompts', url: 'about:blank' },
+    test: { title: 'Sectional Test 15 — Union Executive', meta: '25 Q · 30 min', url: 'about:blank' } },
+  { day: 'Day 98', title: 'Economy — Monetary policy',
+    video: { title: 'MPC, repo corridor and inflation targeting', len: '44 min', url: 'about:blank' },
+    notes: { title: 'Active recall — instruments of monetary control', meta: '10 prompts', url: 'about:blank' },
+    test: { title: 'Sectional Test 16 — Money and Banking', meta: '20 Q · 25 min', url: 'about:blank' } },
+  { day: 'Day 99', title: 'Geography — Indian monsoon',
+    video: { title: 'Monsoon mechanism, breaks and withdrawal', len: '39 min', url: 'about:blank' },
+    notes: { title: 'Active recall — pressure systems and jet streams', meta: '11 prompts', url: 'about:blank' },
+    test: { title: 'Sectional Test 17 — Climatology', meta: '20 Q · 25 min', url: 'about:blank' } },
+];
+
+const START_DATE = new Date(2026, 6, 15);
+
+
+const SUBJECTS = [
+  { name: 'Polity', state: 'done', total: 14, done: 14, startedOn: '15 Jul', finishedOn: '31 Jul' },
+  { name: 'Economy', state: 'done', total: 16, done: 16, startedOn: '01 Aug', finishedOn: '14 Aug' },
+  { name: 'Environment', state: 'current', total: 15, done: 2, startDate: new Date(2026, 7, 15) },
+  { name: 'Modern History', state: 'upcoming', total: 12, done: 0, startDate: new Date(2026, 8, 14) },
+  { name: 'Geography', state: 'upcoming', total: 10, done: 0, startDate: new Date(2026, 8, 28) },
+  { name: 'Ethics (GS-IV)', state: 'upcoming', total: 9, done: 0, startDate: new Date(2026, 9, 12) },
+];
+
+const TRACKS = [
+  { id: 'GS', label: 'GS', kind: 'subjects', highlighted: true },
+  { id: 'Optional', label: 'Optional', kind: 'subjects', highlighted: false },
+  { id: 'Essay', label: 'Essay', kind: 'weeks', highlighted: false },
+  { id: 'CA', label: 'CA', kind: 'days', highlighted: true },
+  { id: 'CSAT', label: 'CSAT', kind: 'subjects', highlighted: false },
+];
+
+const TRACK_TASKS = {
+  GS: TASKS,
+  Optional: [
+    { day: 'Paper I · 12', title: 'Sociology — Thinkers: Durkheim',
+      video: { title: 'Division of labour and social solidarity', len: '43 min', url: 'about:blank' },
+      notes: { title: 'Active recall — Durkheim on anomie', meta: '8 prompts', url: 'about:blank' },
+      test: { title: 'Optional Test 6 — Thinkers I', meta: '10 Q · 40 min', url: 'about:blank' }, completedAt: '23 Aug 2026, 20:40' },
+    { day: 'Paper I · 13', title: 'Sociology — Thinkers: Weber',
+      video: { title: 'Social action, ideal types and bureaucracy', len: '47 min', url: 'about:blank' },
+      notes: { title: 'Active recall — Weber: rationality and authority', meta: '9 prompts', url: 'about:blank' },
+      test: { title: 'Optional Test 7 — Thinkers II', meta: '10 Q · 40 min', url: 'about:blank' } },
+    { day: 'Paper I · 14', title: 'Sociology — Thinkers: Marx',
+      video: { title: 'Historical materialism and class conflict', len: '45 min', url: 'about:blank' },
+      notes: { title: 'Active recall — alienation and mode of production', meta: '9 prompts', url: 'about:blank' },
+      test: { title: 'Optional Test 8 — Thinkers III', meta: '10 Q · 40 min', url: 'about:blank' } },
+  ],
+  Essay: [
+    { day: 'Week 13', title: 'Essay — Institutions and trust',
+      video: { title: 'Building an argument from two anchors', len: '28 min', url: 'about:blank' },
+      notes: { title: 'Active recall — quotations and committee names', meta: '6 prompts', url: 'about:blank' },
+      test: { title: 'Essay 13 — full paper, one sitting', meta: '2 essays · 3 h', url: 'about:blank' }, completedAt: '23 Aug 2026, 12:10' },
+    { day: 'Week 14', title: 'Essay — Technology and the citizen',
+      video: { title: 'Framing an abstract prompt without drifting', len: '31 min', url: 'about:blank' },
+      notes: { title: 'Active recall — three-line conclusion drill', meta: '5 prompts', url: 'about:blank' },
+      test: { title: 'Essay 14 — full paper, one sitting', meta: '2 essays · 3 h', url: 'about:blank' } },
+    { day: 'Week 15', title: 'Essay — Federalism in practice',
+      video: { title: 'Using cases without turning it into GS-II', len: '26 min', url: 'about:blank' },
+      notes: { title: 'Active recall — Centre-State flashpoints', meta: '6 prompts', url: 'about:blank' },
+      test: { title: 'Essay 15 — full paper, one sitting', meta: '2 essays · 3 h', url: 'about:blank' } },
+  ],
+  CA: [
+    { day: '26 Aug', title: 'Current Affairs — 26 August',
+      video: { title: 'The day in review: policy, economy, environment', len: '22 min', url: 'about:blank' },
+      notes: { title: 'Active recall — yesterday in ten questions', meta: '10 prompts', url: 'about:blank' },
+      test: { title: 'Daily quiz — 26 August', meta: '10 Q · 10 min', url: 'about:blank' }, completedAt: '26 Aug 2026, 21:35' },
+    { day: '27 Aug', title: 'Current Affairs — 27 August',
+      video: { title: 'The day in review: bills, indices, appointments', len: '24 min', url: 'about:blank' },
+      notes: { title: 'Active recall — schemes named this week', meta: '10 prompts', url: 'about:blank' },
+      test: { title: 'Daily quiz — 27 August', meta: '10 Q · 10 min', url: 'about:blank' } },
+    { day: '28 Aug', title: 'Current Affairs — 28 August',
+      video: { title: 'The day in review: rulings and reports', len: '21 min', url: 'about:blank' },
+      notes: { title: 'Active recall — reports and their publishers', meta: '10 prompts', url: 'about:blank' },
+      test: { title: 'Daily quiz — 28 August', meta: '10 Q · 10 min', url: 'about:blank' } },
+  ],
+  CSAT: [
+    { day: 'Set 09', title: 'CSAT — Data sufficiency',
+      video: { title: 'Reading the question before the data', len: '35 min', url: 'about:blank' },
+      notes: { title: 'Active recall — sufficiency traps', meta: '7 prompts', url: 'about:blank' },
+      test: { title: 'CSAT Set 9 — Quant', meta: '20 Q · 25 min', url: 'about:blank' }, completedAt: '22 Aug 2026, 19:20' },
+    { day: 'Set 10', title: 'CSAT — Reading comprehension',
+      video: { title: 'Passage mapping under time pressure', len: '38 min', url: 'about:blank' },
+      notes: { title: 'Active recall — inference vs. assumption', meta: '8 prompts', url: 'about:blank' },
+      test: { title: 'CSAT Set 10 — Comprehension', meta: '20 Q · 25 min', url: 'about:blank' } },
+    { day: 'Set 11', title: 'CSAT — Logical reasoning',
+      video: { title: 'Arrangements, groupings and elimination', len: '33 min', url: 'about:blank' },
+      notes: { title: 'Active recall — seating and ordering drills', meta: '7 prompts', url: 'about:blank' },
+      test: { title: 'CSAT Set 11 — Reasoning', meta: '20 Q · 25 min', url: 'about:blank' } },
+  ],
+};
+
+const PAUSED_SEED = { name: 'Internal Security', total: 11, done: 5, at: '27 Aug' };
+
+const TRACK_SUBJECTS = {
+  GS: SUBJECTS,
+  Optional: [
+    { name: 'Sociology Paper I', state: 'done', total: 11, done: 11, startedOn: '18 Jul', finishedOn: '09 Aug' },
+    { name: 'Thinkers', state: 'current', total: 14, done: 12, startDate: new Date(2026, 7, 10) },
+    { name: 'Sociology Paper II', state: 'upcoming', total: 13, done: 0, startDate: new Date(2026, 8, 8) },
+  ],
+  CSAT: [
+    { name: 'Quantitative aptitude', state: 'done', total: 8, done: 8, startedOn: '20 Jul', finishedOn: '06 Aug' },
+    { name: 'Comprehension', state: 'current', total: 9, done: 3, startDate: new Date(2026, 7, 12) },
+    { name: 'Logical reasoning', state: 'upcoming', total: 7, done: 0, startDate: new Date(2026, 8, 5) },
+  ],
+};
+
+const ESSAY_WEEKS = [
+  { label: 'Week 09', meta: 'submitted 26 Jul' }, { label: 'Week 10', meta: 'submitted 02 Aug' },
+  { label: 'Week 11', meta: 'submitted 09 Aug' }, { label: 'Week 12', meta: 'submitted 16 Aug' },
+  { label: 'Week 13', meta: 'submitted 23 Aug' },
+];
+const ESSAY_TOTAL_WEEKS = 8;
+const CA_DAYS_LOGGED = 34;
+
+const THREADS = [
+  { id: 'mentor', name: 'R. Anand, IRS', initials: 'RA', role: 'Assigned mentor', presence: 'Last active 12 min ago', online: true },
+  { id: 'desk', name: 'Programme desk', initials: 'PD', role: 'Scheduling & fees', presence: 'Replies 10:00–18:00', online: false },
+];
+
+const CHATS = {
+  mentor: [
+    { divider: 'Friday, 21 August' },
+    { from: 'them', text: 'I have looked at your Test 13 script. The introductions are solid now, but conclusions are still trailing off. Give the last three lines a fixed structure this week.', meta: '09:05' },
+    { from: 'me', text: 'Understood. I will keep a two-line forward-looking close and cite one committee where relevant.', meta: '09:41' },
+    { divider: 'Monday, 24 August' },
+    { from: 'them', text: 'Wednesday and Thursday were light — 1.0 h and 0.5 h. You logged reasons, which is what I want to see. Do not try to make up all of it at once; add an hour a day through the week instead.', meta: '11:14' },
+    { from: 'them', text: 'Also finish the 1857 recall set before the sectional on Tuesday.', meta: '11:20' },
+    { from: 'me', text: 'Will do. Recall set is half done; I will finish it tonight and upload the test script by Tuesday evening.', meta: '11:33' },
+  ],
+  desk: [
+    { divider: 'Friday, 21 August' },
+    { from: 'them', text: 'Your mentorship cycle is confirmed through 31 March 2027. Session slots for September open on the 28th.', meta: '16:02' },
+  ],
+};
+
+const UPLOADS = [
+  { code: 'ST-13', title: 'Sectional Test 13', pages: '6 pp', submittedOn: '21 Aug 2026, 19:40', fileName: 'ST13-answers.pdf', evaluated: true, evalOn: '23 Aug 2026', evalNote: 'Returned by R. Anand · 4 margin comments', score: '58 / 75', evalPages: '6 pp' },
+  { code: 'ES-04', title: 'Essay — Ethics', pages: '4 pp', submittedOn: '19 Aug 2026, 21:05', fileName: 'essay-04.pdf', evaluated: true, evalOn: '22 Aug 2026', evalNote: 'Returned by R. Anand · rubric attached', score: '112 / 150', evalPages: '5 pp' },
+  { code: 'ST-12', title: 'Sectional Test 12', pages: '5 pp', submittedOn: '17 Aug 2026, 20:12', fileName: 'ST12-answers.pdf', evaluated: true, evalOn: '20 Aug 2026', evalNote: 'Returned by S. Menon · 6 margin comments', score: '61 / 75', evalPages: '5 pp' },
+  { code: 'ST-14', title: 'Sectional Test 14', pages: '6 pp', submittedOn: '24 Aug 2026, 08:15', fileName: 'ST14-answers.pdf', evaluated: false, evalOn: 'Awaiting evaluation', evalNote: 'Expected within two working days', score: '', evalPages: '—' },
+  { code: 'CS-02', title: 'GS-IV case set 2', pages: '3 pp', submittedOn: '23 Aug 2026, 22:30', fileName: 'ethics-cases-02.pdf', evaluated: false, evalOn: 'Awaiting evaluation', evalNote: 'Queued with mentor', score: '', evalPages: '—' },
+];
+
+const WEEKS = [
+  { label: 'W3', hours: 29.5, rate: 0.62 }, { label: 'W4', hours: 34.0, rate: 0.71 },
+  { label: 'W5', hours: 22.5, rate: 0.48 }, { label: 'W6', hours: 38.0, rate: 0.79 },
+  { label: 'W7', hours: 41.0, rate: 0.86 }, { label: 'W8', hours: 31.5, rate: 0.68 },
+  { label: 'W9', hours: 36.5, rate: 0.75 }, { label: 'W10', hours: 44.0, rate: 0.90 },
+  { label: 'W11', hours: 39.5, rate: 0.82 }, { label: 'W12', hours: 27.0, rate: 0.57 },
+  { label: 'W13', hours: 35.0, rate: 0.74 }, { label: 'W14', hours: 33.5, rate: 0.70 },
+];
+
+const SESSIONS = [
+  { title: 'Weekly review — answer structure', date: '23 Aug 2026', length: '32 min', note: 'Conclusions are the weak link. Fixed a three-line close: verdict, forward step, one committee or scheme. Essay practice moved to Sunday mornings.' },
+  { title: 'Weekly review — pace correction', date: '16 Aug 2026', length: '28 min', note: 'Two low-hour days flagged and reasons accepted. Economy start pushed by three days; Polity revision window tightened to compensate.' },
+  { title: 'Mid-cycle checkpoint', date: '09 Aug 2026', length: '55 min', note: 'Full review of the first ninety days. Prelims-level factual recall is strong; Mains-level linkage needs sustained work through September.' },
+  { title: 'Weekly review — test discipline', date: '02 Aug 2026', length: '25 min', note: 'Sectional tests to be attempted in one sitting without notes. Upload the same evening so evaluation stays inside two days.' },
+];
+
+const TODAY = new Date(2026, 7, 27);
+const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const mondayOf = d => addDays(d, -((d.getDay() + 6) % 7));
+const workdaysSince = (from, to) => {
+  let n = 0;
+  for (let d = new Date(from); d <= to; d = addDays(d, 1)) if (d.getDay() !== 0) n++;
+  return n;
+};
+
+const SEED = {
+  '2026-08-12': { h: 5.5, at: '12 Aug, 21:20' },
+  '2026-08-13': { h: 6.0, at: '13 Aug, 22:40' },
+  '2026-08-14': { h: 3.0, at: '14 Aug, 21:05' },
+  '2026-08-15': { h: 0.5, r: 'Mobile Distraction', at: '15 Aug, 23:30' },
+  '2026-08-16': { h: 6.5, at: '16 Aug, 22:12' },
+  '2026-08-17': { h: 6.5, at: '17 Aug, 22:10' },
+  '2026-08-18': { h: 5.0, at: '18 Aug, 23:02' },
+  '2026-08-19': { h: 0.5, r: 'Health', at: '19 Aug, 21:44', edited: '20 Aug' },
+  '2026-08-20': { h: 6.0, at: '20 Aug, 22:31' },
+  '2026-08-21': { h: 7.0, at: '21 Aug, 23:15' },
+  '2026-08-22': { h: 4.5, at: '22 Aug, 20:58' },
+  '2026-08-23': { h: 0.5, r: 'Family Time', at: '23 Aug, 22:05' },
+  '2026-08-24': { h: 5.5, at: '24 Aug, 22:18' },
+  '2026-08-25': { h: 6.0, at: '25 Aug, 21:52' },
+  '2026-08-26': { h: 0.5, r: 'Work/Studies Commitments', at: '26 Aug, 23:10' },
+  '2026-08-27': { h: 3.5, at: '27 Aug, 19:05' },
+};
+
+function subjectCard(x, active) {
+  const remaining = x.total - x.done;
+  const start = active ? x.startDate : (x.projStart || x.startDate);
+  const base = active ? TODAY : start;
+  const test = addDays(base, remaining);
+  const pct = Math.round((x.done / x.total) * 100);
+  const daysIn = active ? workdaysSince(x.startDate, TODAY) : 0;
+  return {
+    spacedName: x.name.toUpperCase(),
+    badge: active ? 'In progress' : 'Upcoming',
+    badgeStyle: {
+      fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase',
+      color: active ? 'var(--color-accent-700)' : 'var(--color-neutral-700)',
+    },
+    nameStyle: {
+      margin: '4px 0 0', fontSize: active ? '19px' : '17px',
+      letterSpacing: '0.22em', wordSpacing: '0.5em',
+      color: active ? 'var(--color-text)' : 'var(--color-neutral-800)', textWrap: 'pretty',
+    },
+    infoLine: active
+      ? `Start Date: ${x.startDate.getDate()} ${MONTHS[x.startDate.getMonth()]} | Days in this subject (excl. Sun): ${daysIn} | Tasks Completed: ${x.done}/${x.total}`
+      : `Start Date: ${start.getDate()} ${MONTHS[start.getMonth()]} | Tasks: ${x.total} | Tasks Completed: ${x.done}/${x.total}`,
+    testDate: `≈ ${test.getDate()} ${MONTHS[test.getMonth()]}`,
+    doneLabel: `${x.done} of ${x.total} tasks complete`,
+    pctLabel: `${pct}%`,
+    fillStyle: {
+      width: `${pct}%`, height: '100%',
+      background: active ? 'var(--color-accent-400)' : 'var(--color-neutral-400)',
+      borderRight: pct > 0 && pct < 99 ? '1px solid var(--color-accent-600)' : '0',
+    },
+    cardStyle: {
+      border: '1px solid var(--color-divider)', borderRadius: 'var(--radius-lg)',
+      background: active ? 'var(--color-bg)' : 'var(--color-neutral-100)',
+      boxShadow: active ? 'var(--shadow-sm)' : 'none',
+      padding: 'var(--space-3)', opacity: active ? 1 : 0.92,
+    },
+  };
+}
+
+const REASONS = ['Health', 'Family', 'Other exam', 'Other'];
+
+const ACCT = {
+  active: { label: 'Active', fg: 'var(--color-accent-2-700)', bg: 'var(--color-accent-2-100)', bd: 'var(--color-accent-2-300)' },
+  break: { label: 'On Break', fg: '#475569', bg: '#F1F5F9', bd: '#E2E8F0' },
+  inactive: { label: 'Inactive', fg: 'var(--color-neutral-700)', bg: 'var(--color-neutral-200)', bd: 'var(--color-divider)' },
+};
+
+const REASON_SHORT = {
+  'Health': 'Health',
+  'Family Time': 'Family',
+  'Friends & Unproductive Discussions': 'Friends',
+  'Mobile Distraction': 'Mobile',
+  'Work/Studies Commitments': 'Work',
+  'Contemplation': 'Reflection',
+  'Others': 'Other',
+};
+
+/* Day cells are ~82px wide, so the full reason cannot fit at any padding —
+   the cell shows a short label and carries the full text in its title. */
+function shortReason(r) {
+  return r ? (REASON_SHORT[r] || r) : '';
+}
+
+function stampToday() {
+  return `${TODAY.getDate()} ${MONTHS[TODAY.getMonth()]}`;
+}
+
+class Component extends DCLogic {
+  state = {
+    active: 'daily', weekOffset: 0, track: 'GS',
+    tracks: Object.fromEntries(Object.keys(TRACK_TASKS).map(k => [k, {
+      taskIndex: k === 'GS' ? 2 : 1, viewIndex: k === 'GS' ? 2 : 1, done: {},
+      checks: { video: false, notes: false, tested: false, uploaded: false },
+      partial: {}, partialChecks: {},
+    }])),
+    log: { ...SEED }, phase: 'idle', drafts: {}, chartOpen: false, selected: key(TODAY),
+    dialog: null, rmView: 'subjects',
+    breakReq: null, pauseReq: {}, paused: { GS: [PAUSED_SEED] }, pausedOpen: null,
+    resumed: {}, order: {}, reorderMode: false, reorderPending: {},
+    thread: 'mentor', draft: '', sent: { mentor: [], desk: [] }, range: 8,
+  };
+
+  selectDay(k, entry) {
+    const drafts = { ...this.state.drafts };
+    if (!drafts[k]) drafts[k] = { hours: entry ? String(entry.h) : '', reason: entry && entry.r ? entry.r : '' };
+    this.setState({ selected: k, drafts });
+  }
+
+  setDraft(k, patch) {
+    const d = this.state.drafts[k] || { hours: '', reason: '' };
+    this.setState({ drafts: { ...this.state.drafts, [k]: { ...d, ...patch } } });
+  }
+
+  submitDay(k, existing) {
+    const d = this.state.drafts[k] || { hours: '', reason: '' };
+    const h = parseFloat(d.hours);
+    if (isNaN(h)) return;
+    const stamp = `${TODAY.getDate()} ${MONTHS[TODAY.getMonth()]}, ` +
+      new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+    const entry = existing
+      ? { ...existing, h, r: h < 1 ? d.reason : '', edited: `${TODAY.getDate()} ${MONTHS[TODAY.getMonth()]}` }
+      : { h, r: h < 1 ? d.reason : '', at: stamp };
+    const drafts = { ...this.state.drafts };
+    drafts[k] = { hours: String(h), reason: entry.r || '' };
+    this.setState({ log: { ...this.state.log, [k]: entry }, drafts });
+  }
+
+  sendMsg() {
+    const st = this.state;
+    const text = st.draft.trim();
+    if (!text) return;
+    const stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    this.setState({ draft: '', sent: { ...st.sent, [st.thread]: [...st.sent[st.thread], { from: 'me', text, meta: stamp }] } });
+  }
+
+  _rootRef = React.createRef();
+
+  applyWhiteTheme() {
+    GroundTheme.apply(this._rootRef.current, GroundTheme.isWhite(this.props));
+  }
+
+  componentDidMount() { this.applyWhiteTheme(); }
+  componentDidUpdate() { this.applyWhiteTheme(); }
+
+  setTrackState(patch) {
+    const k = this.state.track;
+    this.setState(prev => {
+      const ts = prev.tracks[k];
+      const next = typeof patch === 'function' ? patch(ts) : patch;
+      return { tracks: { ...prev.tracks, [k]: { ...ts, ...next } } };
+    });
+  }
+
+  setCheck(key, val) {
+    this.setTrackState(ts => ({ checks: { ...ts.checks, [key]: val } }));
+  }
+
+  submit(mode) {
+    if (this.state.phase !== 'idle') return;
+    this.setState({ phase: 'out' });
+    clearTimeout(this._t1); clearTimeout(this._t2);
+    const stamp = `${TODAY.getDate()} ${MONTHS[TODAY.getMonth()]} 2026, ` +
+      new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+    this._t1 = setTimeout(() => {
+      const k = this.state.track;
+      const ts = this.state.tracks[k];
+      const next = Math.min(ts.taskIndex + 1, TRACK_TASKS[k].length - 1);
+      this.setState({
+        tracks: { ...this.state.tracks, [k]: {
+          taskIndex: next, viewIndex: next,
+          done: { ...ts.done, [ts.taskIndex]: mode === 'partial' ? null : stamp },
+          partial: mode === 'partial' ? { ...ts.partial, [ts.taskIndex]: stamp } : ts.partial,
+          partialChecks: mode === 'partial'
+            ? { ...ts.partialChecks, [ts.taskIndex]: { ...ts.checks } }
+            : ts.partialChecks,
+          checks: { video: false, notes: false, tested: false, uploaded: false },
+        } },
+        phase: 'in',
+      });
+    }, 250);
+    this._t2 = setTimeout(() => this.setState({ phase: 'idle' }), 610);
+  }
+
+  componentWillUnmount() { clearTimeout(this._t1); clearTimeout(this._t2); PreviewMode.cleanup(this); }
+
+  box(done, readonly) {
+    return {
+      width: '30px', height: '30px', flexShrink: 0, display: 'grid', placeItems: 'center', padding: 0,
+      cursor: readonly ? 'default' : 'pointer', borderRadius: '8px', fontSize: '13px', lineHeight: 1,
+      border: done ? '1px solid var(--color-accent)' : '1px solid var(--color-neutral-400)',
+      background: done ? 'var(--color-accent-100)' : 'transparent',
+      color: 'var(--color-accent-700)', fontFamily: 'var(--font-body)',
+    };
+  }
+
+  /* Completed rows recede by muting their TEXT only — a group opacity here would
+     also fade the status pill and destroy its contrast. */
+  rowText(done) {
+    return {
+      fontSize: '13.5px', minWidth: 0, flex: '1 1 auto',
+      whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+      color: done ? 'var(--color-neutral-700)' : 'var(--color-text)',
+    };
+  }
+
+  openDialog(d) { this.setState({ dialog: { reason: REASONS[0], mode: 'fixed', date: '', ...d } }); }
+
+  patchDialog(patch) {
+    this.setState(prev => ({ dialog: prev.dialog ? { ...prev.dialog, ...patch } : prev.dialog }));
+  }
+
+  trackKey() { return this.state.track; }
+
+  /* Approval-gated requests: nothing here flips a subject's own state — it only
+     records that the student asked, and the mentor acts elsewhere. */
+  requestPause(subject, reason) {
+    const k = this.trackKey();
+    this.setState(prev => ({
+      pauseReq: { ...prev.pauseReq, [k]: { subject, reason, at: stampToday() } },
+    }));
+  }
+
+  resumeSubject(name) {
+    const k = this.trackKey();
+    this.setState(prev => {
+      const list = (prev.paused[k] || []).filter(p => p.name !== name);
+      const item = (prev.paused[k] || []).find(p => p.name === name);
+      const resumed = item ? [{ ...item }, ...(prev.resumed[k] || [])] : (prev.resumed[k] || []);
+      return {
+        paused: { ...prev.paused, [k]: list },
+        resumed: { ...prev.resumed, [k]: resumed },
+        pausedOpen: null,
+      };
+    });
+  }
+
+  moveUpcoming(names, from, to) {
+    const k = this.trackKey();
+    const next = names.slice();
+    const [it] = next.splice(from, 1);
+    next.splice(to, 0, it);
+    this.setState(prev => ({ order: { ...prev.order, [k]: next } }));
+  }
+  closeDialog() { this.setState({ dialog: null }); }
+
+  /* Marks a self-reported item and, on a future-day preview, intercepts the
+     anchor so the link is confirmed first and no state is written. */
+  linkOpen(kind, editable, future, dayLabel, url) {
+    return (e) => {
+      if (future) {
+        if (e && e.preventDefault) e.preventDefault();
+        this.openDialog({ kind: 'futureLink', url, day: dayLabel });
+        return;
+      }
+      if (editable && kind) this.setCheck(kind, true);
+    };
+  }
+
+  clearPartial(idx) {
+    this.setTrackState(ts => {
+      const partial = { ...ts.partial }; delete partial[idx];
+      const partialChecks = { ...ts.partialChecks }; delete partialChecks[idx];
+      const stamp = `${TODAY.getDate()} ${MONTHS[TODAY.getMonth()]} 2026, ` +
+        String(TODAY.getHours()).padStart(2, '0') + ':' + String(TODAY.getMinutes()).padStart(2, '0');
+      return { partial, partialChecks, done: { ...ts.done, [idx]: stamp } };
+    });
+  }
+
+  setPartialCheck(idx, key, val) {
+    this.setTrackState(ts => ({
+      partialChecks: {
+        ...ts.partialChecks,
+        [idx]: { ...(ts.partialChecks[idx] || {}), [key]: val },
+      },
+    }));
+  }
+
+  seg(on) {
+    return {
+      flex: '1 1 0', minHeight: '38px', padding: '0 var(--space-3)', borderRadius: '999px',
+      fontFamily: 'var(--font-heading)', fontSize: '12.5px', fontWeight: on ? 700 : 500,
+      cursor: 'pointer', fontVariantNumeric: 'tabular-nums',
+      border: on ? '1px solid var(--color-accent-600)' : '1px solid var(--color-divider)',
+      background: on ? 'var(--color-accent-700)' : 'transparent',
+      color: on ? 'var(--color-bg)' : 'var(--color-neutral-700)',
+    };
+  }
+
+  taskRow(first) {
+    return {
+      display: 'flex', alignItems: 'center', gap: 'var(--space-2)',
+      minHeight: '46px', padding: '3px 0',
+      borderTop: first ? '0' : '1px solid color-mix(in srgb, var(--color-divider) 55%, transparent)',
+    };
+  }
+
+  row(done, last) {
+    return {
+      padding: '3px 0',
+      borderBottom: last ? '0' : '1px solid color-mix(in srgb, var(--color-divider) 45%, transparent)',
+          };
+  }
+
+  renderVals() {
+    const st = this.state;
+    const pm = PreviewMode.for(this);
+    const mode = 'top';
+    const t = TABS.find(x => x.id === st.active) || TABS[0];
+
+    const trackId = st.track;
+    const trackDef = TRACKS.find(x => x.id === trackId) || TRACKS[0];
+    const queue = TRACK_TASKS[trackId];
+    const ts = st.tracks[trackId];
+    const history = ts.viewIndex < ts.taskIndex;
+    const future = ts.viewIndex > ts.taskIndex;
+    const editable = !history && !future;
+    const cur = queue[ts.viewIndex];
+    const c = history ? { video: true, notes: true, tested: true, uploaded: true }
+      : future ? { video: false, notes: false, tested: false, uploaded: false } : ts.checks;
+    const completeReady = !!(c.notes || c.tested);
+    const completeLive = completeReady && !future;
+    const partialLive = !!c.video && !future;
+    const dlg = st.dialog;
+    const partialIdx = Object.keys(ts.partial).map(Number).sort((a, b) => a - b);
+    const ready = c.video && c.notes && c.uploaded && editable;
+    const stamp = ts.done[ts.viewIndex] || cur.completedAt || '';
+
+    const monday = addDays(mondayOf(TODAY), st.weekOffset * 7);
+    const earliest = addDays(TODAY, -13);
+    const days = Array.from({ length: 7 }, (_, i) => {
+      const d = addDays(monday, i);
+      const k = key(d);
+      const e = st.log[k];
+      const isFuture = d > TODAY;
+      const outOfWindow = isFuture || d < earliest;
+      const selected = k === st.selected;
+      const h = e ? e.h : null;
+      const low = h !== null && h < 1;
+      return {
+        dow: DOW[i], dateLabel: `${d.getDate()} ${MONTHS[d.getMonth()]}`,
+        reason: low && e && e.r ? shortReason(e.r) : '',
+        reasonFull: low && e && e.r ? e.r : '',
+        hoursText: h === null ? (isFuture ? '—' : 'Not logged') : `${h.toFixed(1)} h`,
+        lockNote: outOfWindow ? (isFuture ? 'Upcoming' : 'Closed') : '',
+        notSelectable: outOfWindow,
+        select: () => { if (!outOfWindow) this.selectDay(k, e); },
+        chipStyle: {
+          flexShrink: 0, width: '82px', minHeight: '66px', scrollSnapAlign: 'start',
+          display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '3px',
+          padding: 'var(--space-2)', borderRadius: 'var(--radius-md)', font: 'inherit', textAlign: 'left',
+          cursor: outOfWindow ? 'default' : 'pointer',
+          background: selected ? 'var(--color-accent-100)' : 'var(--color-bg)',
+          border: selected ? '1px solid var(--color-accent-400)' : '1px solid var(--color-divider)',
+          opacity: isFuture ? 0.45 : (outOfWindow ? 0.8 : 1),
+        },
+        dowStyle: {
+          fontSize: '9.5px', letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: selected ? 'var(--color-accent-700)' : 'var(--color-neutral-700)',
+        },
+        dateStyle: {
+          fontFamily: 'var(--font-heading)', fontSize: '13px', fontVariantNumeric: 'tabular-nums',
+          color: 'var(--color-neutral-800)',
+        },
+        hoursStyle: {
+          fontFamily: 'var(--font-heading)', fontSize: h === null ? '10.5px' : '16px',
+          fontVariantNumeric: 'tabular-nums', lineHeight: 1.1,
+          color: h === null ? 'var(--color-neutral-700)' : (low ? 'var(--color-accent-700)' : 'var(--color-text)'),
+        },
+      };
+    });
+
+    const weekTotal = days.reduce((s, _d, i) => {
+      const e = st.log[key(addDays(monday, i))];
+      return s + (e ? e.h : 0);
+    }, 0);
+    const last = addDays(monday, 6);
+
+    const selKey = st.selected;
+    const selDate = new Date(Number(selKey.slice(0, 4)), Number(selKey.slice(5, 7)) - 1, Number(selKey.slice(8, 10)));
+    const selEntry = st.log[selKey];
+    const selDraft = st.drafts[selKey] || { hours: selEntry ? String(selEntry.h) : '', reason: selEntry && selEntry.r ? selEntry.r : '' };
+    const selH = parseFloat(selDraft.hours);
+    const selNeedsReason = !isNaN(selH) && selH < 1;
+    const selValid = !isNaN(selH) && !(selNeedsReason && !selDraft.reason);
+
+    const chartDays = Array.from({ length: 28 }, (_, i) => {
+      const d = addDays(TODAY, -27 + i);
+      const e = st.log[key(d)];
+      return { label: `${d.getDate()} ${MONTHS[d.getMonth()]}`, h: e ? e.h : null };
+    });
+    const chartTotal = chartDays.reduce((a, x) => a + (x.h || 0), 0);
+    const chartLogged = chartDays.filter(x => x.h !== null).length;
+
+    const sinceLabel = `${START_DATE.getDate()} ${MONTHS[START_DATE.getMonth()]}`;
+    const subjectList = TRACK_SUBJECTS[trackId] || [];
+    const acct = ACCT[this.props.accountStatus] ? this.props.accountStatus : 'active';
+    const pauseReq = st.pauseReq[trackId] || null;
+    const pausedList = st.paused[trackId] || [];
+    const currentName = (subjectList.find(x => x.state === 'current') || {}).name || '';
+
+    /* Upcoming order: resumed subjects lead, then the plan order or the student's
+       working order. Projected starts are recomputed from position + task count,
+       so a reorder moves every downstream date. */
+    const resumedList = (st.resumed[trackId] || []).map(p => ({
+      name: p.name, state: 'upcoming', total: p.total, done: p.done, startDate: TODAY,
+    }));
+    const planned = subjectList.filter(x => x.state === 'upcoming');
+    /* One pool: a resumed subject is an ordinary orderable row that merely
+       defaults to the front, so the student's order applies to it too. */
+    const pool = [...resumedList, ...planned];
+    const workingOrder = st.order[trackId];
+    /* workingOrder is a snapshot, so anything that joins the pool afterwards
+       (a subject resumed later) must still appear — never drop a pool entry. */
+    let ordered = pool;
+    if (workingOrder) {
+      const named = workingOrder.map(n => pool.find(x => x.name === n)).filter(Boolean);
+      const missing = pool.filter(x => !workingOrder.includes(x.name));
+      ordered = [...missing, ...named];
+    }
+    const curSubj = subjectList.find(x => x.state === 'current');
+    let cursor = curSubj ? addDays(TODAY, curSubj.total - curSubj.done) : TODAY;
+    const upcoming = ordered.map(x => {
+      const projStart = cursor;
+      cursor = addDays(cursor, x.total - x.done);
+      return { ...x, projStart };
+    });
+    const upcomingNames = upcoming.map(x => x.name);
+
+    let statStrip, reinforcement;
+    if (trackDef.kind === 'weeks') {
+      const pending = !ts.done[ts.taskIndex] && !queue[ts.taskIndex].completedAt;
+      statStrip = `Since ${sinceLabel} · ${ESSAY_WEEKS.length}/${ESSAY_TOTAL_WEEKS} weeks logged · This week: ${pending ? 'pending' : 'done'}`;
+      reinforcement = ESSAY_WEEKS.slice().reverse().map(w => ({ name: w.label, meta: w.meta }));
+    } else if (trackDef.kind === 'days') {
+      const pending = !ts.done[ts.taskIndex];
+      statStrip = `Since ${sinceLabel} · ${CA_DAYS_LOGGED} days logged · Today: ${pending ? 'pending' : 'done'}`;
+      reinforcement = [
+        { name: `${CA_DAYS_LOGGED} days logged`, meta: 'since 15 Jul' },
+        { name: 'Quizzes attempted', meta: `${CA_DAYS_LOGGED - 3} of ${CA_DAYS_LOGGED}` },
+      ];
+    } else {
+      const doneSubs = subjectList.filter(x => x.state === 'done');
+      const cs = subjectList.find(x => x.state === 'current');
+      statStrip = `Since ${sinceLabel} · ${doneSubs.length} subject${doneSubs.length === 1 ? '' : 's'} done` +
+        (cs ? ` · ${cs.name} ${cs.done}/${cs.total}` : '');
+      reinforcement = doneSubs.map(x => ({ name: x.name, meta: `${x.total} tasks · ${x.startedOn} – ${x.finishedOn}` }));
+    }
+
+    const thread = THREADS.find(x => x.id === st.thread) || THREADS[0];
+    const msgs = [...CHATS[st.thread], ...st.sent[st.thread]];
+    const shown = WEEKS.slice(Math.max(0, WEEKS.length - st.range));
+
+    return {
+      plainNav: mode === 'bottom',
+      pillNav: mode === 'pill',
+      topTabs: mode === 'top',
+      headerStyle: {
+        borderBottom: '1px solid var(--color-divider)',
+        position: mode === 'top' ? 'sticky' : 'static', top: 0, zIndex: 25,
+        background: 'var(--color-bg)',
+      },
+      mainStyle: { flex: 1, paddingBottom: mode === 'top' ? 'var(--space-4)' : '78px' },
+      tabs: TABS.map(x => {
+        const on = x.id === st.active;
+        return {
+          shortLabel: x.short, label: x.label, icon: x.icon, badge: on ? '' : x.badge, active: on, inactive: !on,
+          pillStyle: {
+            position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px',
+            padding: '7px 2px 6px', minHeight: '52px', borderRadius: '14px', cursor: 'pointer', font: 'inherit',
+            border: on ? '1px solid var(--color-accent-300)' : '1px solid transparent',
+            background: on ? 'var(--color-accent-100)' : 'transparent',
+            color: on ? 'var(--color-accent-700)' : 'var(--color-neutral-700)',
+          },
+          pillLabelStyle: {
+            fontSize: '10px', fontWeight: on ? 700 : 500,
+            color: on ? 'var(--color-accent-700)' : 'var(--color-neutral-700)',
+          },
+          topStyle: {
+            flexShrink: 0, display: 'flex', alignItems: 'center', gap: '6px',
+            padding: on ? '9px 14px 10px' : '8px 14px 9px', minHeight: '40px',
+            borderRadius: 'var(--radius-md) var(--radius-md) 0 0', cursor: 'pointer', font: 'inherit',
+            fontSize: '12.5px', fontWeight: on ? 700 : 500, whiteSpace: 'nowrap',
+            border: '1px solid var(--color-divider)',
+            borderBottomColor: on ? 'var(--color-bg)' : 'var(--color-divider)',
+            background: on ? 'var(--color-bg)' : 'var(--color-neutral-100)',
+            color: on ? 'var(--color-text)' : 'var(--color-neutral-700)',
+            boxShadow: on ? '0 -2px 0 var(--color-accent) inset' : 'none',
+            zIndex: on ? 2 : 1,
+          },
+          select: () => this.setState({ active: x.id }),
+          style: {
+            position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px',
+            padding: '8px 2px 6px', minHeight: '48px', border: '0', background: 'transparent',
+            cursor: 'pointer', font: 'inherit',
+          },
+          dotStyle: {
+            width: on ? '20px' : '6px', height: '6px', borderRadius: '999px',
+            background: on ? 'var(--color-accent-700)' : 'var(--color-neutral-400)',
+            transition: 'width 0.18s ease',
+          },
+          labelStyle: {
+            fontSize: '10.5px', fontWeight: on ? 700 : 500,
+            color: on ? 'var(--color-text)' : 'var(--color-neutral-700)',
+          },
+        };
+      }),
+      panelKicker: t.kicker,
+      todayLabel: `${TODAY.getDate()} ${MONTHS[TODAY.getMonth()]}`,
+      isDaily: st.active === 'daily', isRoadmap: st.active === 'roadmap',
+      isChat: st.active === 'chat', isUploads: st.active === 'uploads',
+      isMentorship: st.active === 'mentorship',
+      noop: pm.guard(() => {}),
+      rootRef: this._rootRef,
+      pmLocked: pm.locked, pmUnlocked: !pm.locked,
+      pmToastStyle: pm.toastStyle, pmToastText: pm.toastText,
+      pmBarStyle: pm.barStyle, pmLockNoteStyle: pm.lockNoteStyle,
+      pmJoinLabel: pm.joinLabel, pmJoinPrice: pm.joinPrice, pmJoinNote: pm.joinNote,
+      pmJoin: pm.onJoin,
+
+      days,
+      weekRangeShort: `${monday.getDate()} – ${last.getDate()} ${MONTHS[last.getMonth()]}`,
+      weekTotal: weekTotal.toFixed(1),
+      prevWeek: () => this.setState({ weekOffset: Math.max(-2, st.weekOffset - 1) }),
+      nextWeek: () => this.setState({ weekOffset: Math.min(0, st.weekOffset + 1) }),
+      thisWeek: () => this.setState({ weekOffset: 0, selected: key(TODAY) }),
+      prevDisabled: st.weekOffset <= -2, nextDisabled: st.weekOffset >= 0,
+
+      consoleKicker: selEntry ? 'Revise entry' : 'Log hours',
+      consoleDateShort: `${DOW[(selDate.getDay() + 6) % 7]} ${selDate.getDate()} ${MONTHS[selDate.getMonth()]}`,
+      consoleSubmitted: selEntry && selEntry.at ? `Submitted ${selEntry.at}` : '',
+      consoleEdited: selEntry && selEntry.edited ? `edited on ${selEntry.edited}` : '',
+      consoleHours: selDraft.hours, consoleReason: selDraft.reason,
+      consoleNeedsReason: selNeedsReason,
+      consoleAction: selEntry ? 'Save' : 'Submit',
+      consoleDisabled: pm.disabled(!selValid),
+      setConsoleHours: ev => this.setDraft(selKey, { hours: ev.target.value }),
+      setConsoleReason: ev => this.setDraft(selKey, { reason: ev.target.value }),
+      consoleSubmit: pm.guard(() => this.submitDay(selKey, selEntry)),
+
+      chartOpen: st.chartOpen,
+      openChart: () => this.setState({ chartOpen: true }),
+      closeChart: () => this.setState({ chartOpen: false }),
+      chartDays: chartDays.map(cd => ({
+        title: `${cd.label}: ${cd.h === null ? 'not logged' : cd.h.toFixed(1) + ' h'}`,
+        barStyle: {
+          display: 'block', width: '100%',
+          height: cd.h === null ? '2px' : `${Math.max(2, Math.min(100, (cd.h / 8) * 100))}%`,
+          background: cd.h === null ? 'var(--color-neutral-300)' : 'var(--color-accent-400)',
+          borderRadius: '3px 3px 0 0',
+        },
+      })),
+      chartWeeks: [0, 1, 2, 3].map(w => {
+        const d = addDays(TODAY, -27 + w * 7);
+        return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+      }),
+      chartSummary: `${chartTotal.toFixed(1)} h across ${chartLogged} logged days`,
+
+      curTitle: cur.title,
+      curVideoTitle: cur.video.title, curVideoLen: cur.video.len, curVideoUrl: cur.video.url,
+      curNotesTitle: cur.notes.title, curNotesMeta: cur.notes.meta, curNotesUrl: cur.notes.url,
+      curTestTitle: cur.test.title, curTestMeta: cur.test.meta, curTestUrl: cur.test.url,
+      isHistory: history, notHistory: !history, notEditable: !editable,
+      curKicker: history ? `Completed task · ${cur.day}` : future ? `Upcoming task · ${cur.day}` : `Current task · ${cur.day}`,
+      curKickerStyle: {
+        fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase',
+        color: editable ? 'var(--color-accent-700)' : 'var(--color-neutral-700)',
+      },
+      curStateLabel: history ? `Completed ${stamp}` : future ? 'Preview · locked in queue' : '',
+      curStateStyle: {
+        marginTop: '4px', fontSize: '11px', fontVariantNumeric: 'tabular-nums',
+        color: 'var(--color-neutral-700)',
+      },
+      prevTask: () => this.setTrackState({ viewIndex: Math.max(0, ts.viewIndex - 1) }),
+      nextTask: () => this.setTrackState({ viewIndex: Math.min(queue.length - 1, ts.viewIndex + 1) }),
+      prevTaskDisabled: ts.viewIndex <= 0 || st.phase !== 'idle',
+      nextTaskDisabled: ts.viewIndex >= queue.length - 1 || st.phase !== 'idle',
+      atCurrent: ts.viewIndex === ts.taskIndex,
+      backToCurrent: () => this.setTrackState({ viewIndex: ts.taskIndex }),
+      rowNotesStyle: this.row(c.notes, false),
+      rowTestStyle: this.row(c.tested, true),
+      notesTextStyle: this.rowText(c.notes),
+      testTextStyle: this.rowText(c.tested),
+      donePill: {
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '7px',
+        minHeight: '40px', padding: '0 var(--space-3)', flex: '0 0 auto',
+        border: '1px solid var(--color-accent-2-700)', borderRadius: '999px',
+        background: 'var(--color-accent-2-700)', color: 'var(--color-bg)',
+        fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 600,
+        cursor: editable ? 'pointer' : 'default', whiteSpace: 'nowrap',
+      },
+      reopenBtn: {
+        display: 'inline-grid', placeItems: 'center', flex: '0 0 auto',
+        minWidth: '40px', minHeight: '40px', padding: '0 10px',
+        border: '1px solid var(--color-divider)', borderRadius: '999px',
+        background: 'transparent', color: 'var(--color-accent-700)', cursor: 'pointer',
+      },
+
+      videoDone: c.video, videoIdle: !c.video,
+      notesDone: c.notes, notesIdle: !c.notes,
+      testDone: c.tested, testIdle: !c.tested,
+      uploaded: c.uploaded, uploadIdle: !c.uploaded,
+      showUpload: ['GS', 'Optional', 'Essay'].includes(trackId),
+
+      taskRow1: this.taskRow(true),
+      taskRow2: this.taskRow(false),
+      taskRow3: this.taskRow(false),
+      badgeStyle: {
+        flex: '0 0 auto', width: '22px', height: '22px', borderRadius: '50%',
+        display: 'grid', placeItems: 'center',
+        border: '1px solid var(--color-divider)', background: 'var(--color-neutral-100)',
+        fontFamily: 'var(--font-heading)', fontSize: '9.5px', fontVariantNumeric: 'tabular-nums',
+        color: 'var(--color-neutral-700)',
+      },
+      rowLabelStyle: {
+        flex: '1 1 auto', minWidth: 0, fontFamily: 'var(--font-heading)', fontSize: '13px',
+        fontWeight: 600, whiteSpace: 'nowrap',
+      },
+      openVideo: this.linkOpen('video', editable, future, cur.day, cur.video.url),
+      openNotes: this.linkOpen('notes', editable, future, cur.day, cur.notes.url),
+      openTest: this.linkOpen('tested', editable, future, cur.day, cur.test.url),
+      rowActionBtn: { minHeight: '40px', padding: '0 var(--space-3)', fontSize: '12.5px', flex: '0 0 auto' },
+      tickPill: {
+        display: 'inline-grid', placeItems: 'center', flex: '0 0 auto',
+        minWidth: '40px', minHeight: '40px', padding: '0 10px',
+        border: '1px solid var(--color-accent-2-700)', borderRadius: '999px',
+        background: 'var(--color-accent-2-700)', color: 'var(--color-bg)',
+        fontSize: '14px', fontWeight: 700, cursor: editable ? 'pointer' : 'default',
+      },
+
+      revertVideo: pm.guard(() => { if (editable) this.setCheck('video', false); }),
+      revertNotes: pm.guard(() => { if (editable) this.setCheck('notes', false); }),
+      revertTest: pm.guard(() => { if (editable) this.setCheck('tested', false); }),
+      markUpload: pm.guard(() => { if (editable) this.setCheck('uploaded', !c.uploaded); }),
+      revertUpload: pm.guard(() => { if (editable) this.setCheck('uploaded', false); }),
+
+      historyLabel: ts.partial[ts.viewIndex] ? 'Partially done' : 'Submitted',
+
+      completeDisabled: pm.disabled(future ? false : (!completeReady || st.phase !== 'idle')),
+      completeBtn: {
+        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1px',
+        width: '100%', minHeight: '48px', padding: '5px var(--space-4)',
+        border: '1px solid var(--color-accent-600)', borderRadius: '999px',
+        background: completeLive ? '#B45309' : 'var(--color-neutral-100)',
+        borderColor: completeLive ? '#B45309' : 'var(--color-neutral-300)',
+        color: completeLive ? '#FFFFFF' : 'var(--color-neutral-700)',
+        boxShadow: completeLive ? 'var(--shadow-sm)' : 'none',
+        cursor: 'pointer',
+      },
+      completeSub: {
+        fontSize: '11px', fontWeight: 400,
+        color: completeLive ? 'color-mix(in srgb, var(--color-bg) 82%, transparent)' : 'var(--color-neutral-700)',
+      },
+      completeTap: pm.guard(() => {
+        if (future) { this.openDialog({ kind: 'blocked', day: queue[ts.taskIndex].day }); return; }
+        if (!completeReady) return;
+        if (c.uploaded) { this.submit('full'); return; }
+        const list = [];
+        if (c.notes) list.push('Active recall notes — marked done by you');
+        if (c.tested) list.push('Test attempted — marked done by you');
+        this.openDialog({ kind: 'complete', list });
+      }),
+
+      partialDisabled: pm.disabled(future ? false : (!c.video || st.phase !== 'idle')),
+      partialBtn: {
+        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1px',
+        width: '100%', minHeight: '44px', padding: '4px var(--space-4)',
+        border: partialLive ? '1px solid var(--color-neutral-500)' : '1px solid var(--color-neutral-300)',
+        borderRadius: '999px', background: 'var(--color-neutral-100)',
+        color: partialLive ? 'var(--color-text)' : 'var(--color-neutral-700)',
+        cursor: 'pointer',
+      },
+      partialSub: { fontSize: '11px', fontWeight: 400, color: 'var(--color-neutral-700)' },
+      partialTap: pm.guard(() => {
+        if (future) { this.openDialog({ kind: 'blocked', day: queue[ts.taskIndex].day }); return; }
+        if (!c.video) return;
+        this.openDialog({ kind: 'partial' });
+      }),
+
+      dialogOpen: !!dlg,
+      dialogTitle: dlg ? (
+        dlg.kind === 'pause' ? 'Pause this subject?'
+        : dlg.kind === 'reorder' ? 'Reordering needs mentor approval'
+        : dlg.kind === 'break' ? 'Request a break?'
+        : dlg.kind === 'reactivate' ? 'Request reactivation?'
+        : dlg.kind === 'ready' ? 'Tell your mentor you\u2019re ready?'
+        : dlg.kind === 'partial' ? 'Move on and finish this later?'
+        : dlg.kind === 'complete' ? 'Send this to your mentor?'
+        : dlg.kind === 'blocked' ? `Complete ${dlg.day} first`
+        : 'Open a task you haven\u2019t reached?'
+      ) : '',
+      dialogBody: dlg ? (
+        dlg.kind === 'pause' ? `Pausing ${dlg.subject} needs your mentor\u2019s approval. Your progress is kept, and the subject waits under Paused subjects once approved.`
+        : dlg.kind === 'reorder' ? 'You can arrange the upcoming subjects and submit the order. Nothing changes until your mentor approves it — they may also adjust the order first.'
+        : dlg.kind === 'break' ? 'Your mentor reviews break requests before your account changes. Daily tasks stay paused for the break.'
+        : dlg.kind === 'reactivate' ? 'This sends your mentor a message asking them to reactivate your account. Only a mentor can lift an inactive status.'
+        : dlg.kind === 'ready' ? 'Your mentor will move you back to Active and reopen your daily tasks.'
+        : dlg.kind === 'partial' ? 'The task moves to Partially done in Roadmap, and tomorrow\u2019s task opens. You can finish it there any time.'
+        : dlg.kind === 'complete' ? 'These items are self-reported, so your mentor sees them as your own record:'
+        : dlg.kind === 'blocked' ? 'Only the task at the front of your queue can be completed. Finish it and this one opens next.'
+        : 'You can look ahead, but nothing you open here counts toward the current task.'
+      ) : '',
+      dialogHasList: !!(dlg && dlg.list && dlg.list.length),
+      dialogList: (dlg && dlg.list) || [],
+      dialogTwoWay: !!(dlg && dlg.kind !== 'blocked'),
+      dialogNo: dlg && dlg.kind === 'partial' ? 'No, stay here' : 'Cancel',
+      dialogYesLabel: dlg ? (
+        dlg.kind === 'pause' ? 'Send request'
+        : dlg.kind === 'reorder' ? 'Start reordering'
+        : dlg.kind === 'break' ? 'Send request'
+        : dlg.kind === 'reactivate' ? 'Send message'
+        : dlg.kind === 'ready' ? 'Send message'
+        : dlg.kind === 'partial' ? 'Yes, move on'
+        : dlg.kind === 'complete' ? 'Yes, submit'
+        : dlg.kind === 'blocked' ? 'Got it'
+        : 'Open anyway'
+      ) : '',
+      dialogYes: () => {
+        const d = this.state.dialog;
+        this.setState({ dialog: null });
+        if (!d) return;
+        if (d.kind === 'pause') this.requestPause(d.subject, d.reason);
+        else if (d.kind === 'reorder') this.setState({ reorderMode: true });
+        else if (d.kind === 'break') {
+          this.setState({ breakReq: { reason: d.reason, mode: d.mode, date: d.date, at: stampToday() } });
+        }
+        else if (d.kind === 'reactivate' || d.kind === 'ready') this.setState({ active: 'chat' });
+        else if (d.kind === 'complete') this.submit('full');
+        else if (d.kind === 'partial') this.submit('partial');
+        else if (d.kind === 'futureLink' && d.url) window.open(d.url, '_blank', 'noopener');
+      },
+      closeDialog: () => this.setState({ dialog: null }),
+      stopBubble: ev => ev.stopPropagation(),
+
+      rmSubjects: st.rmView === 'subjects', rmPartial: st.rmView === 'partial',
+      showSubjects: () => this.setState({ rmView: 'subjects' }),
+      showPartial: () => this.setState({ rmView: 'partial' }),
+      partialCount: partialIdx.length,
+      partialEmpty: partialIdx.length === 0,
+      segSubjects: this.seg(st.rmView === 'subjects'),
+      segPartial: this.seg(st.rmView === 'partial'),
+      partialTasks: partialIdx.map(i => {
+        const t = queue[i];
+        const pc = ts.partialChecks[i] || {};
+        const mains = ['GS', 'Optional', 'Essay'].includes(trackId);
+        const cRow = (first) => ({
+          display: 'flex', alignItems: 'center', gap: 'var(--space-2)',
+          minHeight: '38px', padding: '2px 0',
+          borderTop: first ? '0' : '1px solid color-mix(in srgb, var(--color-divider) 55%, transparent)',
+        });
+        const cBadge = {
+          flex: '0 0 auto', width: '19px', height: '19px', borderRadius: '50%',
+          display: 'grid', placeItems: 'center',
+          border: '1px solid var(--color-divider)', background: 'var(--color-neutral-100)',
+          fontFamily: 'var(--font-heading)', fontSize: '9px', fontVariantNumeric: 'tabular-nums',
+          color: 'var(--color-neutral-700)',
+        };
+        const cLabel = {
+          flex: '1 1 auto', minWidth: 0, fontFamily: 'var(--font-heading)',
+          fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap',
+        };
+        const cArrow = {
+          display: 'inline-grid', placeItems: 'center', flex: '0 0 auto',
+          minWidth: '36px', minHeight: '36px', padding: '0 9px',
+          border: '1px solid var(--color-divider)', borderRadius: '999px',
+          background: 'transparent', color: 'var(--color-accent-700)', cursor: 'pointer',
+        };
+        const cTick = {
+          display: 'inline-grid', placeItems: 'center', flex: '0 0 auto',
+          minWidth: '36px', minHeight: '36px', padding: '0 9px',
+          border: '1px solid var(--color-accent-2-700)', borderRadius: '999px',
+          background: 'var(--color-accent-2-700)', color: 'var(--color-bg)',
+          fontSize: '13px', fontWeight: 700, cursor: 'pointer',
+        };
+        const ready = pc.notes || pc.tested;
+        return {
+          day: t.day, title: t.title,
+          rows: [
+            { num: '01', label: 'Watch Video', url: t.video.url, done: pc.video !== false,
+              aria: 'Open the video again', doneAria: 'Watched — tap to undo',
+              open: pm.guard(() => this.setPartialCheck(i, 'video', true)),
+              revert: pm.guard(() => this.setPartialCheck(i, 'video', false)) },
+            { num: '02', label: 'Recall Notes', url: t.notes.url, done: !!pc.notes,
+              aria: 'Open the notes', doneAria: 'Notes done — tap to undo',
+              open: pm.guard(() => this.setPartialCheck(i, 'notes', true)),
+              revert: pm.guard(() => this.setPartialCheck(i, 'notes', false)) },
+            { num: '03', label: 'Take Test', url: t.test.url, done: !!pc.tested,
+              aria: 'Open the test', doneAria: 'Test done — tap to undo',
+              open: pm.guard(() => this.setPartialCheck(i, 'tested', true)),
+              revert: pm.guard(() => this.setPartialCheck(i, 'tested', false)) },
+          ].map((r, ri) => ({ ...r, rowStyle: cRow(ri === 0), badgeStyle: cBadge, labelStyle: cLabel, arrowStyle: cArrow, tickStyle: cTick })),
+          showUpload: mains,
+          uploadRowStyle: cRow(false), uploadBadge: cBadge, uploadLabelStyle: cLabel,
+          uploadLabel: pc.uploaded ? 'Uploaded' : 'Upload',
+          uploadBtnStyle: pc.uploaded ? cTick : { ...cArrow, minWidth: 'auto', padding: '0 var(--space-3)', fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: 600 },
+          toggleUpload: pm.guard(() => this.setPartialCheck(i, 'uploaded', !pc.uploaded)),
+          completeDisabled: pm.disabled(!ready),
+          complete: pm.guard(() => { if (ready) this.clearPartial(i); }),
+          completeBtn: {
+            width: '100%', minHeight: '44px', marginTop: 'var(--space-3)',
+            border: '1px solid var(--color-accent-600)', borderRadius: '999px',
+            background: ready ? '#B45309' : 'transparent',
+            borderColor: ready ? '#B45309' : 'var(--color-divider)',
+            color: ready ? '#FFFFFF' : 'var(--color-neutral-700)',
+            fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 700,
+            cursor: 'pointer',
+          },
+        };
+      }),
+      activeAnim: {
+        position: 'relative', zIndex: 2,
+        animation: st.phase === 'out' ? 'dcm-clear 0.25s cubic-bezier(0.4,0,1,1) both'
+          : st.phase === 'in' ? 'dcm-forward 0.36s cubic-bezier(0.16,0.84,0.44,1) both' : 'none',
+      },
+      submitAnim: {
+        animation: st.phase === 'out' ? 'dcm-clear-fade 0.25s ease both'
+          : st.phase === 'in' ? 'dcm-forward 0.36s 0.04s cubic-bezier(0.16,0.84,0.44,1) both' : 'none',
+      },
+      sliverStyle: {
+        position: 'absolute', left: '8px', right: '8px', top: '9px', bottom: '-8px',
+        border: '1px solid var(--color-divider)', borderRadius: 'var(--radius-lg)',
+        background: 'var(--color-neutral-100)', zIndex: 1,
+        display: editable ? 'block' : 'none',
+        animation: st.phase === 'out' ? 'dcm-sliver-rise 0.25s ease both' : 'none',
+      },
+
+      trackChips: TRACKS.map(x => {
+        const sel = x.id === trackId;
+        return {
+          label: x.label, selected: sel,
+          select: () => this.setState({ track: x.id }),
+          style: {
+            flexShrink: 0, cursor: 'pointer', font: 'inherit', whiteSpace: 'nowrap',
+            fontSize: '12px', fontWeight: x.highlighted ? 700 : 500,
+            padding: '6px 13px', minHeight: '32px', borderRadius: '999px',
+            background: x.highlighted ? 'var(--color-accent-700)' : 'transparent',
+            color: x.highlighted ? 'var(--color-bg)' : 'var(--color-neutral-700)',
+            border: x.highlighted ? '1px solid var(--color-accent)' : '1px solid var(--color-neutral-400)',
+            outline: sel ? '2px solid var(--color-accent-700)' : 'none', outlineOffset: '2px',
+            opacity: x.highlighted ? 1 : 0.75,
+          },
+          dotStyle: {
+            width: '5px', height: '5px', borderRadius: '50%',
+            background: x.highlighted ? 'var(--color-accent-2-500)' : 'transparent',
+          },
+        };
+      }),
+      statStrip: statStrip,
+      doneHeading: trackDef.kind === 'weeks' ? 'Essays submitted'
+        : trackDef.kind === 'days' ? 'Daily log' : 'Completed subjects',
+      subjectSectionStyle: { display: trackDef.kind === 'subjects' ? 'block' : 'none' },
+      doneSubjects: reinforcement.map((x, i) => ({
+        name: x.name, meta: x.meta,
+        rowStyle: {
+          display: 'flex', alignItems: 'center', gap: 'var(--space-2)', padding: 'var(--space-2) 0',
+          borderTop: i === 0 ? '0' : '1px solid color-mix(in srgb, var(--color-divider) 45%, transparent)',
+          color: 'var(--color-neutral-700)',
+        },
+      })),
+      activeSubjects: subjectList.filter(x => x.state === 'current').map(x => subjectCard(x, true)),
+      upcomingSubjects: upcoming.map((x, i) => ({
+        ...subjectCard(x, false),
+        posLabel: `${i + 1} of ${upcoming.length}`,
+        upDisabled: pm.disabled(i === 0),
+        downDisabled: pm.disabled(i === upcoming.length - 1),
+        moveUp: pm.guard(() => this.moveUpcoming(upcomingNames, i, Math.max(0, i - 1))),
+        moveDown: pm.guard(() => this.moveUpcoming(upcomingNames, i, Math.min(upcoming.length - 1, i + 1))),
+        moveStyle: {
+          minWidth: '40px', minHeight: '40px', borderRadius: '999px',
+          border: '1px solid var(--color-divider)', background: 'transparent',
+          color: 'var(--color-accent-700)', cursor: 'pointer', fontSize: '13px',
+        },
+      })),
+
+      pauseIdle: !pauseReq, pausePending: !!pauseReq,
+      pauseNote: pauseReq ? `${pauseReq.reason} · sent ${pauseReq.at} · awaiting mentor` : '',
+      pauseBtnStyle: {
+        minHeight: '38px', padding: '0 var(--space-3)', borderRadius: '999px',
+        border: '1px solid var(--color-divider)', background: 'transparent',
+        fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: 600,
+        color: 'var(--color-neutral-800)', cursor: 'pointer',
+      },
+      askPause: pm.guard(() => this.openDialog({ kind: 'pause', subject: currentName })),
+
+      hasPaused: pausedList.length > 0,
+      pausedSubjects: pausedList.map(p => {
+        const open = st.pausedOpen === p.name;
+        return {
+          name: p.name, open,
+          meta: `${p.done}/${p.total} tasks · paused ${p.at}`,
+          rowStyle: {
+            display: 'flex', flexDirection: 'column',
+            borderTop: '1px solid color-mix(in srgb, var(--color-divider) 55%, transparent)',
+          },
+          headStyle: {
+            display: 'flex', alignItems: 'center', gap: 'var(--space-2)',
+            minHeight: '42px', padding: '0', border: 0, background: 'transparent',
+            cursor: 'pointer', textAlign: 'left', width: '100%',
+          },
+          chevronStyle: {
+            display: 'inline-grid', placeItems: 'center', width: '16px',
+            color: 'var(--color-neutral-700)', fontSize: '15px',
+            transform: open ? 'rotate(90deg)' : 'none', transition: 'transform 0.15s ease',
+          },
+          resumeStyle: {
+            minHeight: '36px', padding: '0 var(--space-3)', borderRadius: '999px',
+            border: '1px solid #B45309', background: '#B45309',
+            color: '#FFFFFF', fontFamily: 'var(--font-heading)',
+            fontSize: '12px', fontWeight: 700, cursor: 'pointer',
+          },
+          toggle: () => this.setState({ pausedOpen: open ? null : p.name }),
+          resume: pm.guard(() => this.resumeSubject(p.name)),
+        };
+      }),
+
+      reordering: st.reorderMode,
+      reorderPending: !!st.reorderPending[trackId],
+      reorderIdle: !st.reorderMode && !st.reorderPending[trackId],
+      reorderLinkStyle: {
+        border: 0, background: 'transparent', padding: '10px 4px', margin: '-10px 0', cursor: 'pointer',
+        font: 'inherit', fontSize: '10.5px', color: 'var(--color-accent-700)',
+        textDecoration: 'underline', textUnderlineOffset: '2px', marginLeft: 'auto',
+      },
+      reorderSubmitStyle: {
+        minHeight: '40px', padding: '0 var(--space-4)', borderRadius: '999px',
+        border: '1px solid #B45309', background: '#B45309',
+        color: '#FFFFFF', fontFamily: 'var(--font-heading)',
+        fontSize: '11px', fontWeight: 700, cursor: 'pointer',
+      },
+      askReorder: pm.guard(() => this.openDialog({ kind: 'reorder' })),
+      cancelReorder: pm.guard(() => this.setState(prev => ({
+        reorderMode: false, order: { ...prev.order, [trackId]: undefined },
+      }))),
+      submitReorder: pm.guard(() => this.setState(prev => ({
+        reorderMode: false, reorderPending: { ...prev.reorderPending, [trackId]: true },
+      }))),
+
+      acctLabel: ACCT[acct].label,
+      acctNote: st.breakReq && acct === 'active'
+        ? `Break requested ${st.breakReq.at}` : '',
+      acctBadgeStyle: {
+        display: 'inline-flex', alignItems: 'center', gap: '5px',
+        padding: '2px 8px', borderRadius: '999px',
+        border: `1px solid ${ACCT[acct].bd}`, background: ACCT[acct].bg,
+        fontSize: '9.5px', letterSpacing: '0.1em', textTransform: 'uppercase',
+        color: ACCT[acct].fg, whiteSpace: 'nowrap',
+      },
+      acctDotStyle: {
+        width: '5px', height: '5px', borderRadius: '50%', background: ACCT[acct].fg,
+      },
+      acctLinkStyle: {
+        border: 0, background: 'transparent', padding: '9px 4px', margin: '-9px -4px',
+        cursor: 'pointer', font: 'inherit', fontSize: '10px',
+        color: 'var(--color-accent-700)', textDecoration: 'underline', textUnderlineOffset: '2px',
+      },
+      acctActionLabel: acct === 'inactive' ? 'Request reactivation'
+        : acct === 'break' ? 'Tell mentor I\u2019m ready'
+        : st.breakReq ? 'Withdraw break request'
+        : 'Take a break',
+      acctAction: pm.guard(() => {
+        if (acct === 'inactive') this.openDialog({ kind: 'reactivate' });
+        else if (acct === 'break') this.openDialog({ kind: 'ready' });
+        else if (st.breakReq) this.setState({ breakReq: null });
+        else this.openDialog({ kind: 'break' });
+      }),
+
+      reasonOptions: REASONS,
+      dialogReason: dlg ? dlg.reason : REASONS[0],
+      setDialogReason: ev => this.patchDialog({ reason: ev.target.value }),
+      dialogDate: dlg ? dlg.date : '',
+      setDialogDate: ev => this.patchDialog({ date: ev.target.value }),
+      dialogHasReason: !!(dlg && (dlg.kind === 'pause' || dlg.kind === 'break')),
+      dialogHasReturn: !!(dlg && dlg.kind === 'break'),
+      returnFixed: !!(dlg && dlg.mode === 'fixed'),
+      returnOpen: !!(dlg && dlg.mode === 'open'),
+      pickFixed: () => this.patchDialog({ mode: 'fixed' }),
+      pickOpen: () => this.patchDialog({ mode: 'open' }),
+      returnFixedStyle: this.seg(!!(dlg && dlg.mode === 'fixed')),
+      returnOpenStyle: this.seg(!!(dlg && dlg.mode === 'open')),
+
+      threads: THREADS.map(x => ({
+        name: x.name, role: x.role, initials: x.initials,
+        select: () => this.setState({ thread: x.id }),
+        style: {
+          flexShrink: 0, display: 'flex', alignItems: 'center', gap: 'var(--space-2)',
+          padding: '7px 12px 7px 8px', borderRadius: '999px', cursor: 'pointer', font: 'inherit',
+          minHeight: '44px', textAlign: 'left',
+          border: x.id === st.thread ? '1px solid var(--color-accent-400)' : '1px solid var(--color-divider)',
+          background: x.id === st.thread ? 'var(--color-accent-100)' : 'var(--color-bg)',
+          color: x.id === st.thread ? 'var(--color-text)' : 'var(--color-neutral-700)',
+        },
+        avatarStyle: {
+          width: '26px', height: '26px', borderRadius: '50%', flexShrink: 0,
+          border: '1px solid var(--color-divider)', background: 'var(--color-neutral-200)',
+          display: 'grid', placeItems: 'center', fontSize: '10px', fontWeight: 600,
+        },
+      })),
+      chatName: thread.name, chatInitials: thread.initials, chatPresence: thread.presence,
+      chatDotStyle: {
+        width: '6px', height: '6px', borderRadius: '50%',
+        background: thread.online ? 'var(--color-accent-2-500)' : 'var(--color-neutral-400)',
+      },
+      messages: msgs.map(m => ({
+        divider: m.divider || '', text: m.text || '', meta: m.meta || '',
+        wrapStyle: {
+          display: 'flex', flexDirection: 'column', gap: '3px',
+          alignItems: m.divider ? 'center' : (m.from === 'me' ? 'flex-end' : 'flex-start'),
+          paddingTop: m.divider ? 'var(--space-2)' : 0,
+        },
+        bubbleStyle: {
+          maxWidth: '84%', fontSize: '13.5px', lineHeight: 1.6,
+          padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-md)',
+          border: '1px solid ' + (m.from === 'me' ? 'var(--color-accent-300)' : 'var(--color-divider)'),
+          background: m.from === 'me' ? 'var(--color-accent-100)' : 'var(--color-neutral-100)',
+          textWrap: 'pretty',
+        },
+      })),
+      draft: st.draft,
+      setDraft: e => this.setState({ draft: e.target.value }),
+      draftKey: e => { if (e.key === 'Enter') { e.preventDefault(); this.sendMsg(); } },
+      send: pm.guard(() => this.sendMsg()),
+      sendDisabled: pm.disabled(!st.draft.trim()),
+
+      uploadStat: `${UPLOADS.filter(u => u.evaluated).length} evaluated · ${UPLOADS.filter(u => !u.evaluated).length} pending`,
+      uploads: UPLOADS.map(u => ({
+        code: u.code, title: u.title, pages: u.pages, submittedOn: u.submittedOn, fileName: u.fileName,
+        evaluated: u.evaluated, evalOn: u.evalOn, evalNote: u.evalNote, score: u.score, evalPages: u.evalPages,
+        status: u.evaluated ? 'Evaluated' : 'Pending',
+        statusStyle: {
+          fontSize: '10.5px', letterSpacing: '0.04em', padding: '3px 10px', whiteSpace: 'nowrap',
+          borderRadius: '999px',
+          border: '1px solid ' + (u.evaluated ? 'var(--color-ok-bd)' : 'var(--color-accent-300)'),
+          background: u.evaluated ? 'var(--color-ok-bg)' : 'var(--color-accent-100)',
+          color: u.evaluated ? 'var(--color-ok-fg)' : 'var(--color-accent-700)',
+        },
+        sheetStyle: {
+          width: '32px', height: '42px', flexShrink: 0, display: 'grid', placeItems: 'center',
+          border: '1px solid var(--color-neutral-400)', borderRadius: '6px',
+          background: 'var(--color-neutral-100)', fontSize: '9.5px',
+          color: 'var(--color-neutral-700)', fontVariantNumeric: 'tabular-nums',
+        },
+        evalSheetStyle: {
+          width: '32px', height: '42px', flexShrink: 0, display: 'grid', placeItems: 'center',
+          border: u.evaluated ? '1px solid var(--color-accent-400)' : '1px dashed var(--color-neutral-400)',
+          borderRadius: '6px', background: u.evaluated ? 'var(--color-accent-100)' : 'transparent',
+          fontSize: '9.5px', color: 'var(--color-neutral-700)', fontVariantNumeric: 'tabular-nums',
+        },
+        evalPaneStyle: {
+          display: 'flex', alignItems: 'center', gap: 'var(--space-3)',
+          padding: 'var(--space-2)', borderRadius: 'var(--radius-md)',
+          background: u.evaluated ? 'transparent' : 'var(--color-neutral-100)',
+          border: '1px solid ' + (u.evaluated ? 'transparent' : 'var(--color-divider)'),
+          opacity: u.evaluated ? 1 : 0.78,
+        },
+      })),
+
+      ranges: [4, 8, 12].map(n => ({
+        label: `${n}w`,
+        select: () => this.setState({ range: n }),
+        style: {
+          cursor: 'pointer', font: 'inherit', fontSize: '11.5px', fontWeight: st.range === n ? 700 : 500,
+          padding: '7px 12px', minHeight: '34px', border: '0',
+          borderLeft: n === 4 ? '0' : '1px solid var(--color-divider)',
+          background: st.range === n ? 'var(--color-accent-100)' : 'transparent',
+          color: st.range === n ? 'var(--color-accent-700)' : 'var(--color-neutral-700)',
+        },
+      })),
+      weeks: shown.map(w => ({
+        label: w.label, title: `${w.label}: ${w.hours.toFixed(1)} h · ${Math.round(w.rate * 100)}% tasks`,
+        barStyle: {
+          display: 'block', width: '100%', maxWidth: '26px',
+          height: `${Math.max(2, (w.hours / 50) * 100)}%`,
+          background: 'var(--color-accent-400)', border: '1px solid var(--color-accent-600)',
+          borderBottom: '0', borderRadius: '6px 6px 0 0',
+        },
+      })),
+      ratePoints: shown.map((w, i) => {
+        const x = ((i + 0.5) / shown.length) * 100;
+        return `${x.toFixed(2)},${(100 - w.rate * 100).toFixed(2)}`;
+      }).join(' '),
+      trendStats: [
+        { label: 'Avg hours / week', value: `${(shown.reduce((s, w) => s + w.hours, 0) / shown.length).toFixed(1)} h`, note: `last ${st.range} weeks` },
+        { label: 'Task completion', value: `${Math.round((shown.reduce((s, w) => s + w.rate, 0) / shown.length) * 100)}%`, note: 'of assigned tasks' },
+        { label: 'Best week', value: `${Math.max(...shown.map(w => w.hours)).toFixed(1)} h`, note: shown.reduce((a, b) => (b.hours > a.hours ? b : a)).label },
+        { label: 'Days logged', value: `${shown.length * 7 - 4} / ${shown.length * 7}`, note: 'four days unlogged' },
+      ],
+      sessions: SESSIONS.map(s => ({ title: s.title, date: s.date, note: s.note, length: s.length })),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

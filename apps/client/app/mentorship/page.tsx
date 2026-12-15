@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useStudentAuth } from '@/contexts/StudentAuthContext';
 import PurchaseConfirmModal from '@/components/PurchaseConfirmModal';
+import Footer from '@/components/Footer';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 
@@ -232,7 +233,17 @@ export default function MentorshipLandingPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#FAFAF8] text-[#1E3A5F] font-sans pb-24">
+        <div className="min-h-screen bg-[#FAFAF8] text-[#1E3A5F] font-sans flex flex-col">
+            {/* Sticky Mentorship Section Bar (MS-Landing-D.dc.html) */}
+            <div className="sticky top-0 z-20 bg-white border-b border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+                <div className="max-w-[1240px] mx-auto px-4 md:px-6 h-[52px] flex items-stretch">
+                    <nav aria-label="Mentorship sections" className="flex">
+                        <span className="inline-flex items-center pt-[3px] border-b-[3.5px] border-[#D97706] text-[#1E3A5F] font-bold text-[14px]">
+                            Mentorship
+                        </span>
+                    </nav>
+                </div>
+            </div>
             {/* ─── Sticky Join Bar (Scrolled Detail Mode) ────────────────────────────── */}
             {view === 'detail' && scrolled && (
                 <div className="fixed top-16 left-0 right-0 z-30 bg-amber-50 border-b border-amber-200 shadow-sm animate-in slide-in-from-top duration-200">
@@ -413,7 +424,7 @@ export default function MentorshipLandingPage() {
                                         setView('detail');
                                         window.scrollTo({ top: 0, behavior: 'smooth' });
                                     }}
-                                    className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-amber-300 shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer flex flex-col justify-between group"
+                                    className="ds-card bg-white rounded-2xl p-6 border border-[#E9C46A] hover:border-[#D29713] shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer flex flex-col justify-between group"
                                 >
                                     <div className="space-y-4">
                                         {/* Header Tags */}
@@ -1155,6 +1166,7 @@ export default function MentorshipLandingPage() {
                     </div>
                 </div>
             )}
+            <Footer />
         </div>
     );
 }

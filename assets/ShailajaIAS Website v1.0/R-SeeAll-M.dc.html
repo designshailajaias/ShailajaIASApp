@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resources – See all (mobile prototype)</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF8}
+a{color:#1E3A5F}
+.tap:active{background:#F1F5F9}
+[data-grp]{scroll-margin-top:110px}
+select{font-family:Inter,sans-serif}
+.rcard{transition:border-color .15s ease,box-shadow .15s ease}.rcard:hover{border-color:#D97706 !important;box-shadow:0 4px 12px rgba(15,23,42,0.06)}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 430px; margin: 0 auto; min-height: 100%; background: #FAFAF8; font-family: Inter, system-ui, sans-serif; color: #0F172A">
+  <header style="background: #FFFFFF; height: 52px; padding: 0 4px 0 12px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #F1F5F9">
+    <a href="Home-Mobile.dc.html" aria-label="Shailaja IAS home" style="display: inline-flex; align-items: center; gap: 7px; text-decoration: none; flex-grow: 1; min-width: 0"><img src="./assets/30b4ffd62dafa4003b3ef9f5a671f41c.png" alt="" width="30" height="30" style="width: 30px; height: 30px"><img src="./assets/b64618fc7aa64a7bd1379ef71fe1c2f5.png" alt="Shailaja IAS" width="96" height="19" style="width: 96px; height: auto"></a>
+    <a href="Premium-Mobile.dc.html" aria-label="Premium mentorship" title="Premium mentorship" style="width: 36px; height: 36px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #E9C46A; background: #FFFBEB; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z" fill="#D29713"></path><path d="M5 21h14" stroke="#D29713" stroke-width="2" stroke-linecap="round"></path></svg></a>
+    <a href="ComingSoon-Mobile.dc.html" aria-label="Search" style="cursor: pointer; box-sizing: border-box; text-align: center; text-decoration: none; width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #1E3A5F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></a>
+    <a href="Menu-Mobile.dc.html" aria-label="Menu" style="cursor: pointer; box-sizing: border-box; text-align: center; text-decoration: none; width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #1E3A5F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></a>
+  </header>
+
+  <div style="position: sticky; top: 0; z-index: 20; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; box-shadow: 0 1px 2px rgba(0,0,0,0.05)">
+    <div style="{{topStyle}}">
+      <nav aria-label="Resources sections" style="padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 1px solid #F1F5F9">
+        <a href="R-Landing-M.dc.html" style="display: inline-flex; align-items: center; gap: 3px; height: 44px; font-size: 12px; font-weight: 500; color: #64748B; text-decoration: none">Resources</a><span aria-hidden="true" style="display: inline-flex"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button style="{{t.styleM}}" onClick="{{t.pick}}">{{t.short}}</button></sc-for>
+      </nav>
+    </div>
+    <sc-if value="{{hasJump}}" hint-placeholder-val="{{ true }}">
+    <div style="padding: 0 14px; display: flex; align-items: center; gap: 12px; height: 44px">
+      <sc-for list="{{jump}}" as="j" hint-placeholder-count="4"><sc-if value="{{j.isLink}}" hint-placeholder-val="{{ true }}"><a href="{{j.href}}" style="{{j.style}}">{{j.label}}</a></sc-if><sc-if value="{{j.isText}}" hint-placeholder-val="{{ false }}"><span style="{{j.style}}">{{j.label}}</span></sc-if><sc-if value="{{j.isDivider}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 1px; height: 20px; background: #CBD5E1; margin: 0 4px; flex-shrink: 0"></span></sc-if></sc-for>
+    </div>
+    </sc-if>
+    <sc-if value="{{hasFilters}}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 8px 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><select aria-label="{{f.label}}" value="{{f.value}}" onChange="{{f.change}}" style="width: 100%; height: 40px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 0 6px; font-size: 13px; color: #1E3A5F; background: #FFFFFF"><sc-for list="{{f.options}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></sc-for>
+    </div>
+    </sc-if>
+  </div>
+
+  <main style="padding: 14px 14px 40px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <h1 style="margin: 0; font-size: 17px; line-height: 23px; font-weight: 700; color: #1E3A5F">{{S.name}} <span style="font-size: 12px; font-weight: 500; color: #94A3B8">· {{total}}</span></h1>
+      <p style="margin: 0; font-size: 12px; line-height: 17px; color: #64748B">{{S.desc}}</p>
+    </div>
+    <sc-if value="{{hasChips}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{chips}}" as="c" hint-placeholder-count="1"><button onClick="{{c.clear}}" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 9999px; border: 1px solid #CBD5E1; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 12px; color: #1E3A5F">{{c.label}} ✕</button></sc-for></div></sc-if>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 32px 16px; text-align: center; background: #FFFFFF; border: 1px dashed #CBD5E1; border-radius: 14px"><p style="margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #1E3A5F">Nothing matches these filters</p><button onClick="{{clearAll}}" style="border: none; background: none; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #B45309">Clear filters</button></div></sc-if>
+
+    <sc-for list="{{stages}}" as="st" hint-placeholder-count="2">
+      <div style="{{st.style}}">
+        <sc-if value="{{st.hasHead}}" hint-placeholder-val="{{ true }}"><h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 20px; line-height: 26px; font-weight: 700; color: #1E3A5F; border-bottom: 2px solid #1E3A5F; padding-bottom: 6px">{{st.head}}</h2></sc-if>
+        <sc-for list="{{st.groups}}" as="g" hint-placeholder-count="2">
+          <section style="display: flex; flex-direction: column; gap: 8px">
+        
+        <div id="{{g.id}}" data-grp="{{g.id}}"></div><sc-if value="{{g.hasTitle}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: baseline; gap: 8px; padding: 6px 0 4px"><h3 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 700; color: #1E3A5F">{{g.title}}</h3><span style="font-size: 12px; color: #94A3B8">{{g.count}}</span></div></sc-if>
+        <sc-for list="{{g.items}}" as="r" hint-placeholder-count="3">
+          <a href="https://claude.ai/artifact/B7SRFWgWqLug5kzmqgGEPn" class="rcard" style="text-decoration: none; color: inherit; cursor: pointer; display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 8px 6px 8px 12px">
+            <span style="position: relative; flex-shrink: 0; width: 34px; height: 34px"><img src="{{r.icon}}" alt="{{r.subject}}" width="34" height="34" style="width: 34px; height: 34px"><sc-if value="{{r.isRev}}" hint-placeholder-val="{{ false }}"><span title="Prelims revision" style="position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; border-radius: 9999px; background: #FFFFFF; border: 1.5px solid #163C68; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 6 13h5l-1 8 7-10h-5l1-8z" fill="#D29713" stroke="#D29713" stroke-width="1"></path></svg></span></sc-if><sc-if value="{{r.isVA}}" hint-placeholder-val="{{ false }}"><span title="Mains revision & value add" style="position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; border-radius: 9999px; background: #FFFFFF; border: 1.5px solid #163C68; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="#163C68" stroke-width="2.25"></path></svg></span></sc-if><sc-if value="{{r.isPyq}}" hint-placeholder-val="{{ false }}"><span title="Solved PYQs" style="position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; border-radius: 9999px; background: #FFFFFF; border: 1.5px solid #163C68; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7 10 16l-4-4" stroke="#163C68" stroke-width="2.25"></path></svg></span></sc-if><sc-if value="{{r.isTop}}" hint-placeholder-val="{{ false }}"><span title="Topper’s copy" style="position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; border-radius: 9999px; background: #FFFFFF; border: 1.5px solid #163C68; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4.5a2.1 2.1 0 1 1 3 3L8.5 18 5 19l1-3.5Z" stroke="#163C68" stroke-width="2"></path></svg></span></sc-if></span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-decoration: none">
+              <span style="font-size: 14px; line-height: 19px; font-weight: 600; color: #1E3A5F">{{r.title}}</span>
+              <span style="{{r.l2StyleM}}">{{r.l2}}</span>
+              <sc-if value="{{r.hasL3}}" hint-placeholder-val="{{ true }}"><span style="{{r.l3StyleM}}">{{r.l3}}</span></sc-if>
+            </span>
+            
+            
+          </a>
+        </sc-for>
+      </section>
+        </sc-for>
+      </div>
+    </sc-for>
+
+    <sc-if value="{{isBooksSec}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{goNotes}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 16px; margin-top: 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: Inter, sans-serif; text-align: left">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #64748B">Revising after the books?</span><span style="font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #1E3A5F">Revision &amp; Value Notes</span></span>
+        <span style="color: #B45309"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </button>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{showTop}}" hint-placeholder-val="{{ false }}"><button aria-label="Back to top" onClick="{{toTop}}" style="position: fixed; right: 16px; bottom: 20px; width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #E5E7EB; background: #FFFFFF; box-shadow: 0 4px 12px rgba(0,0,0,0.12); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button></sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"section":{"editor":"enum","options":["books","notes","pyq","toppers"],"default":"pyq"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sec: null, stage: 'all', paper: 'all', subject: 'all', year: 'all', topper: 'all', hide: false, act: '', sheet: false, showTop: false };
+  }
+  componentDidMount() {
+    var self = this; this._last = 0;
+    this._on = function () {
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      var hide = self.state.hide;
+      if (y < 120) hide = false; else if (y > self._last + 3) hide = true; else if (y < self._last - 3) hide = false;
+      self._last = y;
+      var act = '', els = document.querySelectorAll('[data-grp]');
+      for (var i = 0; i < els.length; i++) { if (els[i].getBoundingClientRect().top < 150) act = els[i].getAttribute('data-grp'); }
+      var showTop = y > 700;
+      if (hide !== self.state.hide || act !== self.state.act || showTop !== self.state.showTop) self.setState({ hide: hide, act: act, showTop: showTop });
+    };
+    window.addEventListener('scroll', this._on, { passive: true });
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this._on); }
+  renderVals() {
+    var ICON = {
+      polity: './assets/c0d298d497f47647d64a9abc80e6caf5.svg', economy: './assets/aac86b4a550acc4189e542f37790a1a1.svg',
+      ir: './assets/bd00a2b39c0c776e52bc664694c9e414.svg', geography: './assets/119b49c0e0558726abc199aba62abf81.svg',
+      environment: './assets/825c25d698a3a127c540a4190e983529.svg', scitech: './assets/4c9de4df82e1b9a07bf21ed74347fca7.svg',
+      amac: './assets/43743a71c99f8da28f46b89330dac1a1.svg', modern: './assets/d4c3633fc189401b97d66b036324c3cc.svg',
+      ethics: './assets/5cacdeb3d046ed77438ec86e7a39fdb6.svg', security: './assets/e66c0c9730e77ab2f237c0c0d5451b53.svg',
+      disaster: './assets/66c2926bda2e847abac40da600f55b89.svg', essay: './assets/bcce1c21eab28da6ce5716749bfd6c74.svg',
+      csat: './assets/af19f561a97859728f0f08aa0fa572b3.svg', all: './assets/b0a8b36d713a10d22c4ec5c8a2c49d50.svg',
+      society: './assets/49ae8bc0e6a4ca724b11d699191cb71e.svg', gs1: './assets/b737c9e9940d48a1245e7c6e47f908b4.svg',
+      gs2: './assets/ff29f95eec19f0a6563853f4690a0ad3.svg', gs3: './assets/d83b3280ad01f23f317f53bbf925dc4a.svg',
+      gs4: './assets/28f40547524a158aadfdab7754b99de8.svg'
+    };
+    var SUBJ = { polity: 'Indian Polity', economy: 'Economy', ir: 'International Relations', geography: 'Geography', environment: 'Environment', scitech: 'Science & Technology', amac: 'AMAC', modern: 'Modern History', ethics: 'Ethics', security: 'Internal Security', disaster: 'Disaster Management', essay: 'Essay', csat: 'CSAT', all: 'All subjects', society: 'Society', gs1: 'GS Paper 1', gs2: 'GS Paper 2', gs3: 'GS Paper 3', gs4: 'GS Paper 4' };
+    var UPD = 'Updated Nov 2026';
+    var subjK = { 'Art & Culture': 'amac', 'Ancient & Medieval History': 'amac', 'Modern History': 'modern', 'Post-Independence India': 'modern', 'World History': 'modern', 'Society': 'society', 'Geography': 'geography', 'Polity': 'polity', 'Governance': 'polity', 'Social Justice': 'society', 'International Relations': 'ir', 'Economy': 'economy', 'Agriculture': 'economy', 'Science & Technology': 'scitech', 'Environment': 'environment', 'Disaster Management': 'disaster', 'Internal Security': 'security', 'Ethics': 'ethics', 'Case Studies': 'ethics', 'CSAT': 'csat', 'Essay': 'essay', 'Optional subjects': 'all' };
+    var B = function (sub, paper, title, ch, pg) { return { k: subjK[sub], sub: sub, paper: paper, pk: paper, stage: '', title: title, l2: paper + ' · ' + ch + ' chapters · ' + pg + ' pages', l3: UPD }; };
+    var N = function (sub, stage, paper, title, pg) { return { k: subjK[sub], sub: sub, paper: paper, pk: stage === 'Prelims' ? 'Prelims' : 'Mains ' + paper, stage: stage, title: title, l2: (stage === 'Prelims' ? 'Prelims Revision' : 'Mains ' + paper + ' · Revision & Value Add') + ' · ' + pg + ' pages', l3: UPD }; };
+    var Q = function (sub, stage, paper, title, q, pg) { var pk = stage === 'Prelims' ? 'Prelims' : (paper.indexOf('GS') === 0 ? 'Mains ' + paper : paper); return { k: subjK[sub], sub: sub, paper: paper, pk: pk, stage: stage, title: title, l2: '2015–2026', l3: (stage === 'Prelims' ? 'Prelims' : pk) + ' · ' + q + ' questions · ' + pg + ' pages', yearFirst: true }; };
+    var T = function (k, paper, year, who, pg) { return { k: k, paper: paper, stage: 'Mains', year: year, topper: who, title: paper + ' Answer Copy – ' + who, l2: year + ' · ' + pg + ' pages', l3: '' }; };
+    var DATA = {
+      books: [
+        B('Ancient & Medieval History', 'GS1', 'Ancient & Medieval India', 12, 230), B('Art & Culture', 'GS1', 'Indian Art & Culture', 12, 220), B('Modern History', 'GS1', 'Modern Indian History', 14, 260), B('Post-Independence India', 'GS1', 'India after Independence', 8, 150), B('World History', 'GS1', 'World History', 9, 170), B('Society', 'GS1', 'Indian Society', 9, 160), B('Geography', 'GS1', 'Indian & World Geography', 15, 280),
+        B('Polity', 'GS2', 'Indian Polity', 18, 320), B('Governance', 'GS2', 'Governance', 10, 190), B('Social Justice', 'GS2', 'Social Justice', 9, 170), B('International Relations', 'GS2', 'International Relations', 10, 190),
+        B('Economy', 'GS3', 'Indian Economy', 16, 290), B('Agriculture', 'GS3', 'Indian Agriculture', 9, 160), B('Science & Technology', 'GS3', 'Science & Technology', 13, 230), B('Environment', 'GS3', 'Environment & Ecology', 12, 210), B('Disaster Management', 'GS3', 'Disaster Management', 12, 240), B('Internal Security', 'GS3', 'Internal Security', 8, 150),
+        B('Ethics', 'GS4', 'Ethics, Integrity & Aptitude', 10, 180), B('Case Studies', 'GS4', 'Ethics Case Studies', 8, 140)
+      ],
+      notes: [
+        N('Polity', 'Prelims', '', 'Polity Quick Revision', 64), N('Polity', 'Prelims', '', 'Constitutional Bodies One-Pagers', 28),
+        N('Ancient & Medieval History', 'Prelims', '', 'Ancient & Medieval India Quick Notes', 38), N('Modern History', 'Prelims', '', 'Modern History Timeline', 40), N('Art & Culture', 'Prelims', '', 'Art & Culture Quick Notes', 44),
+        N('Geography', 'Prelims', '', 'Geography Maps & Facts', 48), N('Economy', 'Prelims', '', 'Economy Basics Revision', 36), N('Environment', 'Prelims', '', 'Environment One-Pagers', 52),
+        N('Science & Technology', 'Prelims', '', 'Science & Tech Quick Revision', 42), N('International Relations', 'Prelims', '', 'International Organisations One-Pagers', 30),
+        N('Ancient & Medieval History', 'Mains', 'GS1', 'Ancient & Medieval India: Value Points', 16), N('Art & Culture', 'Mains', 'GS1', 'Art & Culture: Examples Bank', 18), N('Modern History', 'Mains', 'GS1', 'Freedom Struggle: Value Points', 22), N('Post-Independence India', 'Mains', 'GS1', 'India after Independence: Key Events', 14), N('World History', 'Mains', 'GS1', 'World History: Value Points', 16), N('Society', 'Mains', 'GS1', 'Society: Data & Examples', 20), N('Geography', 'Mains', 'GS1', 'Geography Case Examples', 18),
+        N('Polity', 'Mains', 'GS2', 'Federalism: Data, Cases & Reports', 22), N('Governance', 'Mains', 'GS2', 'Governance: Reports & Committees', 20), N('Social Justice', 'Mains', 'GS2', 'Social Justice: Schemes & Data', 24), N('International Relations', 'Mains', 'GS2', 'India and Its Neighbourhood', 24),
+        N('Economy', 'Mains', 'GS3', 'Economy Revision for Mains', 58), N('Agriculture', 'Mains', 'GS3', 'Agriculture: Data & Schemes', 20), N('Science & Technology', 'Mains', 'GS3', 'Science & Tech: Applications Bank', 22), N('Environment', 'Mains', 'GS3', 'Environment: Data & Examples', 24), N('Disaster Management', 'Mains', 'GS3', 'Disaster Management Examples Bank', 28), N('Internal Security', 'Mains', 'GS3', 'Internal Security Data Bank', 20),
+        N('Ethics', 'Mains', 'GS4', 'Ethics Keywords & Thinkers', 30), N('Case Studies', 'Mains', 'GS4', 'Case Study Frameworks', 26)
+      ],
+      pyq: [
+        Q('Polity', 'Prelims', 'GS Paper I', 'Polity – Prelims PYQs Solved', 210, 90), Q('Ancient & Medieval History', 'Prelims', 'GS Paper I', 'Ancient & Medieval History – Prelims PYQs Solved', 120, 56), Q('Modern History', 'Prelims', 'GS Paper I', 'Modern History – Prelims PYQs Solved', 130, 60), Q('Art & Culture', 'Prelims', 'GS Paper I', 'Art & Culture – Prelims PYQs Solved', 110, 52),
+        Q('Geography', 'Prelims', 'GS Paper I', 'Geography – Prelims PYQs Solved', 160, 72), Q('Economy', 'Prelims', 'GS Paper I', 'Economy – Prelims PYQs Solved', 170, 76), Q('Environment', 'Prelims', 'GS Paper I', 'Environment – Prelims PYQs Solved', 180, 80), Q('Science & Technology', 'Prelims', 'GS Paper I', 'Science & Tech – Prelims PYQs Solved', 120, 54), Q('CSAT', 'Prelims', 'CSAT', 'CSAT – Prelims PYQs Solved', 960, 300),
+        Q('Ancient & Medieval History', 'Mains', 'GS1', 'Ancient & Medieval History – Mains GS1 PYQs Solved', 20, 50), Q('Art & Culture', 'Mains', 'GS1', 'Art & Culture – Mains GS1 PYQs Solved', 30, 70), Q('Modern History', 'Mains', 'GS1', 'Modern History – Mains GS1 PYQs Solved', 40, 90), Q('Post-Independence India', 'Mains', 'GS1', 'Post-Independence India – Mains GS1 PYQs Solved', 15, 36), Q('World History', 'Mains', 'GS1', 'World History – Mains GS1 PYQs Solved', 25, 60), Q('Society', 'Mains', 'GS1', 'Society – Mains GS1 PYQs Solved', 50, 110), Q('Geography', 'Mains', 'GS1', 'Geography – Mains GS1 PYQs Solved', 60, 130),
+        Q('Polity', 'Mains', 'GS2', 'Polity – Mains GS2 PYQs Solved', 80, 170), Q('Governance', 'Mains', 'GS2', 'Governance – Mains GS2 PYQs Solved', 50, 110), Q('Social Justice', 'Mains', 'GS2', 'Social Justice – Mains GS2 PYQs Solved', 50, 110), Q('International Relations', 'Mains', 'GS2', 'International Relations – Mains GS2 PYQs Solved', 50, 110),
+        Q('Economy', 'Mains', 'GS3', 'Economy – Mains GS3 PYQs Solved', 60, 130), Q('Agriculture', 'Mains', 'GS3', 'Agriculture – Mains GS3 PYQs Solved', 35, 80), Q('Science & Technology', 'Mains', 'GS3', 'Science & Tech – Mains GS3 PYQs Solved', 35, 80), Q('Environment', 'Mains', 'GS3', 'Environment – Mains GS3 PYQs Solved', 35, 80), Q('Disaster Management', 'Mains', 'GS3', 'Disaster Management – Mains GS3 PYQs Solved', 25, 60), Q('Internal Security', 'Mains', 'GS3', 'Internal Security – Mains GS3 PYQs Solved', 40, 90),
+        Q('Ethics', 'Mains', 'GS4', 'Ethics Theory – Mains GS4 PYQs Solved', 120, 240), Q('Case Studies', 'Mains', 'GS4', 'Case Studies – Mains GS4 PYQs Solved', 100, 200),
+        Q('Essay', 'Mains', 'Essay', 'Essay PYQs – Model Essays', 96, 260), Q('Optional subjects', 'Mains', 'Optional', 'Optional PYQs – Solved (by subject)', 600, 900)
+      ],
+      toppers: [
+        T('essay', 'Essay', 2025, '[Topper A], AIR [rank]', 24), T('gs1', 'GS1', 2025, '[Topper A], AIR [rank]', 38), T('gs2', 'GS2', 2025, '[Topper B], AIR [rank]', 40), T('gs3', 'GS3', 2025, '[Topper B], AIR [rank]', 42), T('gs4', 'GS4', 2025, '[Topper C], AIR [rank]', 36),
+        T('essay', 'Essay', 2024, '[Topper D], AIR [rank]', 22), T('gs2', 'GS2', 2024, '[Topper D], AIR [rank]', 38), T('gs4', 'GS4', 2024, '[Topper E], AIR [rank]', 34),
+        T('gs1', 'GS1', 2023, '[Topper F], AIR [rank]', 36), T('gs3', 'GS3', 2023, '[Topper F], AIR [rank]', 40)
+      ]
+    };
+    var PREL_GROUP = { polity: 'Polity', modern: 'History', amac: 'History', environment: 'Environment', economy: 'Economy', geography: 'Geography' };
+    var SECS = [
+      { id: 'books', name: 'Standard Text Books', short: 'Books', unit: 'books', desc: 'Our own books, arranged GS paper wise. Read online or download the PDF.' },
+      { id: 'notes', name: 'Revision & Value Notes', short: 'Revision', unit: 'notes', desc: 'Prelims revision by subject; Mains revision and value addition by GS paper.' },
+      { id: 'pyq', name: 'Solved PYQs', short: 'PYQs', unit: 'compilations', desc: 'Previous year questions, 2015–2026, with explanations and model answers.' },
+      { id: 'toppers', name: 'Toppers’ Copies', short: 'Copies', unit: 'copies', desc: 'Evaluated Mains answer copies from those who cleared the exam, newest first.' }
+    ];
+
+    var self = this, st = this.state;
+    var sec = st.sec || this.props.section || 'books';
+    var S = SECS.filter(function (s) { return s.id === sec; })[0];
+    var reset = { stage: 'all', paper: 'all', subject: 'all', year: 'all', topper: 'all', sheet: false };
+    var tabs = SECS.map(function (s) {
+      var on = s.id === sec;
+      return { name: s.name, short: s.short, on: on,
+        style: 'font-family: Inter, sans-serif; background: none; border: none; cursor: pointer; padding: 0 2px; height: 52px; font-size: 14px; font-weight: ' + (on ? '700' : '500') + '; color: ' + (on ? '#1E3A5F' : '#94A3B8') + '; border-bottom: 3.5px solid ' + (on ? '#D97706' : 'transparent'),
+        styleM: 'font-family: Inter, sans-serif; background: none; border: none; cursor: pointer; padding: 0 1px; height: 44px; font-size: 13px; font-weight: ' + (on ? '700' : '500') + '; color: ' + (on ? '#1E3A5F' : '#94A3B8') + '; border-bottom: 3.5px solid ' + (on ? '#D97706' : 'transparent'),
+        pick: function () { window.scrollTo(0, 0); self.setState(Object.assign({ sec: s.id, hide: false }, reset)); } };
+    });
+    var all = DATA[sec].slice();
+    var subjOf = function (r) { return r.sub || SUBJ[r.k]; };
+    // filter options
+    var uniq = function (arr) { return arr.filter(function (v, i) { return v && arr.indexOf(v) === i; }); };
+    var defs = [];
+    if (sec === 'toppers') { defs.push({ key: 'topper', label: 'Topper', all: 'All toppers', opts: uniq(all.map(function (r) { return r.topper.replace(/, AIR.*$/, ''); })) }); defs.push({ key: 'year', label: 'Year', all: 'All years', opts: uniq(all.map(function (r) { return String(r.year); })) }); defs.push({ key: 'paper', label: 'Paper', all: 'All papers', opts: ['Essay', 'GS1', 'GS2', 'GS3', 'GS4'] }); }
+
+    if (sec !== 'toppers') {
+      var PAPERS = sec === 'books' ? ['GS1', 'GS2', 'GS3', 'GS4'] : (sec === 'notes' ? ['Prelims', 'Mains GS1', 'Mains GS2', 'Mains GS3', 'Mains GS4'] : ['Prelims', 'Mains GS1', 'Mains GS2', 'Mains GS3', 'Mains GS4', 'Essay', 'Optional']);
+      defs.push({ key: 'paper', label: 'Paper', all: 'All papers', opts: PAPERS });
+      var inPaper = all.filter(function (r) { return st.paper === 'all' || r.pk === st.paper; });
+      defs.push({ key: 'subject', label: 'Subject', all: 'All subjects', opts: uniq(inPaper.map(function (r) { return r.sub; })) });
+    }
+    var filters = defs.map(function (d) {
+      return { key: d.key, label: d.label, value: st[d.key],
+        options: [{ v: 'all', label: d.all || 'All' }].concat(d.opts.map(function (o) { return { v: o, label: o }; })),
+        change: function (e) { var o = {}; o[d.key] = e.target.value; if (d.key === 'paper' && sec !== 'toppers') o.subject = 'all'; self.setState(o); } };
+    });
+    var chips = defs.filter(function (d) { return st[d.key] !== 'all'; }).map(function (d) {
+      return { label: d.label + ': ' + st[d.key], clear: function () { var o = {}; o[d.key] = 'all'; self.setState(o); } };
+    });
+    // apply filters
+    var items = all.filter(function (r) {
+      if (st.stage !== 'all' && r.stage !== st.stage) return false;
+      if (st.paper !== 'all' && (r.pk || r.paper) !== st.paper) return false;
+      if (st.subject !== 'all' && subjOf(r) !== st.subject) return false;
+      if (st.year !== 'all' && String(r.year) !== st.year) return false;
+      if (st.topper !== 'all' && r.topper.indexOf(st.topper) !== 0) return false;
+      return true;
+    });
+    var grey = 'margin: 0; font-size: 13px; line-height: 18px; color: #64748B';
+    var teal = 'margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; color: #0F766E';
+    var year = 'margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #475569';
+    items.forEach(function (r) {
+      r.icon = ICON[r.k]; r.subject = subjOf(r);
+      r.isRev = sec === 'notes' && r.stage === 'Prelims'; r.isVA = sec === 'notes' && r.stage === 'Mains';
+      r.isPyq = sec === 'pyq'; r.isTop = sec === 'toppers';
+      r.hasL3 = !!r.l3; r.readLabel = sec === 'toppers' ? 'Read' : 'Read online';
+      r.l2Style = r.yearFirst ? year : grey;
+      r.l3Style = r.l3 === UPD ? teal : grey;
+      r.l2StyleM = (r.yearFirst ? 'font-weight: 600; color: #475569;' : 'color: #64748B;') + ' font-size: 11px; line-height: 15px';
+      r.l3StyleM = (r.l3 === UPD ? 'font-weight: 600; color: #0F766E;' : 'color: #64748B;') + ' font-size: 11px; line-height: 15px';
+    });
+    // stages and groups
+    var groups = [], stages = [];
+    var mk = function (id, title, list) { return { id: id, title: title, count: list.length + ' ' + (list.length === 1 ? S.unit.replace(/s$/, '') : S.unit), items: list }; };
+    var stage = function (head, tint, gs) { gs = gs.filter(function (g) { return g.items.length; }); if (!gs.length) return; gs.forEach(function (g) { groups.push(g); }); stages.push({ head: head, hasHead: !!head, groups: gs, style: tint }); };
+    var by = function (fn, keys, list) { return keys.map(function (k) { return [k, list.filter(function (r) { return fn(r) === k; })]; }); };
+    var CREAM = 'display: flex; flex-direction: column; gap: 14px';
+    var NAVY = 'display: flex; flex-direction: column; gap: 14px; margin-top: 20px';
+    var PLAIN = 'display: flex; flex-direction: column; gap: 28px';
+    var gsGroups = function (list, extra) { var out = by(function (r) { return r.paper; }, ['GS1', 'GS2', 'GS3', 'GS4'], list).map(function (p) { return mk('g-' + p[0], (sec === 'books' ? 'GS Paper ' + p[0].slice(2) : 'Mains ' + p[0]), p[1]); }); if (extra) out.push(mk('g-more', 'Essay & Optional', list.filter(function (r) { return r.paper === 'Essay' || r.paper === 'Optional'; }))); return out; };
+    if (sec === 'books') stage('', PLAIN, gsGroups(items));
+    if (sec === 'notes') {
+      var pre = items.filter(function (r) { return r.stage === 'Prelims'; }), mn = items.filter(function (r) { return r.stage === 'Mains'; });
+      stage('Prelims', CREAM, [mk('g-pre-all', '', pre)]);
+      stage('Mains', NAVY, gsGroups(mn));
+    }
+    if (sec === 'pyq') {
+      stage('Prelims', CREAM, [mk('g-pre-all', '', items.filter(function (r) { return r.stage === 'Prelims'; }))]);
+      stage('Mains', NAVY, gsGroups(items.filter(function (r) { return r.stage === 'Mains'; }), true));
+    }
+    if (sec === 'toppers') stage('', PLAIN, by(function (r) { return String(r.year); }, ['2025', '2024', '2023'], items).map(function (p) { return mk('g-' + p[0], p[0], p[1]); }));
+    groups.forEach(function (g) { g.isBooks = sec === 'books'; g.isRows = sec !== 'books'; g.hasTitle = !!g.title; });
+    // jump bar
+    var act = st.act || (groups[0] && groups[0].id);
+    var jstyle = function (on) { return 'display: inline-flex; align-items: center; height: 44px; padding: 0 2px; font-size: 12px; font-weight: ' + (on ? '700' : '500') + '; color: ' + (on ? '#1E3A5F' : '#64748B') + '; text-decoration: none; border-bottom: 3px solid ' + (on ? '#D97706' : 'transparent') + '; white-space: nowrap'; };
+    var jump = [];
+    if (sec === 'notes' || sec === 'pyq') {
+      var preG = groups.filter(function (g) { return g.id.indexOf('g-pre-') === 0; });
+      if (preG.length) jump.push({ label: 'Prelims', href: '#' + preG[0].id, isLink: true, style: jstyle(act.indexOf('g-pre-') === 0) });
+      var mg = groups.filter(function (g) { return g.id.indexOf('g-GS') === 0; });
+      if (mg.length) { if (preG.length) jump.push({ isDivider: true, isLink: false, label: '' }); jump.push({ label: 'Mains:', isLink: false, style: 'font-size: 12px; font-weight: 600; color: #94A3B8; padding-left: 4px' }); mg.forEach(function (g) { jump.push({ label: g.id.slice(2), href: '#' + g.id, isLink: true, style: jstyle(act === g.id) }); }); }
+    } else if (sec === 'books') {
+      groups.forEach(function (g) { jump.push({ label: g.id.slice(2), href: '#' + g.id, isLink: true, style: jstyle(act === g.id) }); });
+    }
+    jump.forEach(function (j) { j.isText = !j.isLink && !j.isDivider; j.isDivider = !!j.isDivider; });
+    return {
+      S: S, tabs: tabs, filters: filters, stages: stages, hasJump: false, hasFilters: true, isTop: sec === 'toppers', chips: chips, hasChips: chips.length > 0, groups: groups, jump: jump,
+      total: items.length + ' ' + S.unit, isBooksSec: sec === 'books', empty: items.length === 0,
+      clearAll: function () { self.setState(reset); },
+      topStyle: 'overflow: hidden; transition: max-height 0.25s ease; max-height: ' + (st.hide ? '0px' : '60px'),
+      sheetOpen: st.sheet, openSheet: function () { self.setState({ sheet: true }); }, closeSheet: function () { self.setState({ sheet: false }); },
+      showTop: st.showTop, toTop: function () { window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      goNotes: function () { window.scrollTo(0, 0); self.setState(Object.assign({ sec: 'notes', hide: false }, reset)); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

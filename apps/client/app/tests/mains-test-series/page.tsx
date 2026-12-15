@@ -6,6 +6,7 @@ import { getMainsTestSeriesList, getMainsTestSeriesById, API_URL, type MainsTest
 import { useStudentAuth } from '@/contexts/StudentAuthContext';
 import { useAuthorization } from '@/hooks/useAuthorization';
 import PurchasePrompt from '@/components/PurchasePrompt';
+import TestsSubNav from '@/components/tests/TestsSubNav';
 
 const SUBJECT_CATEGORIES = ['All', 'GS-1', 'GS-2', 'GS-3', 'GS-4', 'Essay', 'Optional'];
 
@@ -327,7 +328,8 @@ export default function MainsTestSeriesPage() {
     if (seriesList.length > 1 && !selectedSeries) {
         return (
             <div className="min-h-screen bg-[#FAFAF8] pb-24 font-body">
-                <main className="pt-20 px-4 md:px-8 max-w-5xl 4k:max-w-[2000px] 5k:max-w-[2800px] mx-auto">
+                <TestsSubNav active="mts" />
+                <main className="pt-8 px-4 md:px-8 max-w-5xl 4k:max-w-[2000px] 5k:max-w-[2800px] mx-auto">
                     <div className="mb-6">
                         <Link href="/tests" className="inline-flex items-center gap-2 text-sm font-semibold text-[#D97706] hover:text-[#B45309] transition-colors">
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
@@ -368,7 +370,8 @@ export default function MainsTestSeriesPage() {
     // Main detail view
     return (
         <div className="min-h-screen bg-[#FAFAF8] pb-24 font-body">
-            <main className="pt-20 px-4 md:px-8 max-w-3xl 4k:max-w-[1800px] 5k:max-w-[2400px] mx-auto">
+            <TestsSubNav active="mts" />
+            <main className="pt-8 px-4 md:px-8 max-w-3xl 4k:max-w-[1800px] 5k:max-w-[2400px] mx-auto">
                 {/* Back nav */}
                 <div className="mb-4">
                     {seriesList.length > 1 ? (

@@ -1,147 +1,145 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useStudentAuth } from '@/contexts/StudentAuthContext';
+import MobileMenuDrawer from '@/components/ui/MobileMenuDrawer';
+import { isWorkspaceChromeHidden } from '@/lib/chrome';
+
+const DESKTOP_NAV = [
+    { href: '/courses', label: 'Courses' },
+    { href: '/mentorship', label: 'Mentorship' },
+    { href: '/current-affairs', label: 'Current Affairs' },
+    { href: '/tests', label: 'Tests' },
+    { href: '/resources', label: 'Resources' },
+];
 
 export default function Header() {
     const pathname = usePathname();
     const router = useRouter();
     const { isLoggedIn, user } = useStudentAuth();
+    const [menuOpen, setMenuOpen] = useState(false);
 
-    // Don't show on admin, mentor, or full-screen course Study Mode pages
-    if (
-        pathname?.startsWith('/admin') ||
-        pathname === '/mentor' ||
-        pathname?.startsWith('/mentor/') ||
-        (pathname?.startsWith('/courses/') && pathname !== '/courses')
-    ) return null;
-
+    // Don't show on admin, mentor, or full-screen course/study-book Study Mode pages
+    if (isWorkspaceChromeHidden(pathname)) return null;
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 h-16 2k:h-18 4k:h-20">
-            <div className="max-w-7xl 2k:max-w-[2000px] 4k:max-w-[2400px] 5k:max-w-[3400px] mx-auto w-full h-full flex items-center justify-between px-4 md:px-8 2k:px-12 4k:px-16">
-                {/* Brand Logo — links to landing */}
-                <Link href="/" className="flex items-center gap-x-3 group">
-                    {/* Zoom into symbol to crop whitespace */}
-                    <div className="relative w-12 h-12 4k:w-14 4k:h-14 rounded-full overflow-hidden flex-shrink-0">
+        <>
+            <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-subtle h-[52px] md:h-16">
+                <div className="max-w-[1240px] 2k:max-w-[2000px] 4k:max-w-[2400px] mx-auto w-full h-full flex items-center gap-1 md:gap-7 pl-3 pr-1 md:px-6">
+                    {/* Brand Logo */}
+                    <Link
+                        href="/"
+                        aria-label="Shailaja IAS home"
+                        className="inline-flex items-center gap-2 md:gap-2.5 no-underline flex-1 md:flex-initial shrink-0"
+                    >
+                        <div className="relative w-[30px] h-[30px] md:w-[38px] md:h-[38px] rounded-full overflow-hidden shrink-0">
+                            <Image
+                                src="/images/symbol.png"
+                                alt=""
+                                fill
+                                className="object-cover scale-[1.7]"
+                                priority
+                            />
+                        </div>
                         <Image
-                            src="/images/symbol.png"
+                            src="/images/name.png"
                             alt="Shailaja IAS"
-                            fill
-                            className="object-cover scale-[1.7] transition-transform duration-300 group-hover:scale-[1.85]"
+                            width={118}
+                            height={23}
+                            className="w-[96px] md:w-[118px] h-auto object-contain"
                             priority
                         />
+                    </Link>
+
+                    {/* Desktop Main Nav */}
+                    <nav aria-label="Main" className="hidden md:flex items-center gap-6 flex-1">
+                        {DESKTOP_NAV.map((item) => {
+                            const active = pathname?.startsWith(item.href);
+                            return (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    className={`text-[14px] font-medium no-underline transition-colors ${
+                                        active
+                                            ? 'text-brand-amber font-semibold'
+                                            : 'text-ink-secondary hover:text-brand-amber'
+                                    }`}
+                                >
+                                    {item.label}
+                                </Link>
+                            );
+                        })}
+                    </nav>
+
+                    {/* Right Utility Actions */}
+                    <div className="flex items-center gap-1 md:gap-3">
+                        {/* Premium / Mentorship Crown Icon Pill */}
+                        <Link
+                            href="/mentorship"
+                            aria-label="Premium mentorship"
+                            title="Premium mentorship"
+                            className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-brand-gold-soft bg-brand-gold-bg hover:brightness-95 transition-all"
+                        >
+                            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z"
+                                    fill="#D29713"
+                                />
+                                <path d="M5 21h14" stroke="#D29713" strokeWidth="2" strokeLinecap="round" />
+                            </svg>
+                        </Link>
+
+                        {/* Search */}
+                        <button
+                            type="button"
+                            onClick={() => router.push('/search')}
+                            aria-label="Search"
+                            className="w-11 h-11 md:w-10 md:h-10 rounded-[10px] bg-transparent md:bg-[#F5F5F5] hover:md:bg-surface-muted text-ink inline-flex items-center justify-center transition-colors cursor-pointer"
+                        >
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                        </button>
+
+                        {/* Desktop Auth / Profile CTA */}
+                        <div className="hidden md:flex items-center">
+                            {isLoggedIn ? (
+                                <Link
+                                    href="/profile"
+                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-brand-navy bg-brand-navy hover:bg-brand-icon text-white text-[14px] font-semibold no-underline transition-colors"
+                                >
+                                    <span>{user?.name || 'Profile'}</span>
+                                </Link>
+                            ) : (
+                                <Link
+                                    href="/login"
+                                    className="inline-flex items-center px-4 py-2 rounded-xl border border-brand-navy hover:bg-surface-soft text-brand-navy text-[14px] font-semibold no-underline transition-colors"
+                                >
+                                    Sign in
+                                </Link>
+                            )}
+                        </div>
+
+                        {/* Mobile Hamburger Menu Button */}
+                        <button
+                            type="button"
+                            onClick={() => setMenuOpen(true)}
+                            aria-label="Menu"
+                            className="md:hidden w-11 h-11 inline-flex items-center justify-center text-ink cursor-pointer"
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                <path d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
                     </div>
-                    <Image
-                        src="/images/name.png"
-                        alt="Shailaja — Justice for IAS Aspirants"
-                        width={90}
-                        height={21}
-                        className="hidden sm:block object-contain 4k:scale-125"
-                        priority
-                    />
-                </Link>
-
-                {/* Top Navigation Links for Desktop */}
-                <nav className="hidden md:flex items-center gap-6 4k:gap-10 mx-6">
-                    <Link
-                        href="/courses"
-                        className={`text-xs 4k:text-sm font-bold transition-colors ${
-                            pathname?.startsWith('/courses') ? 'text-[#D97706]' : 'text-slate-700 hover:text-[#1E3A5F]'
-                        }`}
-                    >
-                        🎓 Courses
-                    </Link>
-                    <Link
-                        href="/mentorship"
-                        className={`text-xs 4k:text-sm font-bold transition-colors ${
-                            pathname?.startsWith('/mentorship') ? 'text-[#D97706]' : 'text-slate-700 hover:text-[#1E3A5F]'
-                        }`}
-                    >
-                        🤝 Mentorship
-                    </Link>
-                    <Link
-                        href="/current-affairs"
-                        className={`text-xs 4k:text-sm font-bold transition-colors ${
-                            pathname?.startsWith('/current-affairs') ? 'text-[#D97706]' : 'text-slate-700 hover:text-[#1E3A5F]'
-                        }`}
-                    >
-                        📰 Current Affairs
-                    </Link>
-                    <Link
-                        href="/tests"
-                        className={`text-xs 4k:text-sm font-bold transition-colors ${
-                            pathname?.startsWith('/tests') ? 'text-[#D97706]' : 'text-slate-700 hover:text-[#1E3A5F]'
-                        }`}
-                    >
-                        ✍️ Tests
-                    </Link>
-                    <Link
-                        href="/resources"
-                        className={`text-xs 4k:text-sm font-bold transition-colors ${
-                            pathname?.startsWith('/resources') ? 'text-[#D97706]' : 'text-slate-700 hover:text-[#1E3A5F]'
-                        }`}
-                    >
-                        📚 Resources
-                    </Link>
-                </nav>
-
-                <div className="flex-1" />
-
-                {/* Actions */}
-                <div className="flex items-center gap-2.5 sm:gap-3">
-                    {/* Mentorship Dashboard Quick CTA */}
-                    <Link
-                        href="/mentorship/dashboard"
-                        className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-[#FFF7ED] to-[#FEF3C7] hover:from-[#FFEDD5] hover:to-[#FDE68A] text-[#B45309] border border-amber-200/80 text-xs font-bold rounded-xl transition-all shadow-2xs hover:shadow-xs active:scale-[0.98]"
-                        title="Go to Mentorship Dashboard"
-                    >
-                        <span>🚀</span>
-                        <span className="hidden md:inline">Mentorship</span>
-                        <span>Dashboard</span>
-                    </Link>
-
-                    {/* Search */}
-                    <button
-                        onClick={() => router.push('/search')}
-                        className="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-50 hover:bg-white hover:shadow-sm border border-transparent hover:border-gray-100 transition-all group"
-                        aria-label="Search"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            strokeWidth={2.5}
-                            className="w-5 h-5 stroke-gray-500 group-hover:stroke-[#D97706] transition-colors"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
-                            />
-                        </svg>
-                    </button>
-
-                    {isLoggedIn ? (
-                        <Link
-                            href="/profile"
-                            className="flex items-center gap-2 px-3.5 py-2 bg-[#1E3A5F] hover:bg-[#152C4A] text-white text-xs font-semibold rounded-xl transition-all shadow-sm active:scale-[0.98]"
-                        >
-                            <span className="text-sm">👤</span>
-                            <span className="hidden sm:inline">{user?.name || 'Profile'}</span>
-                        </Link>
-                    ) : (
-                        <Link
-                            href="/login"
-                            className="flex items-center gap-2 px-4 py-2 border border-[#1E3A5F] hover:bg-[#1E3A5F]/5 text-[#1E3A5F] text-xs font-bold rounded-xl transition-all active:scale-[0.98]"
-                        >
-                            <span>Sign In</span>
-                        </Link>
-                    )}
                 </div>
-            </div>
-        </header>
+            </header>
+
+            <MobileMenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
+        </>
     );
 }

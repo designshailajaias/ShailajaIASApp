@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sessions</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{ rootStyle }}">
+  <div style="{{ barStyle }}">
+    <label style="position: relative; display: inline-flex; align-items: center">
+      <select aria-label="Filter sessions" value="{{ filter }}" onChange="{{ setFilter }}" style="appearance: none; -webkit-appearance: none; height: 38px; min-width: {{ selW }}; padding: 0 34px 0 14px; border: 1px solid #E5E7EB; border-radius: 10px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; color: #1E3A5F; cursor: pointer">
+        <option value="all">All sessions</option><option value="group">Group sessions</option><option value="mentor">Mentor calls</option>
+      </select>
+      <span style="position: absolute; right: 12px; pointer-events: none; color: #64748B; display: inline-flex"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+    </label>
+    <button type="button" onClick="{{ openBook }}" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: none; border-radius: 10px; background: #B45309; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Book a call</button>
+  </div>
+
+  <div style="{{ bodyStyle }}">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #94A3B8">UPCOMING</span>
+    <sc-for list="{{ upcoming }}" as="u" hint-placeholder-count="3">
+      <div style="{{ u.cardStyle }}">
+        <span style="width: 28px; display: inline-flex; justify-content: center; flex-shrink: 0"><sc-if value="{{ u.isGroup }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3" stroke="#163C68"></circle><path d="M6.5 19a5.5 5.5 0 0 1 11 0" stroke="#163C68"></path><circle cx="4.8" cy="10" r="2.2" stroke="#D29713"></circle><path d="M1.5 18.5a3.6 3.6 0 0 1 4.2-3.4" stroke="#D29713"></path><circle cx="19.2" cy="10" r="2.2" stroke="#D29713"></circle><path d="M22.5 18.5a3.6 3.6 0 0 0-4.2-3.4" stroke="#D29713"></path></svg></sc-if><sc-if value="{{ u.isMentor }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="#163C68"></circle><path d="M5 20a7 7 0 0 1 14 0" stroke="#D29713"></path></svg></sc-if></span>
+        <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1">
+          <span style="font-size: 10px; font-weight: 700; letter-spacing: .06em; color: #5B7290">{{ u.kicker }}</span>
+          <span style="font-size: 15px; font-weight: 600; color: #1E3A5F">{{ u.title }}</span>
+          <span style="font-size: 12px; color: #64748B"><span style="{{ u.dateStyle }}">{{ u.date }}</span>{{ u.rest }}</span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 72px">
+          <a href="#" title="{{ u.joinTip }}" style="{{ u.joinStyle }}">Join</a>
+          <sc-if value="{{ u.canCancel }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ u.cancel }}" style="border: none; background: none; padding: 0; font-family: inherit; font-size: 12px; color: #64748B; text-decoration: underline; cursor: pointer">Cancel</button></sc-if>
+        </span>
+      </div>
+    </sc-for>
+    <sc-if value="{{ noUpcoming }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #94A3B8; padding: 6px 0">Nothing coming up.</span></sc-if>
+
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #94A3B8; margin-top: 10px">PAST</span>
+    <sc-for list="{{ past }}" as="p" hint-placeholder-count="4">
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px">
+        <button type="button" aria-expanded="{{ p.open }}" onClick="{{ p.toggle }}" style="{{ p.topStyle }}">
+          <span style="width: 28px; display: inline-flex; justify-content: center; flex-shrink: 0"><sc-if value="{{ p.isGroup }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3" stroke="#163C68"></circle><path d="M6.5 19a5.5 5.5 0 0 1 11 0" stroke="#163C68"></path><circle cx="4.8" cy="10" r="2.2" stroke="#D29713"></circle><path d="M1.5 18.5a3.6 3.6 0 0 1 4.2-3.4" stroke="#D29713"></path><circle cx="19.2" cy="10" r="2.2" stroke="#D29713"></circle><path d="M22.5 18.5a3.6 3.6 0 0 0-4.2-3.4" stroke="#D29713"></path></svg></sc-if><sc-if value="{{ p.isMentor }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="#163C68"></circle><path d="M5 20a7 7 0 0 1 14 0" stroke="#D29713"></path></svg></sc-if></span>
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1">
+            <span style="font-size: 10px; font-weight: 700; letter-spacing: .06em; color: #5B7290">{{ p.kicker }}</span>
+            <span style="font-size: 15px; font-weight: 600; color: #1E3A5F">{{ p.title }}</span>
+            <span style="font-size: 11px; color: #94A3B8">{{ p.when }}</span>
+          </span>
+          <span style="{{ p.caret }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+        </button>
+        <sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}">
+          <div style="{{ p.bodyStyle }}">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #94A3B8">SUMMARY</span>
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #334155">{{ p.summary }}</p>
+            </div>
+            <div style="display: flex; flex-direction: column">
+              <a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; color: #1E3A5F; text-decoration: none"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex-shrink: 0"><rect x="2.5" y="4" width="19" height="13" rx="2" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 21h8M12 17v4" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8.2v5.6l4.6-2.8Z" stroke="#D29713" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Watch recording</a>
+              <sc-for list="{{ p.pdfs }}" as="f" hint-placeholder-count="2"><a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; color: #1E3A5F; text-decoration: none"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex-shrink: 0"><path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h4M19 13V7.5" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2.5v5h5" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2894531250000005 13.0V8.92578125H7.878125000000001Q8.34296875 8.92578125 8.668359375000001 9.1021484375Q8.99375 9.278515625 9.1646484375 9.5888671875Q9.335546875 9.89921875 9.335546875 10.301171875Q9.335546875 10.705859375 9.1619140625 11.0134765625Q8.98828125 11.32109375 8.657421875 11.494726562499999Q8.326562500000001 11.668359375 7.858984375 11.668359375H7.1234375000000005V13.0ZM7.1234375000000005 10.995703125H7.7250000000000005Q8.107812500000001 10.995703125 8.291015625 10.8015625Q8.47421875 10.607421875 8.47421875 10.301171875Q8.47421875 9.9921875 8.291015625 9.803515625Q8.107812500000001 9.61484375 7.722265625 9.61484375H7.1234375000000005ZM11.35078125 13.0H9.91796875V8.92578125H11.364453125Q11.976953125 8.92578125 12.418554687499999 9.1705078125Q12.86015625 9.415234375 13.098046875 9.870507812500001Q13.3359375 10.32578125 13.3359375 10.96015625Q13.3359375 11.597265625 13.098046875 12.05390625Q12.86015625 12.510546875 12.414453125 12.7552734375Q11.96875 13.0 11.35078125 13.0ZM10.751953125 12.280859375H11.309765625Q11.89765625 12.280859375 12.201171875 11.963671875Q12.5046875 11.646484375 12.5046875 10.96015625Q12.5046875 10.2765625 12.2025390625 9.9607421875Q11.900390625 9.644921875 11.315234375 9.644921875H10.751953125ZM13.962109375 13.0V8.92578125H16.641796875V9.617578125H14.79609375V10.755078125H16.461328125V11.4359375H14.79609375V13.0Z" fill="#D29713"/><path d="M17 15v6.5M14.2 18.8 17 21.5l2.8-2.7" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ f.name }}</a></sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ book }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeBook }}" style="{{ scrimStyle }}"></div>
+    <div role="dialog" aria-label="Book a call" style="{{ panelStyle }}">
+      <div style="display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+        <button type="button" aria-label="Back" onClick="{{ closeBook }}" style="width: 36px; height: 36px; border: none; background: none; color: #475569; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+        <span style="display: flex; flex-direction: column"><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 700; color: #1E3A5F">Book a call</span><span style="font-size: 12px; color: #64748B">With R. Anand · 30 minutes</span></span>
+      </div>
+      <div style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; font-weight: 700; color: #475569">Pick a day</span>
+        <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px">
+          <sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+            <button type="button" onClick="{{ d.pick }}" disabled="{{ d.full }}" style="{{ d.style }}"><span style="{{ d.dowStyle }}">{{ d.dow }}</span><span style="font-size: 16px; font-weight: 700">{{ d.date }}</span><span style="{{ d.openStyle }}">{{ d.openLabel }}</span></button>
+          </sc-for>
+        </div>
+        <span style="font-size: 12px; color: #64748B">Bookings for next week open every Thursday at 7 pm.</span>
+        <span style="font-size: 13px; font-weight: 700; color: #475569; margin-top: 6px">Pick a time · {{ dayLabel }}</span>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+          <sc-for list="{{ slots }}" as="s" hint-placeholder-count="6">
+            <button type="button" onClick="{{ s.pick }}" disabled="{{ s.taken }}" style="{{ s.style }}"><span>{{ s.time }}</span><sc-if value="{{ s.taken }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 500">Booked</span></sc-if></button>
+          </sc-for>
+        </div>
+        <span style="font-size: 12px; color: #64748B; margin-top: 6px; text-align: center">Questions? Write to us in Chat.</span>
+      </div>
+      <sc-if value="{{ hasSlot }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 12px 16px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+          <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700; color: #1E3A5F">{{ pickLabel }}</span><span style="font-size: 12px; color: #64748B">30 min with R. Anand</span></span>
+          <button type="button" onClick="{{ confirm }}" style="height: 40px; padding: 0 18px; border: none; border-radius: 10px; background: #B45309; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Book call</button>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30; padding: 10px 16px; border-radius: 10px; background: #1E3A5F; color: #FFFFFF; font-size: 13px; white-space: nowrap">{{ toast }}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wide": {"editor": "boolean", "default": false}, "$preview": {"width": 390, "height": 760}}'>
+const UPCOMING = [
+  { id: 'g1', type: 'group', title: 'Answer writing clinic: GS2 introductions', who: 'GV Goutham', when: 'Today · 7:00 pm · 60 min', live: true },
+  { id: 'm1', type: 'mentor', title: 'Call with R. Anand', who: 'R. Anand', when: 'Wed 9 Dec · 3:00 pm · 30 min', start: 'Starts Wed, 3 pm', mine: true },
+  { id: 'g2', type: 'group', title: 'Monthly current affairs review', who: 'S. Menon', when: 'Sat 12 Dec · 11:00 am · 90 min', start: 'Starts Sat, 11 am' },
+];
+const PAST = [
+  { id: 'p1', type: 'group', title: 'Essay: how to build an outline', who: 'GV Goutham', when: 'Sat 5 Dec · 58 min',
+    summary: 'We built an essay outline in four parts: what the topic means, the main arguments, the other side, and a way forward. Each part should take one or two lines in your outline before you write.',
+    pdfs: ['Essay outline template', 'Two sample essays'] },
+  { id: 'p2', type: 'mentor', title: 'Call with R. Anand', who: 'R. Anand', when: 'Wed 2 Dec · 30 min',
+    summary: 'Your introductions are good. Endings need one clear line on the way forward. Finish Modern History tasks 2 and 3 this week. Add one extra hour on light days.', pdfs: [] },
+  { id: 'p3', type: 'group', title: 'Polity revision: key articles', who: 'S. Menon', when: 'Sat 28 Nov · 75 min',
+    summary: 'Revised the articles that come up most in Prelims: Fundamental Rights, Emergency, and the President and Governor. Practise with the list below.', pdfs: ['Key articles list'] },
+  { id: 'p4', type: 'mentor', title: 'Call with R. Anand', who: 'R. Anand', when: 'Wed 25 Nov · 30 min',
+    summary: 'Environment is done. Start Modern History from 2 December. Keep logging your hours every day.', pdfs: [] },
+];
+const DAYS = [
+  { key: 'tue', dow: 'Tue', date: '8 Dec', taken: ['2:30 pm', '3:00 pm', '3:30 pm', '4:15 pm', '4:45 pm', '5:15 pm', '5:45 pm'] },
+  { key: 'wed', dow: 'Wed', date: '9 Dec', taken: ['2:30 pm', '3:00 pm'] },
+  { key: 'thu', dow: 'Thu', date: '10 Dec', taken: [] },
+  { key: 'fri', dow: 'Fri', date: '11 Dec', taken: ['4:45 pm'] },
+  { key: 'sat', dow: 'Sat', date: '12 Dec', taken: ['3:00 pm', '3:30 pm'] },
+];
+const TIMES = ['2:30 pm', '3:00 pm', '3:30 pm', '4:15 pm', '4:45 pm', '5:15 pm', '5:45 pm'];
+class Component extends DCLogic {
+  state = { filter: 'all', open: 'p1', book: false, day: 'wed', slot: '', added: [], cancelled: [], toast: '' };
+  renderVals() {
+    const wide = !!this.props.wide;
+    const st = this.state;
+    const keep = x => st.filter === 'all' || x.type === st.filter;
+    const kick = x => (x.type === 'group' ? 'GROUP SESSION · ' + x.who : 'MENTOR CALL').toUpperCase();
+    const upList = UPCOMING.concat(st.added).filter(x => !st.cancelled.includes(x.id)).filter(keep);
+    const upcoming = upList.map(x => ({
+      kicker: kick(x), title: x.title, when: x.when, canCancel: !!x.mine,
+      cancel: () => { setTimeout(() => this.setState({ toast: '' }), 2500); this.setState({ cancelled: st.cancelled.concat([x.id]), toast: 'Call cancelled' }); },
+      isGroup: x.type === 'group', isMentor: x.type === 'mentor',
+      date: x.when.split(' · ').slice(0, 2).join(' · '), rest: ' · ' + x.when.split(' · ').slice(2).join(' · '),
+      dateStyle: { fontWeight: 700, color: x.live ? '#B45309' : '#0F766E' },
+      joinTip: x.live ? 'Join now' : 'The link opens 10 minutes before the start',
+      joinStyle: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', height: '34px', minWidth: '72px', padding: '0 16px', borderRadius: '10px', fontSize: '13px', fontWeight: 600, textDecoration: 'none', boxSizing: 'border-box',
+        background: x.live ? '#B45309' : '#FFFFFF', color: x.live ? '#FFFFFF' : '#94A3B8', border: x.live ? '1px solid #B45309' : '1px solid #E5E7EB', cursor: x.live ? 'pointer' : 'default' },
+      cardStyle: { display: 'flex', alignItems: 'center', gap: '12px', padding: wide ? '14px 18px' : '12px 14px', background: '#FFFFFF', border: '1px solid ' + (x.live ? '#FCD9B6' : '#E5E7EB'), borderRadius: '14px' },
+    }));
+    const past = PAST.filter(keep).map(p => {
+      const open = st.open === p.id;
+      return { open, isGroup: p.type === 'group', isMentor: p.type === 'mentor', kicker: kick(p), title: p.title, when: p.when, summary: p.summary, pdfs: p.pdfs.map(n => ({ name: n })),
+        toggle: () => this.setState({ open: open ? '' : p.id }),
+        caret: { color: '#94A3B8', display: 'inline-flex', transform: open ? 'rotate(180deg)' : 'none' },
+        topStyle: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', padding: wide ? '14px 18px' : '12px 14px', border: 'none', background: 'none', fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' },
+        bodyStyle: wide ? { display: 'grid', gridTemplateColumns: 'minmax(0,1.4fr) minmax(0,1fr)', gap: '40px', padding: '4px 18px 14px' } : { display: 'flex', flexDirection: 'column', gap: '10px', padding: '4px 14px 12px' },
+      };
+    });
+    const day = DAYS.find(d => d.key === st.day);
+    const days = DAYS.map(d => {
+      const n = TIMES.length - d.taken.length, on = d.key === st.day, full = n === 0;
+      return { dow: d.dow, date: d.date, full, openLabel: full ? 'Full' : n + ' open',
+        pick: () => { if (!full) this.setState({ day: d.key, slot: '' }); },
+        style: { flex: '0 0 auto', width: '84px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', padding: '10px 0', borderRadius: '12px', fontFamily: 'inherit', cursor: full ? 'default' : 'pointer',
+          border: '1px solid ' + (on ? '#1E3A5F' : '#E5E7EB'), background: on ? '#1E3A5F' : (full ? '#F3F4F6' : '#FFFFFF'), color: on ? '#FFFFFF' : (full ? '#94A3B8' : '#1E3A5F') },
+        dowStyle: { fontSize: '12px', fontWeight: 600, opacity: 0.85 },
+        openStyle: { fontSize: '11px', fontWeight: 600, color: on ? '#CFE0F3' : (full ? '#94A3B8' : '#0F766E') } };
+    });
+    const slots = TIMES.map(t => {
+      const taken = day.taken.includes(t), on = st.slot === t;
+      return { time: t.replace(':00', ''), taken, pick: () => { if (!taken) this.setState({ slot: t }); },
+        style: { height: '50px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px', borderRadius: '12px', fontFamily: 'inherit', fontSize: '15px', fontWeight: 600, cursor: taken ? 'default' : 'pointer',
+          border: '1px solid ' + (on ? '#0F766E' : (taken ? '#E5E7EB' : '#CDE5DF')), background: on ? '#0F766E' : (taken ? '#F3F4F6' : '#F3FAF8'), color: on ? '#FFFFFF' : (taken ? '#94A3B8' : '#14532D') } };
+    });
+    const pickLabel = day.dow + ' ' + day.date + ', ' + st.slot;
+    return {
+      wide, filter: st.filter, upcoming, noUpcoming: upcoming.length === 0, past, book: st.book, days, slots,
+      dayLabel: day.dow + ' ' + day.date, hasSlot: !!st.slot, pickLabel, toast: st.toast,
+      selW: wide ? '200px' : '170px',
+      setFilter: e => this.setState({ filter: e.target.value }),
+      openBook: () => this.setState({ book: true, toast: '' }),
+      closeBook: () => this.setState({ book: false, slot: '' }),
+      confirm: () => {
+        const id = 'b' + Date.now();
+        setTimeout(() => this.setState({ toast: '' }), 2500);
+        this.setState({ book: false, slot: '', toast: 'Call booked for ' + pickLabel,
+          added: st.added.concat([{ id, type: 'mentor', title: 'Call with R. Anand', who: 'R. Anand', when: day.dow + ' ' + day.date + ' · ' + st.slot + ' · 30 min', start: 'Starts ' + day.dow + ', ' + st.slot.replace(':00', ''), mine: true }]) });
+      },
+      rootStyle: Object.assign({ position: 'relative', width: '100%', boxSizing: 'border-box', fontFamily: 'Inter, system-ui, sans-serif', color: '#1E3A5F', background: '#FAFAF8', display: 'flex', flexDirection: 'column', overflow: 'clip' },
+        wide ? { border: '1px solid #E5E7EB', borderRadius: '14px', minHeight: '760px' } : { minHeight: '760px' }),
+      barStyle: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: wide ? '14px 32px' : '12px 14px', background: '#FFFFFF', borderBottom: '1px solid #E5E7EB' },
+      bodyStyle: { display: 'flex', flexDirection: 'column', gap: '10px', padding: wide ? '18px 32px 24px' : '14px' },
+      scrimStyle: { position: 'absolute', inset: 0, background: wide ? 'rgba(15,23,42,0.18)' : 'transparent', zIndex: 9 },
+      panelStyle: Object.assign({ position: 'absolute', top: 0, bottom: 0, right: 0, zIndex: 10, background: '#FAFAF8', display: 'flex', flexDirection: 'column', boxShadow: '-8px 0 24px rgba(15,23,42,0.10)' }, wide ? { width: '480px' } : { left: 0 }),
+    };
+  }
+}
+</script>
+</body>
+</html>

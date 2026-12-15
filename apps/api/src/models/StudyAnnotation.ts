@@ -3,6 +3,7 @@ import mongoose, { Schema, Document, Types } from 'mongoose';
 export interface IHighlightAnnotation {
     id: string;
     blockId: string;
+    blockVersion?: number;
     startOffset: number;
     endOffset: number;
     style: 'hl' | 'ul';
@@ -12,6 +13,7 @@ export interface IHighlightAnnotation {
 export interface IInlineNoteAnnotation {
     id: string;
     blockId: string;
+    blockVersion?: number;
     offset: number;
     text: string;
 }
@@ -19,6 +21,7 @@ export interface IInlineNoteAnnotation {
 export interface ITextBoxAnnotation {
     id: string;
     blockId: string;
+    blockVersion?: number;
     dx: number;
     dy: number;
     width?: number;
@@ -28,6 +31,7 @@ export interface ITextBoxAnnotation {
 export interface IInkStrokeAnnotation {
     id: string;
     blockId: string;
+    blockVersion?: number;
     baseOffsetY: number;
     tool: 'pen' | 'hpen';
     color: string;

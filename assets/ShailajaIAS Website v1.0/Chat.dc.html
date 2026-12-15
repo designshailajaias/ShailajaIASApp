@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chat with mentor</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{ rootStyle }}">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+
+  <div style="{{ headStyle }}">
+    <span style="{{ cur.avBig }}">{{ cur.ini }}</span>
+    <span style="display: flex; flex-direction: column; min-width: 0">
+      <span style="{{ nameStyle }}">{{ cur.name }}</span>
+      <span style="font-size: 11px; color: #94A3B8">{{ cur.role }}</span>
+    </span>
+    <span style="margin-left: auto; display: flex; align-items: center; gap: 14px">
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #94A3B8">{{ cur.reply }}</span></sc-if>
+      <span style="position: relative">
+        <button type="button" aria-label="Chat with someone else" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}" style="{{ dotsStyle }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg><sc-if value="{{ anyUnread }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; border-radius: 50%; background: #D97706; border: 2px solid #FFFFFF"></span></sc-if></button>
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; right: 0; top: 44px; z-index: 10; width: 232px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 8px 24px rgba(15,23,42,0.08); padding: 6px; gap: 2px; display: flex; flex-direction: column">
+            <sc-for list="{{ others }}" as="t" hint-placeholder-count="2">
+              <button type="button" onClick="{{ t.pick }}" style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: none; background: none; border-radius: 8px; font-family: inherit; text-align: left; cursor: pointer"><span style="{{ t.av }}">{{ t.ini }}</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 500; color: #1E3A5F">{{ t.label }}</span><span style="font-size: 11px; color: #94A3B8">{{ t.name }}</span></span><sc-if value="{{ t.unread }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; color: #B45309">1 new</span></sc-if></button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </span>
+    </span>
+  </div>
+
+  <div style="{{ listStyle }}">
+    <sc-if value="{{ narrow }}" hint-placeholder-val="{{ true }}"><span style="align-self: center; font-size: 11px; color: #94A3B8">{{ cur.reply }}</span></sc-if>
+    <sc-for list="{{ items }}" as="m" hint-placeholder-count="6">
+      <div style="{{ m.wrap }}">
+        <sc-if value="{{ m.isDay }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #94A3B8; padding: 6px 0">{{ m.day }}</span></sc-if>
+        <sc-if value="{{ m.isText }}" hint-placeholder-val="{{ true }}"><div style="{{ m.bubble }}">{{ m.text }}</div></sc-if>
+        <sc-if value="{{ m.isFile }}" hint-placeholder-val="{{ false }}">
+          <div style="{{ m.fileStyle }}"><span style="width: 34px; height: 34px; border-radius: 8px; background: #F0FDFA; color: #0F766E; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="m9 15 2 2 4-4"></path></svg></span><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; font-weight: 600; color: #1E3A5F">{{ m.fileName }}</span><span style="font-size: 11px; color: #0F766E; font-weight: 600">{{ m.fileSub }}</span></span></div>
+        </sc-if>
+        <sc-if value="{{ m.time }}" hint-placeholder-val="{{ true }}"><span style="font-size: 10px; color: #94A3B8; padding: 0 4px">{{ m.time }}</span></sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="{{ barStyle }}">
+    <button type="button" aria-label="Attach a file" style="width: 40px; height: 40px; border: none; background: none; color: #5B7290; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg></button>
+    <input type="text" aria-label="Message" placeholder="Write to your mentor" value="{{ draft }}" onChange="{{ setDraft }}" onKeyDown="{{ draftKey }}" style="flex: 1; min-width: 0; height: 42px; border: 1px solid #E5E7EB; border-radius: 21px; padding: 0 16px; font-family: inherit; font-size: 14px; color: #1E3A5F; background: #FFFFFF; outline: none">
+    <button type="button" aria-label="Send" onClick="{{ send }}" style="{{ sendStyle }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg><sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}"><span>Send</span></sc-if></button>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wide": {"editor": "boolean", "default": false}, "$preview": {"width": 390, "height": 680}}'>
+const THREADS = [
+  { id: 'mentor', name: 'R. Anand', short: 'Mentor', label: 'Chat with your mentor', role: 'Your mentor · IRS', ini: 'RA', bg: '#1E3A5F', reply: 'Replies within one working day', unread: false },
+  { id: 'chief', name: 'GV Goutham', short: 'Chief mentor', label: 'Chat with chief mentor', role: 'Chief mentor · Founder', ini: 'GV', bg: '#D29713', reply: 'Write to him any time. Replies within two working days', unread: true },
+  { id: 'desk', name: 'Programme desk', short: 'Desk', label: 'Chat with programme desk', role: 'Fees, sessions and technical help', ini: 'PD', bg: '#5B7290', reply: 'Replies Mon–Sat, 10 am – 6 pm', unread: false },
+];
+const SEED = {
+  mentor: [
+    { day: 'Fri 4 Dec' },
+    { from: 'them', text: 'I checked your Mains answer for Task 6. Your introduction is good. The ending is weak. Next time, end with one clear line on the way forward.', time: '9:05 am' },
+    { from: 'them', file: 'Evaluated copy · Task 6', sub: 'Open', time: '9:06 am' },
+    { from: 'me', text: 'Thank you sir. I will write a short way-forward line in every answer.', time: '9:40 am' },
+    { day: 'Mon 7 Dec' },
+    { from: 'them', text: 'You studied less on Wednesday and Thursday. That is fine. Do not try to cover it all in one day. Add one extra hour each day this week.', time: '11:14 am' },
+    { from: 'them', text: 'Also finish the Recall notes for Task 8 before Friday.', time: '11:20 am' },
+    { from: 'me', text: 'Okay sir. I will finish the recall notes tonight.', time: '11:33 am' },
+  ],
+  chief: [
+    { day: 'Tue 1 Dec' },
+    { from: 'them', text: 'Welcome to ShailajaIAS Mentorship. I am the chief mentor. If anything is not working for you, with your plan, your mentor or the platform, write to me here. I read every message.', time: '8:30 am' },
+  ],
+  desk: [
+    { day: 'Mon 30 Nov' },
+    { from: 'them', text: 'Your Foundation Mentorship is active till 30 November 2027. For fee receipts, session times or login problems, write here.', time: '4:02 pm' },
+  ],
+};
+class Component extends DCLogic {
+  state = { draft: '', thread: 'mentor', msgs: SEED, seen: {}, menu: false };
+  sendMsg() {
+    const t = (this.state.draft || '').trim();
+    if (!t) return;
+    const d = new Date(); let h = d.getHours(); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12;
+    const time = h + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + ap;
+    const id = this.state.thread; const list = this.state.msgs[id];
+    const last = list.filter(x => x.day).slice(-1)[0];
+    const extra = last && last.day === 'Today' ? [] : [{ day: 'Today' }];
+    this.setState({ msgs: Object.assign({}, this.state.msgs, { [id]: list.concat(extra, [{ from: 'me', text: t, time }]) }), draft: '' });
+  }
+  renderVals() {
+    const wide = !!this.props.wide;
+    const st = this.state;
+    const maxW = wide ? '62%' : '82%';
+    const items = st.msgs[st.thread].map(m => {
+      const me = m.from === 'me';
+      return {
+        isDay: !!m.day, day: m.day || '', isText: !!m.text, isFile: !!m.file, text: m.text || '', time: m.time || '',
+        fileName: m.file || '', fileSub: m.sub || '',
+        wrap: { display: 'flex', flexDirection: 'column', gap: '3px', alignItems: m.day ? 'center' : (me ? 'flex-end' : 'flex-start') },
+        bubble: { maxWidth: maxW, padding: '10px 14px', fontSize: '14px', lineHeight: 1.55, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere',
+          borderRadius: me ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
+          background: me ? '#1E3A5F' : '#FFFFFF', color: me ? '#FFFFFF' : '#1E3A5F', border: me ? '1px solid #1E3A5F' : '1px solid #E5E7EB' },
+        fileStyle: { display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px 10px 10px', background: '#FFFFFF', border: '1px solid #E5E7EB',
+          borderRadius: '16px 16px 16px 4px', cursor: 'pointer', maxWidth: maxW },
+      };
+    });
+    const hasText = !!(st.draft || '').trim();
+    const av = (bg, s) => ({ width: s + 'px', height: s + 'px', borderRadius: '50%', background: bg, color: '#FFFFFF', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: (s > 30 ? 14 : 11) + 'px', fontWeight: 600, flexShrink: 0 });
+    const c = THREADS.find(x => x.id === st.thread);
+    const threads = THREADS.map(x => { const on = x.id === st.thread; return Object.assign({}, x, {
+      unread: x.unread && !st.seen[x.id] && !on, av: av(x.bg, 26),
+      pick: () => this.setState({ menu: false, thread: x.id, seen: Object.assign({}, st.seen, { [x.id]: true }) }),
+      row: { display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 18px', border: 'none', borderLeft: '3px solid ' + (on ? '#D97706' : 'transparent'), background: on ? '#F8FAFC' : 'transparent', fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' },
+      pill: { display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px 4px 4px', borderRadius: '18px', border: '1px solid ' + (on ? '#1E3A5F' : '#E5E7EB'), background: on ? '#F3F6FA' : '#FFFFFF', fontFamily: 'inherit', fontSize: '12px', fontWeight: on ? 700 : 500, color: '#1E3A5F', whiteSpace: 'nowrap', cursor: 'pointer' },
+    }); });
+    const cur = Object.assign({}, c, { avBig: av(c.bg, wide ? 36 : 32) });
+    return {
+      wide, narrow: !wide, items, draft: st.draft, threads, cur,
+      nameStyle: { fontFamily: "'Playfair Display', Georgia, serif", fontSize: wide ? '16px' : '15px', fontWeight: 600, color: '#1E3A5F', lineHeight: 1.25 },
+      others: threads.filter(x => x.id !== st.thread), anyUnread: threads.some(x => x.unread),
+      menuOpen: st.menu, toggleMenu: () => this.setState({ menu: !st.menu }),
+      dotsStyle: { position: 'relative', width: '40px', height: '40px', borderRadius: '50%', border: 'none', background: st.menu ? '#F3F6FA' : 'transparent', color: '#475569', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' },
+      setDraft: e => this.setState({ draft: e.target.value }),
+      draftKey: e => { if (e.key === 'Enter') { e.preventDefault(); this.sendMsg(); } },
+      send: () => this.sendMsg(),
+      rootStyle: Object.assign({ width: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', fontFamily: 'Inter, system-ui, sans-serif', color: '#1E3A5F', background: '#FFFFFF' },
+        wide ? { border: '1px solid #E5E7EB', borderRadius: '14px', height: '640px', overflow: 'hidden' } : { height: '100%', minHeight: '640px' }),
+      headStyle: { display: 'flex', alignItems: 'center', gap: '12px', padding: wide ? '14px 20px' : '12px 14px', borderBottom: '1px solid #E5E7EB', background: '#FFFFFF' },
+      listStyle: { flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '10px', padding: wide ? '20px 24px' : '14px', background: '#FAFAF8' },
+      barStyle: { display: 'flex', alignItems: 'center', gap: '8px', padding: wide ? '12px 20px' : '10px 12px', borderTop: '1px solid #E5E7EB', background: '#FFFFFF' },
+      sendStyle: { height: '42px', minWidth: '42px', padding: wide ? '0 18px' : '0', borderRadius: '21px', border: 'none', flexShrink: 0,
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontFamily: 'inherit', fontSize: '14px', fontWeight: 600,
+        background: hasText ? '#B45309' : '#F3E8DC', color: hasText ? '#FFFFFF' : '#B45309', cursor: hasText ? 'pointer' : 'default' },
+    };
+  }
+}
+</script>
+</body>
+</html>

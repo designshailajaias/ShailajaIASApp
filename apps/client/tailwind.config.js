@@ -22,14 +22,44 @@ module.exports = {
         extend: {
             colors: {
                 primary: {
-                    DEFAULT: '#f5a623',
-                    dark: '#e6951a',
+                    DEFAULT: 'var(--color-accent)',
+                    dark: 'var(--primary-dark)',
+                },
+                brand: {
+                    navy: 'var(--color-text)',
+                    icon: 'var(--color-accent-icon)',
+                    gold: 'var(--color-gold)',
+                    'gold-soft': 'var(--color-gold-soft)',
+                    'gold-bg': 'var(--color-gold-bg)',
+                    amber: 'var(--color-amber)',
+                    'amber-hover': 'var(--color-amber-hover)',
+                    teal: 'var(--color-accent-2)',
+                },
+                surface: {
+                    DEFAULT: 'var(--color-bg)',
+                    card: 'var(--color-surface)',
+                    soft: 'var(--color-surface-soft)',
+                    muted: 'var(--color-surface-muted)',
+                },
+                ink: {
+                    DEFAULT: 'var(--color-text)',
+                    body: 'var(--color-text-body)',
+                    secondary: 'var(--color-text-secondary)',
+                    muted: 'var(--color-text-muted)',
+                },
+                subtle: 'var(--color-divider)',
+                divider: {
+                    DEFAULT: 'var(--color-divider)',
+                    soft: 'var(--color-divider-soft)',
                 },
                 secondary: '#1a73e8',
                 accent: '#34c759',
             },
             fontFamily: {
-                sans: ['Inter', 'system-ui', 'sans-serif'],
+                sans: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
+                body: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
+                headline: ['var(--font-playfair)', 'Playfair Display', 'Georgia', 'serif'],
+                serif: ['var(--font-playfair)', 'Playfair Display', 'Georgia', 'serif'],
             },
             animation: {
                 'fade-in-up': 'fadeInUp 0.5s ease-out forwards',

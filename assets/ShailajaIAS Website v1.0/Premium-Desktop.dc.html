@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Premium · ShailajaIAS</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9ECF2}
+a{color:#1B2A4A}a:hover{color:#0F1A30}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 760px; box-sizing: border-box; padding: 20px; background: #E9ECF2">
+<div role="dialog" aria-labelledby="m-title" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20px; box-shadow: 0 24px 60px rgba(15,26,48,0.18); font-family: Inter, system-ui, sans-serif; color: #1B2A4A; overflow: hidden">
+
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 28px 32px 24px">
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9A4A06">ShailajaIAS Premium</span>
+<h1 id="m-title" style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; line-height: 1.15">Choose your plan</h1>
+</div>
+<a href="Home-Desktop.dc.html" aria-label="Close" style="cursor: pointer; box-sizing: border-box; text-align: center; text-decoration: none; width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E4E8EF; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+</div>
+
+<section style="flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #EEF7F0; border: 1px solid #CFE6D6">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 6px">
+<div style="display: flex; flex-direction: column; gap: 1px"><h2 style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.25; color: #1E6B3A">Already free for you</h2><span style="font-size: 12px; font-weight: 500; color: #1E6B3A">Worth ₹1.2 lakh+ at other institutes</span></div>
+<button onClick="{{toggleInfo}}" aria-label="How we worked out this figure" aria-expanded="{{showInfo}}" style="width: 44px; height: 36px; margin: -6px -10px -6px 0; border: none; background: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5670" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+</div>
+<sc-if value="{{showInfo}}" hint-placeholder-val="{{false}}">
+<div style="padding: 8px 10px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E4E8EF; font-size: 12px; line-height: 1.45; color: #4A5670">Based on typical published online fees of leading UPSC institutes (Dec 2026). Video courses ₹1,00,000 · Books ₹5,000 · Current affairs ₹5,000 · Prelims test series ₹5,000 · Mains test series ₹10,000.</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; font-size: 13px; line-height: 1.3; white-space: nowrap">
+<span style="display: flex; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E6B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M5 12l5 5L19 7"/></svg>All video courses</span>
+<span style="display: flex; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E6B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M5 12l5 5L19 7"/></svg>Books: standard &amp; revision</span>
+<span style="display: flex; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E6B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M5 12l5 5L19 7"/></svg>Current affairs</span>
+<span style="display: flex; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E6B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M5 12l5 5L19 7"/></svg>Prelims &amp; Mains test series</span>
+</div>
+</section>
+
+<section style="flex-shrink: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="#C9822B" stroke="#9A4A06" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg>Premium subscription</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.35">
+<li style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A4A06" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M12 5v14M5 12h14"/></svg>Highlight &amp; save notes on study material</li>
+<li style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A4A06" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M12 5v14M5 12h14"/></svg>Solutions to all practice questions</li>
+<li style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A4A06" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M12 5v14M5 12h14"/></svg>All test discussion videos, incl. Tips &amp; Tricks</li>
+</ul>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{plans}}" as="item" hint-placeholder-count="4">
+<button onClick="{{item.pick}}" aria-pressed="{{item.selected}}" style="{{item.cardStyle}}">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 4px; width: 100%">
+<span style="font-size: 13px; font-weight: 600; color: #1B2A4A">{{item.label}}</span>
+<sc-if value="{{item.badge}}" hint-placeholder-val="{{false}}"><span style="font-size: 10px; font-weight: 700; color: #FFFFFF; background: #9A4A06; padding: 2px 6px; border-radius: 8px">{{item.badge}}</span></sc-if>
+</span>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; font-weight: 700; color: #1B2A4A">₹{{item.priceText}}</span>
+<span style="font-size: 12px; color: #4A5670; min-height: 16px">{{item.perMonth}}</span>
+<span style="font-size: 12px; font-weight: 600; color: #1E6B3A; min-height: 16px">{{item.save}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="flex-shrink: 0; display: flex; flex-direction: column; border-top: 1px solid #E4E8EF; border-bottom: 1px solid #E4E8EF">
+<button onClick="{{toggleEval}}" aria-expanded="{{evalOpen}}" style="min-height: 48px; padding: 0; border: none; background: transparent; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left">
+<span style="font-size: 14px; font-weight: 600; color: #1B2A4A">Answer evaluation top-up</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{chevronStyle}}"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{evalOpen}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #9A4A06; white-space: nowrap">GS answers</span>
+<div role="tablist" style="flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #E4E8EF; padding: 2px; border-radius: 8px">
+<sc-for list="{{viewTabs}}" as="tab" hint-placeholder-count="2">
+<button role="tab" onClick="{{tab.open}}" aria-selected="{{tab.active}}" style="{{tab.tabStyle}}">{{tab.label}}<sc-if value="{{tab.hasPick}}" hint-placeholder-val="{{false}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: #9A4A06; margin-left: 6px"></span></sc-if></button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{showAiTab}}" hint-placeholder-val="{{true}}">
+<div role="tabpanel" style="display: flex; flex-direction: column">
+<sc-for list="{{aiPacks}}" as="pack" hint-placeholder-count="3">
+<button onClick="{{pack.pick}}" aria-pressed="{{pack.selected}}" style="{{pack.rowStyle}}">
+<span style="{{pack.radioStyle}}"><span style="{{pack.dotStyle}}"></span></span>
+<span style="flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="{{pack.labelStyle}}">{{pack.label}}</span> <span style="font-size: 12px; color: #4A5670">· {{pack.sub}}</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex-shrink: 0">
+<span style="font-size: 14px; font-weight: 600; color: #1B2A4A">₹{{pack.priceText}}</span>
+<sc-if value="{{pack.save}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 600; color: #1E6B3A">{{pack.save}}</span></sc-if>
+</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{showExpertTab}}" hint-placeholder-val="{{false}}">
+<div role="tabpanel" style="display: flex; flex-direction: column">
+<sc-for list="{{expertPacks}}" as="pack" hint-placeholder-count="3">
+<button onClick="{{pack.pick}}" aria-pressed="{{pack.selected}}" style="{{pack.rowStyle}}">
+<span style="{{pack.radioStyle}}"><span style="{{pack.dotStyle}}"></span></span>
+<span style="flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="{{pack.labelStyle}}">{{pack.label}}</span> <span style="font-size: 12px; color: #4A5670">· {{pack.sub}}</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex-shrink: 0">
+<span style="font-size: 14px; font-weight: 600; color: #1B2A4A">₹{{pack.priceText}}</span>
+<sc-if value="{{pack.save}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 600; color: #1E6B3A">{{pack.save}}</span></sc-if>
+</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<button onClick="{{toggleEssay}}" aria-pressed="{{essayOn}}" style="min-height: 52px; padding: 4px 0; border: none; background: transparent; display: flex; align-items: center; gap: 10px; text-align: left">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 14px; color: #1B2A4A"><span style="font-weight: 700; color: #2457A6">Essay pack</span> <span style="color: #4A5670">· ₹{{essayPriceText}}</span></span>
+<span style="font-size: 12px; color: #4A5670">5 essays · expert-checked · valid 6 months</span>
+</span>
+<span style="{{switchStyle}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: #FFFFFF"></span></span>
+</button>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<button onClick="{{toggleWhy}}" aria-expanded="{{showWhy}}" style="min-height: 36px; padding: 0; border: none; background: transparent; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #1B2A4A; text-decoration: underline; text-align: left">Why this price?</button>
+<sc-if value="{{showWhy}}" hint-placeholder-val="{{false}}">
+<div style="padding: 10px 12px; border-radius: 10px; background: #EEF7F0; border: 1px solid #CFE6D6; font-size: 12px; line-height: 1.5; color: #1B2A4A"><strong style="color: #1E6B3A">100% goes to your evaluator.</strong> The full Expert and Essay evaluation fee is paid to the faculty member who checks your answers. ShailajaIAS takes no commission on it.</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section aria-label="Your bill" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; background: #F6F7FA; border: 1px solid #E4E8EF; font-size: 13px">
+<h2 style="margin: 0 0 2px; font-size: 13px; font-weight: 600; color: #4A5670">Your bill</h2>
+<div style="display: flex; justify-content: space-between"><span style="color: #4A5670">{{planLine}}</span><span>₹{{planPriceText}}</span></div>
+<sc-if value="{{hasGs}}" hint-placeholder-val="{{false}}"><div style="display: flex; justify-content: space-between"><span style="color: #4A5670">{{evalLine}}</span><span>₹{{evalPriceText}}</span></div></sc-if>
+<sc-if value="{{essayOn}}" hint-placeholder-val="{{false}}"><div style="display: flex; justify-content: space-between"><span style="color: #4A5670">Essay pack · 5 essays</span><span>₹{{essayPriceText}}</span></div></sc-if>
+<div style="display: flex; justify-content: space-between; padding-top: 6px; border-top: 1px solid #E4E8EF; font-size: 15px; font-weight: 700"><span>Total</span><span>₹{{totalText}}</span></div>
+</section>
+
+</div>
+
+<div style="flex-shrink: 0; padding: 16px 32px 24px; border-top: 1px solid #E4E8EF; background: #FFFFFF; box-shadow: 0 -6px 16px rgba(15,26,48,0.06); display: flex; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 12px; color: #4A5670; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{totalLabel}}</span>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; font-weight: 700">₹{{totalText}}</span>
+</div>
+<a href="ComingSoon-Desktop.dc.html" style="cursor: pointer; box-sizing: border-box; text-align: center; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; flex: 1; height: 52px; border: none; border-radius: 12px; background: #1B2A4A; color: #FFFFFF; font-size: 15px; font-weight: 600">Continue to payment</a>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { plan: '12m', evalOpen: false, evalType: 'none', ai: 1, expert: 1, showInfo: false, essay: false, showWhy: false, view: 'ai' };
+  }
+  renderVals() {
+    const s = this.state;
+    const fmt = (n) => n.toLocaleString('en-IN');
+    const navy = '#1B2A4A';
+    const planData = [
+      { id: '1m', label: '1 Month', price: 199, perMonth: '', save: '', badge: '' },
+      { id: '3m', label: '3 Months', price: 599, perMonth: '', save: '', badge: '' },
+      { id: '6m', label: '6 Months', price: 899, perMonth: '₹150 / month', save: 'Save 25%', badge: '' },
+      { id: '12m', label: '12 Months', price: 1199, perMonth: '₹100 / month', save: 'Save 50%', badge: 'Best value' }
+    ];
+    const plans = planData.map((p) => {
+      const sel = s.plan === p.id;
+      return { ...p, priceText: fmt(p.price), selected: sel, pick: () => this.setState({ plan: p.id }),
+        cardStyle: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: 12px; text-align: left; background: ' + (sel ? '#F3F5FA' : '#FFFFFF') + '; border: 2px solid ' + (sel ? navy : '#D6DCE6') };
+    });
+    const plan = planData.find((p) => p.id === s.plan);
+
+    const tabs = [ { id: 'ai', label: 'AI' }, { id: 'expert', label: 'Expert' } ];
+    const evalTabs = tabs.map((t) => {
+      const sel = s.evalType === t.id;
+      return { ...t, selected: sel, pick: () => this.setState({ evalType: sel ? 'none' : t.id }),
+        pillStyle: 'height: 40px; min-width: 72px; padding: 0 16px; border-radius: 20px; font-size: 13px; font-weight: 600; border: 1px solid ' + (sel ? navy : '#D6DCE6') + '; background: ' + (sel ? navy : '#FFFFFF') + '; color: ' + (sel ? '#FFFFFF' : '#4A5670') };
+    });
+
+    const aiData = [
+      { label: '3 months', sub: 'unlimited answers', price: 299, save: '' },
+      { label: '6 months', sub: 'unlimited answers', price: 499, save: '' },
+      { label: '9 months', sub: 'unlimited answers', price: 699, save: '' }
+    ];
+    const expertData = [
+      { label: '100 answers', sub: '≈ 5 papers · 6 months', price: 3500, save: '' },
+      { label: '200 answers', sub: '≈ 10 papers · 9 months', price: 6500, save: 'Save ₹500' },
+      { label: '300 answers', sub: '≈ 15 papers · 12 months', price: 9500, save: 'Save ₹1,000' }
+    ];
+    const mk = (data, key, type) => data.map((p, i) => {
+      const sel = s.evalType === type && s[key] === i;
+      return { ...p, priceText: fmt(p.price), selected: sel,
+        pick: () => this.setState(sel ? { evalType: 'none' } : { [key]: i, evalType: type }),
+        rowStyle: 'width: calc(100% + 16px); box-sizing: border-box; min-height: 48px; padding: 6px 8px; margin: 0 -8px; border: none; border-bottom: 1px solid #EEF1F5; border-radius: 8px; background: ' + (sel ? '#EEF1F8' : 'transparent') + '; display: flex; align-items: center; gap: 10px',
+        radioStyle: 'width: 18px; height: 18px; border-radius: 9px; box-sizing: border-box; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 2px solid ' + (sel ? navy : '#9AA5B8'),
+        dotStyle: 'width: 8px; height: 8px; border-radius: 4px; background: ' + (sel ? navy : 'transparent'),
+        labelStyle: 'font-size: 14px; color: #1B2A4A; font-weight: ' + (sel ? '600' : '400') };
+    });
+    const aiPacks = mk(aiData, 'ai', 'ai');
+    const expertPacks = mk(expertData, 'expert', 'expert');
+
+    let evalPrice = 0, evalName = '';
+    if (s.evalType === 'ai') { const p = aiData[s.ai]; evalPrice = p.price; evalName = 'AI · ' + p.label; }
+    if (s.evalType === 'expert') { const p = expertData[s.expert]; evalPrice = p.price; evalName = 'Expert · ' + p.label; }
+    const essayPrice = 999;
+    const essayAdd = s.essay ? essayPrice : 0;
+    const parts = [];
+    if (s.evalType !== 'none') parts.push(evalName);
+    if (s.essay) parts.push('Essay pack');
+    const evalSummary = parts.length ? parts.join(' + ') + ' · ₹' + fmt(evalPrice + essayAdd) : 'Optional · GS answers or essays';
+
+    return {
+      plans, evalTabs, aiPacks, expertPacks, showNone: s.evalType === 'none',
+      showInfo: s.showInfo, toggleInfo: () => this.setState({ showInfo: !s.showInfo }),
+      evalOpen: s.evalOpen, toggleEval: () => this.setState({ evalOpen: !s.evalOpen }),
+      chevronStyle: 'flex-shrink: 0; transform: rotate(' + (s.evalOpen ? '180' : '0') + 'deg)',
+      showAi: s.evalType === 'ai', showExpert: s.evalType === 'expert',
+      evalSummary,
+      planLine: 'Premium · ' + plan.label, planPriceText: fmt(plan.price),
+      evalLine: 'GS top-up · ' + evalName, evalPriceText: fmt(evalPrice),
+      viewTabs: [ { id: 'ai', label: 'AI evaluation' }, { id: 'expert', label: 'Expert evaluation' } ].map((t) => {
+        const on = s.view === t.id;
+        return { ...t, active: on, hasPick: s.evalType === t.id, open: () => this.setState({ view: t.id }),
+          tabStyle: 'min-height: 32px; padding: 0 4px; white-space: nowrap; border: none; border-radius: 7px; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; background: ' + (on ? '#FFFFFF' : 'transparent') + '; color: ' + (on ? navy : '#4A5670') + '; box-shadow: ' + (on ? '0 1px 3px rgba(15,26,48,0.15)' : 'none') };
+      }),
+      showAiTab: s.view === 'ai', showExpertTab: s.view === 'expert',
+      hasGs: s.evalType !== 'none', clearGs: () => this.setState({ evalType: 'none' }),
+      showWhy: s.showWhy, toggleWhy: () => this.setState({ showWhy: !s.showWhy }),
+      essayOn: s.essay, toggleEssay: () => this.setState({ essay: !s.essay }), essayPriceText: fmt(essayPrice),
+      switchStyle: 'width: 40px; height: 24px; border-radius: 12px; box-sizing: border-box; padding: 2px; flex-shrink: 0; display: flex; align-items: center; justify-content: ' + (s.essay ? 'flex-end' : 'flex-start') + '; background: ' + (s.essay ? navy : '#C9D0DC'),
+      totalLabel: plan.label + ((evalPrice || essayAdd) ? ' + top-ups' : ' · incl. GST'),
+      totalText: fmt(plan.price + evalPrice + essayAdd)
+    };
+  }
+}
+</script>
+</body>
+</html>

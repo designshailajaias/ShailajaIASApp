@@ -312,7 +312,7 @@ export default function StudyPracticePanel({
                 ) : tab === 'pre' ? (
                     /* ─── PRELIMS MCQS ─── */
                     (() => {
-                        const q = currentItem as QuizQuestion & { _idKey: string; _origIdx: number };
+                        const q = currentItem as QuizQuestion & { _idKey: string; _origIdx: number; statements?: string[]; year?: string };
                         const chosen = mcqAnswers[q._idKey];
                         const done = chosen !== undefined;
                         const correctIdx = q.correctOptionIndex ?? q.correctIndex ?? 0;
@@ -324,7 +324,14 @@ export default function StudyPracticePanel({
                         return (
                             <div className="border border-[var(--sm-line)] rounded-xl p-3 flex flex-col gap-2">
                                 <div className="flex justify-between items-center text-[11.5px] font-bold text-[var(--sm-mute)]">
-                                    <span>Q{safeIdx + 1} · §{sectionTitle(q.sectionIndex)}</span>
+                                    <span className="flex items-center gap-1.5">
+                                        <span>Q{safeIdx + 1} · §{sectionTitle(q.sectionIndex)}</span>
+                                        {q.year && (
+                                            <span className="bg-amber-50 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-full text-[10.5px]">
+                                                {q.year}
+                                            </span>
+                                        )}
+                                    </span>
                                     <button
                                         type="button"
                                         onClick={() => onToggleBookmark(q._idKey, q, q._origIdx)}
@@ -339,6 +346,13 @@ export default function StudyPracticePanel({
                                     </button>
                                 </div>
                                 <p className="font-semibold text-[14.5px] leading-snug m-0">{qText}</p>
+                                {q.statements && q.statements.length > 0 && (
+                                    <ol className="list-decimal pl-5 m-0 space-y-1 text-[13px] leading-snug text-[var(--sm-ink)] bg-[var(--sm-soft)] rounded-lg p-2.5">
+                                        {q.statements.map((st, si) => (
+                                            <li key={si}>{st}</li>
+                                        ))}
+                                    </ol>
+                                )}
                                 <div className="flex flex-col gap-1.5">
                                     {opts.map((opt, k) => {
                                         const isCorrectOpt = done && k === correctIdx;
@@ -386,13 +400,100 @@ export default function StudyPracticePanel({
                         );
                     })()
                 ) : (
-                    /* ─── MAINS & PYQS ─── */
+                    /* ─── MAINS & PYQS (handles MCQ PYQs too) ─── */
                     (() => {
-                        const item = currentItem as (MainsQuestionItem | PyqItem) & { _idKey: string };
+                        const item = currentItem as (MainsQuestionItem | PyqItem | (QuizQuestion & { year?: string; statements?: string[]; options?: string[] })) & { _idKey: string; _origIdx?: number };
                         const isPyq = tab === 'pyq';
+                        const mcqOpts = Array.isArray((item as { options?: string[] }).options) ? (item as { options?: string[] }).options! : [];
+                        if (isPyq && mcqOpts.length >= 2) {
+                            const q = item as QuizQuestion & { _idKey: string; _origIdx: number; statements?: string[]; year?: string };
+                            const chosen = mcqAnswers[q._idKey];
+                            const done = chosen !== undefined;
+                            const correctIdx = q.correctOptionIndex ?? q.correctIndex ?? 0;
+                            const isBookmarked = Boolean(bookmarks[q._idKey]);
+                            return (
+                                <div className="border border-[var(--sm-line)] rounded-xl p-3 flex flex-col gap-2">
+                                    <div className="flex justify-between items-center text-[11.5px] font-bold text-[var(--sm-mute)]">
+                                        <span className="flex items-center gap-1.5">
+                                            {q.year && (
+                                                <span className="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full">
+                                                    UPSC {q.year}
+                                                </span>
+                                            )}
+                                            <span>§{sectionTitle(q.sectionIndex)}</span>
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={() => onToggleBookmark(q._idKey, q, q._origIdx)}
+                                            aria-label="Bookmark question"
+                                            className={`w-8 h-8 rounded-lg grid place-items-center cursor-pointer ${
+                                                isBookmarked ? 'text-amber-500' : 'text-[var(--sm-mute)]'
+                                            }`}
+                                        >
+                                            <svg width="17" height="17" viewBox="0 0 24 24" fill={isBookmarked ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2">
+                                                <path d="M6 3h12v18l-6-4-6 4z" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <p className="font-semibold text-[14.5px] leading-snug m-0">{q.questionText || q.question || ''}</p>
+                                    {q.statements && q.statements.length > 0 && (
+                                        <ol className="list-decimal pl-5 m-0 space-y-1 text-[13px] leading-snug text-[var(--sm-ink)] bg-[var(--sm-soft)] rounded-lg p-2.5">
+                                            {q.statements.map((st, si) => (
+                                                <li key={si}>{st}</li>
+                                            ))}
+                                        </ol>
+                                    )}
+                                    <div className="flex flex-col gap-1.5">
+                                        {mcqOpts.map((opt, k) => {
+                                            const isCorrectOpt = done && k === correctIdx;
+                                            const isWrongChosen = done && k === chosen && k !== correctIdx;
+                                            return (
+                                                <button
+                                                    key={k}
+                                                    type="button"
+                                                    onClick={() => {
+                                                        if (!done) onSelectMcqOption(q._idKey, k, q, q._origIdx);
+                                                    }}
+                                                    className={`flex gap-2.5 items-start w-full text-left px-3 py-2 rounded-[10px] border text-[13.5px] leading-snug cursor-pointer ${
+                                                        isCorrectOpt
+                                                            ? 'border-green-700 bg-[var(--sm-okbg)]'
+                                                            : isWrongChosen
+                                                            ? 'border-red-600 bg-[var(--sm-nobg)]'
+                                                            : 'border-[var(--sm-line)] bg-[var(--sm-chrome)] hover:bg-[var(--sm-soft)]'
+                                                    }`}
+                                                >
+                                                    <i
+                                                        className={`w-[22px] h-[22px] rounded-full grid place-items-center not-italic text-[11px] font-bold flex-none ${
+                                                            isCorrectOpt
+                                                                ? 'bg-green-700 text-white'
+                                                                : isWrongChosen
+                                                                ? 'bg-red-600 text-white'
+                                                                : 'bg-[var(--sm-soft)]'
+                                                        }`}
+                                                    >
+                                                        {'abcd'[k]}
+                                                    </i>
+                                                    <span>{opt}</span>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                    {done && q.explanation && (
+                                        <div className="text-[13px] leading-snug p-2.5 rounded-[10px] bg-[var(--sm-soft)]">
+                                            <b className={chosen === correctIdx ? 'text-green-700' : 'text-red-600'}>
+                                                {chosen === correctIdx ? (hi ? 'सही।' : 'Correct.') : (hi ? 'सही नहीं।' : 'Not quite.')}{' '}
+                                            </b>
+                                            {q.explanation}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        }
+
+                        const pyqStatements = isPyq && Array.isArray((item as { statements?: string[] }).statements) ? (item as { statements?: string[] }).statements! : [];
                         const qText = isPyq ? (item as PyqItem).question : (item as MainsQuestionItem).questionText;
                         const outlineList: string[] = isPyq
-                            ? (item as PyqItem).outline
+                            ? (item as PyqItem).outline || []
                             : ((item as MainsQuestionItem).approach
                                 ? (item as MainsQuestionItem).approach!.split('\n').filter(Boolean)
                                 : [(item as MainsQuestionItem).modelAnswer]);
@@ -424,6 +525,13 @@ export default function StudyPracticePanel({
                                     </button>
                                 </div>
                                 <p className="font-semibold text-[14.5px] leading-snug m-0">{qText}</p>
+                                {pyqStatements.length > 0 && (
+                                    <ol className="list-decimal pl-5 m-0 space-y-1 text-[13px] leading-snug text-[var(--sm-ink)] bg-[var(--sm-soft)] rounded-lg p-2.5">
+                                        {pyqStatements.map((st, si) => (
+                                            <li key={si}>{st}</li>
+                                        ))}
+                                    </ol>
+                                )}
                                 <div className="flex flex-wrap gap-1.5">
                                     <button
                                         type="button"

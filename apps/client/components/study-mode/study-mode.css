@@ -758,3 +758,259 @@ mark.sm-sr.cur {
     pointer-events: none;
     white-space: nowrap;
 }
+
+/* ─── Unified StudyBook Workbook Blocks & CA Layouts ─── */
+.sm-block-wrap {
+    position: relative;
+}
+
+.sm-updated-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #FEF3C7;
+    color: #B45309;
+    border: 1px solid #E9C46A;
+    font: 700 10.5px/1.4 var(--font-inter), sans-serif;
+    vertical-align: middle;
+}
+
+.sm-h4-ts {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 0 6px;
+}
+
+.sm-h4-ts .sm-block {
+    flex: 1;
+    margin: 0;
+}
+
+.sm-h4-ts h4,
+.sm-block h4.sm-subh {
+    margin: 0;
+    font: 700 15.5px/1.4 var(--font-inter), 'Noto Sans Devanagari', sans-serif;
+    color: #163C68;
+}
+
+.sm-notes.th-dark .sm-h4-ts h4,
+.sm-notes.th-dark .sm-block h4.sm-subh {
+    color: #93C5FD;
+}
+
+.sm-ul-sq {
+    margin: 4px 0;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.sm-ul-sub {
+    margin: 2px 0;
+    padding-left: 38px;
+    list-style: circle;
+    font-size: 15px;
+    opacity: 0.94;
+}
+
+.sm-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+}
+
+.sm-table th,
+.sm-table td {
+    border: 1px solid #D7DCE3;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.sm-table th {
+    background: #F4F5F7;
+    color: #163C68;
+    font-weight: 700;
+}
+
+.sm-notes.th-sepia .sm-table th {
+    background: #EFE4CE;
+}
+
+.sm-notes.th-dark .sm-table th {
+    background: #1E293B;
+    color: #E9C46A;
+    border-color: #334155;
+}
+
+.sm-notes.th-dark .sm-table td {
+    border-color: #334155;
+}
+
+.sm-media-fig {
+    margin: 12px 0 16px;
+    padding: 10px;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    background: #FAFAF8;
+    text-align: center;
+}
+
+.sm-notes.th-dark .sm-media-fig {
+    background: #0F172A;
+    border-color: #334155;
+}
+
+.sm-media-fig img {
+    max-width: 100%;
+    max-height: 440px;
+    height: auto;
+    border-radius: 6px;
+    margin: 0 auto;
+    display: block;
+}
+
+.sm-media-cap {
+    margin-top: 7px;
+    font: 500 12.5px/1.4 var(--font-inter), sans-serif;
+    color: #5A6475;
+}
+
+.sm-notes.th-dark .sm-media-cap {
+    color: #94A3B8;
+}
+
+/* CA Prelims topic header strip */
+.sm-ca-topic {
+    margin: 10px 0 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #E5E7EB;
+    background: #F7F9FC;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--font-inter), sans-serif;
+}
+
+.sm-notes.th-dark .sm-ca-topic {
+    background: #172033;
+    border-color: #334155;
+}
+
+.sm-ca-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.sm-ca-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #E8EFF8;
+    color: #163C68;
+}
+
+.sm-ca-pill.gold {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #E9C46A;
+}
+
+.sm-ca-innews {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #374151;
+}
+
+.sm-notes.th-dark .sm-ca-innews {
+    color: #CBD5E1;
+}
+
+/* Inline PYQ box inside CA Prelims notes */
+.sm-pyq-inline {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border-left: 3.5px solid #D29713;
+    background: #FFFBEB;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #1F2937;
+}
+
+.sm-notes.th-dark .sm-pyq-inline {
+    background: #231E12;
+    color: #F3F4F6;
+}
+
+.sm-pyq-inline-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #B45309;
+    margin-bottom: 5px;
+}
+
+/* CA Mains collapsed-by-default question block */
+.sm-mains-q {
+    margin: 10px 0 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #D7DCE3;
+    background: #FFFFFF;
+}
+
+.sm-notes.th-dark .sm-mains-q {
+    background: #172033;
+    border-color: #334155;
+}
+
+.sm-mains-q-text {
+    font: 600 15.5px/1.5 var(--font-inter), 'Noto Sans Devanagari', sans-serif;
+    color: #163C68;
+    margin: 6px 0 10px;
+}
+
+.sm-notes.th-dark .sm-mains-q-text {
+    color: #E2E8F0;
+}
+
+.sm-mains-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #163C68;
+    font: 700 12.5px var(--font-inter), sans-serif;
+    cursor: pointer;
+}
+
+.sm-orphan-callout {
+    margin-top: 20px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px dashed #D29713;
+    background: #FFFDF7;
+    font: 500 12.5px/1.5 var(--font-inter), sans-serif;
+    color: #78350F;
+}

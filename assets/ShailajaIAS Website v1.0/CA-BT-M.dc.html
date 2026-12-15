@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Browse Topic (Mobile)</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF8}
+a{color:#1E3A5F}a:hover{color:#B45309}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+.cov{display:block;border-radius:8px;transition:transform .18s ease, box-shadow .18s ease}.cov:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(15,23,42,0.18)}
+.pop{animation:popIn .18s ease both}
+.sheet{animation:sheetIn .22s ease both}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes sheetIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.pop,.sheet{animation:none}.cov{transition:none}.cov:hover{transform:none}}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; box-sizing: border-box; background: #FAFAF8; font-family: Inter, system-ui, sans-serif; color: #1E3A5F; display: flex; flex-direction: column; position: relative">
+<sc-if value="{{showTop}}" hint-placeholder-val="{{ true }}"><header style="background: #FFFFFF; height: 52px; padding: 0 4px 0 12px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #F1F5F9">
+    <a href="Home-Mobile.dc.html" aria-label="Shailaja IAS home" style="display: inline-flex; align-items: center; gap: 7px; text-decoration: none; flex-grow: 1; min-width: 0"><img src="./assets/ed0f0b5ce52bc9726dca7808d6142f5f.png" alt="" width="30" height="30" style="width: 30px; height: 30px"><img src="./assets/42b1c262658b9abd888e1a17348e4283.png" alt="Shailaja IAS" width="96" height="19" style="width: 96px; height: auto"></a>
+    <a href="Premium-Mobile.dc.html" aria-label="Premium mentorship" title="Premium mentorship" style="width: 36px; height: 36px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #E9C46A; background: #FFFBEB; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z" fill="#D29713"></path><path d="M5 21h14" stroke="#D29713" stroke-width="2" stroke-linecap="round"></path></svg></a>
+    <a href="ComingSoon-Mobile.dc.html" aria-label="Search" style="cursor: pointer; box-sizing: border-box; text-align: center; text-decoration: none; width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #1E3A5F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></a>
+    <a href="Menu-Mobile.dc.html" aria-label="Menu" style="cursor: pointer; box-sizing: border-box; text-align: center; text-decoration: none; width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #1E3A5F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></a>
+  </header></sc-if>
+<div style="position: sticky; top: 0; z-index: 30; height: 48px; padding: 0 12px; display: flex; align-items: stretch; background: #FFFFFF; border-bottom: 1px solid #F1F5F9; transform: translateY({{secY}}px); transition: transform .2s ease"><nav aria-label="Browse Topic sections" style="display: flex; align-items: center; gap: 5px; align-self: stretch; min-width: 0"><a href="CA-Hub-M.dc.html" style="color: #64748B; text-decoration: none; font-size: 12px; font-weight: 500; white-space: nowrap">CA</a><span aria-hidden="true" style="display: inline-flex"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span><a href="CA-BT-M.dc.html" style="color: #64748B; text-decoration: none; font-size: 12px; font-weight: 500; white-space: nowrap">Browse</a><span aria-hidden="true" style="display: inline-flex"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span><span style="display: flex; align-self: stretch; gap: 14px; margin-left: 2px"><sc-if value="{{isPre}}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="true" onClick="{{pickPre}}" style="display: inline-flex; align-items: center; align-self: stretch; padding: 3px 1px 0; box-sizing: border-box; border: none; background: none; border-bottom: 3.5px solid #D97706; color: #1E3A5F; font-weight: 700; font-size: 13px; white-space: nowrap">Prelims</button></sc-if><sc-if value="{{notIsPre}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="false" onClick="{{pickPre}}" style="display: inline-flex; align-items: center; align-self: stretch; padding: 3px 1px 0; box-sizing: border-box; border: none; background: none; border-bottom: 3.5px solid transparent; color: #475569; font-weight: 500; font-size: 13px; white-space: nowrap">Prelims</button></sc-if><sc-if value="{{isMains}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{pickMains}}" style="display: inline-flex; align-items: center; align-self: stretch; padding: 3px 1px 0; box-sizing: border-box; border: none; background: none; border-bottom: 3.5px solid #D97706; color: #1E3A5F; font-weight: 700; font-size: 13px; white-space: nowrap">Mains</button></sc-if><sc-if value="{{notIsMains}}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{pickMains}}" style="display: inline-flex; align-items: center; align-self: stretch; padding: 3px 1px 0; box-sizing: border-box; border: none; background: none; border-bottom: 3.5px solid transparent; color: #475569; font-weight: 500; font-size: 13px; white-space: nowrap">Mains</button></sc-if><sc-if value="{{isBurn}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{pickBurn}}" style="display: inline-flex; align-items: center; align-self: stretch; padding: 3px 1px 0; box-sizing: border-box; border: none; background: none; border-bottom: 3.5px solid #D97706; color: #1E3A5F; font-weight: 700; font-size: 13px; white-space: nowrap">Burning Issues</button></sc-if><sc-if value="{{notIsBurn}}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{pickBurn}}" style="display: inline-flex; align-items: center; align-self: stretch; padding: 3px 1px 0; box-sizing: border-box; border: none; background: none; border-bottom: 3.5px solid transparent; color: #475569; font-weight: 500; font-size: 13px; white-space: nowrap">Burning Issues</button></sc-if></span></nav></div>
+<div role="group" aria-label="Filters" style="position: sticky; top: {{rowTop}}px; z-index: 31; display: flex; gap: 6px; padding: 8px 12px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: top .2s ease"><sc-if value="{{isPre}}" hint-placeholder-val="{{ true }}"><select aria-label="Subject" value="{{subj}}" onChange="{{onSubj}}" style="height: 40px; min-width: 0; padding: 0 6px; border: 1px solid #E5E7EB; border-radius: 10px; background: #FFFFFF; color: #1E3A5F; font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 500; flex: 1 1 0; width: 0"><option value="all">All subjects</option><option value="polity">Polity</option><option value="schemes">Schemes &amp; Indices</option><option value="economy">Economy &amp; Agri</option><option value="environment">Environment</option><option value="amac">Art &amp; Culture</option><option value="geography">Geography</option><option value="ir">IR &amp; Orgs</option><option value="mapping">Mapping</option></select></sc-if><sc-if value="{{notIsPre}}" hint-placeholder-val="{{ false }}"><select aria-label="Subject" value="{{subj}}" onChange="{{onSubj}}" style="height: 40px; min-width: 0; padding: 0 6px; border: 1px solid #E5E7EB; border-radius: 10px; background: #FFFFFF; color: #1E3A5F; font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 500; flex: 1 1 0; width: 0"><option value="all">All subjects</option><optgroup label="GS1"><option value="history">History</option><option value="society">Society</option><option value="geography">Geography</option></optgroup><optgroup label="GS2"><option value="polity">Polity</option><option value="governance">Governance</option><option value="ir">IR</option></optgroup><optgroup label="GS3"><option value="economy">Economy</option><option value="environment">Environment</option><option value="security">Security</option><option value="scitech">S&amp;T</option></optgroup><optgroup label="GS4"><option value="ethics">Ethics</option></optgroup></select></sc-if><select aria-label="Year" value="{{year}}" onChange="{{onYear}}" style="height: 40px; min-width: 0; padding: 0 6px; border: 1px solid #E5E7EB; border-radius: 10px; background: #FFFFFF; color: #1E3A5F; font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 500; flex: 1 1 0; width: 0"><option value="all">Year</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option></select><select aria-label="Month" value="{{month}}" onChange="{{onMonth}}" style="height: 40px; min-width: 0; padding: 0 6px; border: 1px solid #E5E7EB; border-radius: 10px; background: #FFFFFF; color: #1E3A5F; font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 500; flex: 1 1 0; width: 0"><option value="all">Month</option><option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option></select><sc-if value="{{isPre}}" hint-placeholder-val="{{ true }}"><select aria-label="PYQ rating" value="{{stars}}" onChange="{{onStars}}" style="height: 40px; min-width: 0; padding: 0 6px; border: 1px solid #E5E7EB; border-radius: 10px; background: #FFFFFF; color: #1E3A5F; font-family: Inter, system-ui, sans-serif; font-size: 12px; font-weight: 500; flex: 1 1 0; width: 0"><option value="0">PYQ ★</option><option value="3">3★+</option><option value="4">4★+</option><option value="5">5★</option></select></sc-if></div>
+<main style="padding: 14px 12px 28px; display: flex; flex-direction: column; gap: 18px; flex-grow: 1">
+<h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #1E3A5F">{{heading}}</h1>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 16px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; text-align: center"><span style="font-size: 15px; font-weight: 600; color: #1E3A5F">Nothing for these filters</span><span style="font-size: 13px; color: #64748B">Try another month or subject.</span><button type="button" onClick="{{clear}}" style="height: 40px; padding: 0 16px; border-radius: 9999px; border: 1px solid #D97706; background: #FFFFFF; color: #B45309; font-size: 13px; font-weight: 700">Clear filters</button></div></sc-if><sc-for list="{{groups}}" as="g" hint-placeholder-count="2"><section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; display: flex; align-items: baseline; gap: 10px; font-size: 14px; font-weight: 700; color: #1E3A5F">{{g.label}}<span style="font-size: 12px; font-weight: 500; color: #64748B">{{g.count}}</span></h2><div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; overflow: hidden"><sc-for list="{{g.items}}" as="a" hint-placeholder-count="4"><a href="CA-DP-M.dc.html" aria-label="{{a.aria}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 10px 12px 14px; border-bottom: 1px solid #F1F5F9; text-decoration: none"><span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; line-height: 1.35; font-weight: 600; color: #1E3A5F">{{a.title}}</span><span style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #64748B">{{a.tag}}</span><sc-if value="{{a.hasStars}}" hint-placeholder-val="{{ true }}"><span aria-label="PYQ rating" style="font-size: 12px; letter-spacing: 1px; color: #D29713">{{a.on}}<span style="color: #CBD5E1">{{a.off}}</span></span></sc-if></span></span><span style="flex-shrink: 0; color: #94A3B8; display: inline-flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a></sc-for></div></section></sc-for><sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 4px"><button type="button" onClick="{{loadMore}}" style="height: 44px; padding: 0 22px; border-radius: 9999px; border: 1px solid #D97706; background: #FFFFFF; color: #B45309; font-size: 14px; font-weight: 700">Load more</button><span style="font-size: 12px; color: #64748B">{{shownLabel}}</span></div></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tab": {"editor": "enum", "options": ["pre", "mains", "burn"], "default": "pre"}, "scrolledDemo": {"editor": "boolean", "default": false}, "$preview": {"width": 390, "height": 2300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.demo = !!(props.scrolledDemo ?? false);
+    this.state = { tab: (props.tab ?? 'pre'), subj: 'all', year: 'all', month: 'all', stars: 0, shown: 20, hid: this.demo };
+    var DN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var days = function (n, step) {
+      var out = [], d = new Date(2026, 11, 5);
+      while (out.length < n) {
+        if (d.getDay() !== 0) out.push({ key: d.toISOString().slice(0, 10), label: DN[d.getDay()] + ', ' + d.getDate() + ' ' + MN[d.getMonth()] + ' ' + d.getFullYear(), y: String(d.getFullYear()), m: String(d.getMonth() + 1) });
+        d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (step || 1));
+      }
+      return out;
+    };
+    var P = {
+      polity: ['Polity', ['Anti-defection law and the Speaker’s powers', 'Office of Profit: Parliament panel report', 'Governor’s assent to state bills', 'Election Commission: new appointment rules', 'Inter-State Council meeting revived', 'Tenth Schedule disqualification timelines', 'Lok Adalats: annual data', 'Finance Commission terms of reference']],
+      schemes: ['Schemes & Indices', ['PM-Surya Ghar: rooftop solar progress', 'Global Hunger Index 2026: India’s rank', 'PM Vishwakarma: second phase', 'Human Development Report 2026', 'Jal Jeevan Mission: coverage update', 'World Press Freedom Index 2026', 'Stand-Up India: extension', 'Global Innovation Index 2026']],
+      economy: ['Economy & Agri', ['RBI monetary policy: repo rate decision', 'GST Council: rate rationalisation', 'MSP hike for rabi crops', 'Digital rupee pilot expands', 'Fertiliser subsidy: nutrient-based rates', 'Current account deficit: Q2 data', 'Millets mission: procurement', 'Bank NPAs at a decade low']],
+      environment: ['Environment', ['Coral bleaching in Lakshadweep', 'Great Indian Bustard: new breeding centre', 'Ramsar sites: three new additions', 'Cheetah project: second batch', 'Nilgiri tahr census', 'Living Planet Report 2026', 'Olive Ridley mass nesting', 'New tiger reserve notified']],
+      amac: ['Art & Culture', ['GI tags for handloom crafts', 'Hoysala temples: conservation plan', 'Kathakali and its new patrons', 'Ashokan edict found in Karnataka', 'Thanjavur paintings: new GI holder', 'UNESCO intangible heritage nominations', 'Hornbill festival', 'Chola bronzes returned']],
+      geography: ['Geography', ['Himalayan glacial lake outburst risk', 'Western disturbances and winter rain', 'Lake Chad in the news', 'Strait of Hormuz shipping alert', 'Cyclone naming: next list', 'Andaman Sea earthquake swarm', 'La Niña watch', 'Black Sea grain corridor']],
+      ir: ['IR & Orgs', ['India–ASEAN trade agreement review', 'BRICS expansion: new partners', 'Quad leaders’ summit outcomes', 'SCO defence ministers meet', 'IMF quota reform', 'WTO fisheries subsidies deal', 'G20 presidency handover', 'BIMSTEC charter in force']],
+      mapping: ['Mapping', ['Map: Red Sea and Bab-el-Mandeb', 'Map: Arctic shipping routes', 'Map: Ladakh passes in the news', 'Map: Sahel region states', 'Map: Caspian Sea neighbours', 'Map: Northeast river islands', 'Map: South China Sea shoals', 'Map: Great Lakes of Africa']]
+    };
+    var M = {
+      history: ['GS1', 'History', ['Revisiting the 1857 revolt in school texts', 'Colonial famines and policy lessons', 'Princely states’ integration: new archives']],
+      society: ['GS1', 'Society', ['Ageing India and elder care', 'Women in the workforce', 'Urban migration and informal housing']],
+      geography: ['GS1', 'Geography', ['Himalayan glacial lakes', 'Groundwater depletion in the Indo-Gangetic plain', 'Heatwaves and urban heat islands']],
+      polity: ['GS2', 'Polity', ['Should the Speaker decide disqualification petitions?', 'Delimitation and federalism', 'One Nation, One Election']],
+      governance: ['GS2', 'Governance', ['Social audits of welfare schemes', 'Civil services reform: lateral entry', 'Data protection rules and citizens']],
+      ir: ['GS2', 'IR', ['India–China border talks', 'India in the Indian Ocean', 'Reform of the UN Security Council']],
+      economy: ['GS3', 'Economy', ['Inflation and the RBI’s rate path', 'MSP and farm incomes', 'Manufacturing and the PLI schemes']],
+      environment: ['GS3', 'Environment', ['Climate finance after COP', 'Heatwaves as a disaster: is India’s response enough?', 'Cheetah reintroduction review']],
+      security: ['GS3', 'Security', ['Left-wing extremism: the last mile', 'Drones on the western border', 'Cyber attacks on critical infrastructure']],
+      scitech: ['GS3', 'S&T', ['Regulating AI in India', 'India’s space station plans', 'Gene editing in agriculture']],
+      ethics: ['GS4', 'Ethics', ['Ethics of AI in governance', 'Conflict of interest in public office', 'Whistleblowers and the public interest']]
+    };
+    var pk = Object.keys(P), mk = Object.keys(M);
+    var pre = [], dp = days(8);
+    dp.forEach(function (d, di) { for (var j = 0; j < 8; j++) { var k = pk[(j + di) % 8], n = (di * 8 + j); pre.push({ subj: k, tag: P[k][0], title: P[k][1][di % 8], day: d, stars: (n * 7 + 3) % 6 }); } });
+    var mains = [], dm = days(16);
+    dm.forEach(function (d, di) { for (var j = 0; j < 2; j++) { var n = di * 2 + j, k = mk[n % 11]; mains.push({ subj: k, tag: M[k][0] + ' · ' + M[k][1], title: M[k][2][Math.floor(n / 11) % 3], day: d, stars: 0 }); } });
+    var burn = [], db = days(16, 3);
+    db.forEach(function (d, di) { var k = mk[(di * 4) % 11]; burn.push({ subj: k, tag: M[k][0] + ' · ' + M[k][1] + ' · ' + (3 + (di % 5)) + ' articles', title: M[k][2][(di + 1) % 3], day: d, stars: 0 }); });
+    this.data = { pre: pre, mains: mains, burn: burn };
+    this.subjects = {
+      pre: [['all', 'All']].concat(pk.map(function (k) { return [k, P[k][0]]; })),
+      mains: [['all', 'All'], ['|GS1'], ['history', 'History'], ['society', 'Society'], ['geography', 'Geography'], ['|GS2'], ['polity', 'Polity'], ['governance', 'Governance'], ['ir', 'IR'], ['|GS3'], ['economy', 'Economy'], ['environment', 'Environment'], ['security', 'Security'], ['scitech', 'S&T'], ['|GS4'], ['ethics', 'Ethics']]
+    };
+  }
+  componentDidMount() {
+    var self = this; this.lastY = 0;
+    this.onScroll = function () {
+      var y = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
+      if (y > self.lastY + 4 && y > 140 && !self.state.hid) self.setState({ hid: true });
+      else if (y < self.lastY - 4 && self.state.hid && !self.demo) self.setState({ hid: false });
+      self.lastY = y;
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); }
+  renderVals() {
+    var self = this, S = this.state, tab = S.tab;
+    var reset = { subj: 'all', year: 'all', month: 'all', stars: 0, shown: 20 };
+    var pick = function (t) { return function () { self.setState(Object.assign({ tab: t }, reset)); }; };
+    var list = this.data[tab].filter(function (a) {
+      return (S.subj === 'all' || a.subj === S.subj) && (S.year === 'all' || a.day.y === S.year) && (S.month === 'all' || a.day.m === S.month) && (tab !== 'pre' || a.stars >= S.stars);
+    });
+    var shownList = list.slice(0, S.shown), groups = [], cur = null;
+    shownList.forEach(function (a) {
+      if (!cur || cur.key !== a.day.key) { cur = { key: a.day.key, label: a.day.label, items: [] }; groups.push(cur); }
+      cur.items.push({ title: a.title, tag: a.tag, hasStars: a.stars > 0, on: '★★★★★'.slice(0, a.stars), off: '★★★★★'.slice(0, 5 - a.stars), aria: a.title + ', ' + a.day.label });
+    });
+    groups.forEach(function (g) { g.count = g.items.length + (g.items.length === 1 ? (tab === 'burn' ? ' issue' : ' article') : (tab === 'burn' ? ' issues' : ' articles')); });
+    var subjTabs = this.subjects[tab === 'pre' ? 'pre' : 'mains'].map(function (s) {
+      if (s[0].charAt(0) === '|') return { isLabel: true, isTab: false, label: s[0].slice(1) };
+      var on = S.subj === s[0];
+      return { isLabel: false, isTab: true, label: s[1], on: on, off: !on, pick: function () { self.setState({ subj: s[0], shown: 20 }); } };
+    });
+    var hid = !!S.hid, isPre = tab === 'pre';
+    return {
+      isPre: isPre, notIsPre: !isPre, isMains: tab === 'mains', notIsMains: tab !== 'mains', isBurn: tab === 'burn', notIsBurn: tab !== 'burn',
+      pickPre: pick('pre'), pickMains: pick('mains'), pickBurn: pick('burn'),
+      heading: isPre ? 'Prelims topics' : (tab === 'mains' ? 'Mains topics' : 'Burning issues'),
+      subjTabs: subjTabs, groups: groups, empty: list.length === 0, hasList: list.length > 0,
+      hasMore: list.length > S.shown, shownLabel: 'Showing ' + shownList.length + ' of ' + list.length,
+      loadMore: function () { self.setState({ shown: S.shown + 20 }); },
+      clear: function () { self.setState(reset); },
+      subj: S.subj, year: S.year, month: S.month, stars: String(S.stars),
+      onSubj: function (e) { self.setState({ subj: e.target.value, shown: 20 }); },
+      onYear: function (e) { self.setState({ year: e.target.value, shown: 20 }); },
+      onMonth: function (e) { self.setState({ month: e.target.value, shown: 20 }); },
+      onStars: function (e) { self.setState({ stars: Number(e.target.value), shown: 20 }); },
+      secY: hid ? -48 : 0, rowTop: hid ? 0 : 48, showTop: !this.demo
+    };
+  }
+}
+</script>
+</body>
+</html>

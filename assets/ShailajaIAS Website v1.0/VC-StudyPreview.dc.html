@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study mode preview</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF8}
+a{color:#1E3A5F}a:hover{color:#B45309}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+.card{transition:box-shadow .15s ease,transform .15s ease}.card:hover{box-shadow:0 6px 16px rgba(15,23,42,0.08);transform:translateY(-1px)}.card:hover .go{color:#B45309}
+@media (prefers-reduced-motion: reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 640px; box-sizing: border-box; background: #FAFAF8; font-family: Inter, system-ui, sans-serif; color: #1E3A5F; display: flex; flex-direction: column">
+<div style="height: 64px; flex-shrink: 0; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; padding: 0 32px; display: flex; align-items: center; gap: 20px">
+<a href="VC-Foundation-D.dc.html" style="font-size: 14px; font-weight: 500; color: #475569; text-decoration: none; white-space: nowrap">‹ Back to Foundation Course</a>
+<h1 style="margin: 0; flex-grow: 1; font-size: 15px; font-weight: 600; color: #1E3A5F">Preview: study mode for the subject you opened</h1>
+<a href="https://claude.ai/artifact/B7SRFWgWqLug5kzmqgGEPn" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; box-sizing: border-box; border-radius: 10px; background: #B45309; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap">Open live study mode <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>
+</div>
+<div style="flex-grow: 1; padding: 24px 32px; display: flex; gap: 24px; align-items: flex-start">
+<figure style="margin: 0; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px"><img src="./assets/388239345cf729a3ff05d91bef3cfc5c.png" alt="Class page: notes left, video and practice right" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0 4px 14px rgba(15,23,42,0.08)"><figcaption style="font-size: 13px; color: #64748B">Class page: notes left, video and practice right</figcaption></figure>
+<figure style="margin: 0; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px"><img src="./assets/371b87724466eab1b899d2cbe2080aca.png" alt="Chapter panel open: all classes of the subject" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid #E5E7EB; box-shadow: 0 4px 14px rgba(15,23,42,0.08)"><figcaption style="font-size: 13px; color: #64748B">Chapter panel open: all classes of the subject</figcaption></figure>
+</div>
+<sc-if value="{{popup}}" hint-placeholder-val="{{true}}"><div style="position: absolute; inset: 0; background: rgba(15,23,42,0.45); display: flex; align-items: center; justify-content: center">
+<div role="dialog" aria-labelledby="sm-title" style="width: 440px; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(15,23,42,0.2)">
+<h2 id="sm-title" style="margin: 0; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #1E3A5F">Opens in Study mode</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #475569">Each subject opens in Study mode: notes, class video and practice side by side. Behind this note is a screenshot of the study page.</p>
+<div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px"><button type="button" onClick="{{close}}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #1E3A5F; font-size: 14px; font-weight: 600">See screenshot</button><a href="https://claude.ai/artifact/B7SRFWgWqLug5kzmqgGEPn" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; box-sizing: border-box; border-radius: 10px; background: #B45309; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap">Open live study mode <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a></div>
+</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 640}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { popup: true }; }
+  renderVals() { var self = this; return { popup: this.state.popup, close: function () { self.setState({ popup: false }); } }; }
+}
+</script>
+</body>
+</html>

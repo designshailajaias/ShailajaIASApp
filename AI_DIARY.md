@@ -633,6 +633,49 @@ Admin creates content
 1. **[FIXED] Prelims Test Series Multi-Group Navigation** — Client page at `/tests/prelims-test-series` used to auto-select `list[0]` on load. Now shows card-based landing page when multiple groups exist, auto-drills only when 1 group. "← Back to All Series" button in detail view.
 
 ## 📅 CHANGELOG (Update after every session)
+### Session: 2026-12-15 (2) — Slices 1–8: Unified Study-Mode Ingestion & Vertical UI Theme Replication (`ShailajaIAS v1.0`)
+- **Who:** AI (Antigravity)
+- **What:**
+  1. **Slice 1 — Unified Study-Mode Backend, Admin Content Desk & Reader (`/study/[bookId]`):**
+     - Fixed Mongoose array typing on `StudyParentAnnotation` in `apps/api/src/models/StudyBook.ts` (`Schema.Types.Mixed`) so API compiles cleanly with `tsc --noEmit`.
+     - Added `/admin/study-books` sidebar entry (`apps/client/app/admin/layout.tsx`) and built `apps/client/app/admin/study-books/page.tsx` supporting all three modules (`course`, `ca_magazine`, `resource`), `.xlsx` + optional `.zip` media OR Google Sheet URL imports, row-level validation error tables, `<IconPicker />`, metadata editing, Draft Preview, and Publish Live workflow.
+     - Upgraded `apps/client/components/study-mode/` (`types.ts`, `study-mode.css`, `StudyNotesCanvas.tsx`, `StudyPracticePanel.tsx`) to support all 3 workbook layouts (`textbook`, `ca_prelims`, `ca_mains`), 9 block types (`heading` with `▶ videoStart`, `paragraph`, `bullet`, `sub_bullet`, `box`, `table`, `image`, `map`, `page`), inline `showInNotes` UPSC PYQs, collapsible Mains answer notes, `"Updated"` badges when `block.version > annotation.blockVersion`, soft-deleted block note preservation, and `statements[]` + interactive MCQ PYQs.
+     - Built unified student/draft-preview Study Mode workspace at `apps/client/app/study/[bookId]/page.tsx` persisting annotations per `parentId` (`/api/study-books/annotations/query` & `/:parentId`) so shared `ca_prelims` topics stay synced across books; hid global chrome on `/study/*` via `apps/client/lib/chrome.ts` (`Header.tsx`, `BottomNav.tsx`, `Breadcrumbs.tsx`, `Footer.tsx`).
+  2. **Slice 2 — Landing Page (`Home-Desktop` / `Home-Mobile`) & Institute Footer:**
+     - Created shared `apps/client/components/Footer.tsx` (`Justice for IAS Aspirants`, Chandra Layout, Telegram/YouTube/Instagram, Institute/Policies).
+     - Rebuilt `apps/client/app/page.tsx` matching `Home-Desktop.dc.html` & `Home-Mobile.dc.html`: Navy Hero Band (`₹0`, `All in one place`, `Open content`, `A mentor if you need one`) + live `Today` Prelims/Mains/Quiz card & headline ticker + 6 Study Area tiles + live `Starting soon` Study Books + Track Record bar (strictly zero dummy fallback data).
+  3. **Slice 3 — Video Courses (`VC-Landing`, `VC-Foundation`, `VC-Revision`, Marathons, Essay):**
+     - Updated `apps/client/app/courses/page.tsx` to the 6 core track cards + published Study Book / CourseNode modules.
+     - Created `apps/client/components/courses/VcTrackView.tsx` and explicit routes (`/courses/foundation`, `/courses/revision`, `/courses/prelims-marathon`, `/courses/mains-marathon`, `/courses/essay`) with sticky breadcrumbs, Intro Video preview tile, GS Paper filter, and 3-column subject cards opening in `/study/[bookId]` or `/courses/[id]`.
+  4. **Slice 4 — Current Affairs (`CA-Hub`, Magazines, CA Videos, Browse Topic, Daily CA):**
+     - Created `apps/client/components/ca/CaSubNav.tsx` and updated `apps/client/app/current-affairs/page.tsx` (Daily Updates, Resources, live Burning Issues filtered by GS Paper chips).
+     - Updated `apps/client/app/magazines/page.tsx` to surface Study-Mode Magazines (`GET /api/study-books?moduleType=ca_magazine`) with `3:4` cover cards + Prelims/Mains Monthly & Yearly browse groups alongside collapsible Legacy PDF Archive issues.
+     - Created `apps/client/app/current-affairs/videos/page.tsx` (`CA-CAV` Monthly/Yearly × Prelims/Mains Study Mode classes) and `apps/client/app/current-affairs/browse/page.tsx` (`CA-BT` filterable archive across Prelims/Mains/Burning Issues); added `CaSubNav` to `apps/client/app/daily-quiz/page.tsx`.
+  5. **Slice 5 — Free Resources (`R-Landing` & `R-SeeAll`, keeping Toppers’ Copies PDF exception):**
+     - Updated `apps/client/app/resources/page.tsx` with `R-Landing` 2×2 pillars and `R-SeeAll` tabs (`books`, `notes`, `pyqs` backed by `/study/[bookId]` + legacy items, while `toppers` preserves the PDF upload & PDF reader path).
+  6. **Slices 6–8 — Tests (`T-Landing` & SubNav), Mentorship, Profile & Admin Dashboard:**
+     - Created `apps/client/components/tests/TestsSubNav.tsx` and rebuilt `apps/client/app/tests/page.tsx` (`T-Landing-D/M` grouped Prelims & Mains panels); added `<TestsSubNav />` & uniform icons across `prelims-test-series`, `prelims-practice-test`, and `mains-test-series`.
+     - Added sticky section bar, gold card borders, and `<Footer />` to `apps/client/app/mentorship/page.tsx`, `<UniformIcon />` previews to `apps/client/app/profile/page.tsx`, and Study Books stats + quick action + workflow summary to `apps/client/app/admin/page.tsx`.
+- **Verification:**
+  - `pnpm --filter api exec tsc --noEmit && pnpm --filter client exec tsc --noEmit && pnpm --filter api build && pnpm --filter client build` passed (exit code 0; 66/66 static pages + all dynamic routes built cleanly).
+  - Verified compiled `apps/api/dist/services/study-workbook.service.js` (`parseStudyWorkbookBuffer`) against all 3 founder sample workbooks (`Sample_Book_GS3_Internal_Security_LWE.xlsx`, `Sample_CA_Prelims_2026-09.xlsx`, `Sample_CA_Mains_2026-09.xlsx`) — all 3 parsed with `errors: []`.
+
+### Session: 2026-12-15 — Slice 0: Unified UI Theme Tokens, Backend Uniform Icon Registry & Navigation Shell
+- **Who:** AI (Antigravity)
+- **What:**
+  1. **Single-Source Theme System (`apps/client`):**
+     - Updated `apps/client/app/style.json` (v2.0) and `apps/client/app/globals.css` with tokens from `assets/ShailajaIAS Website v1.0/_ds/shailaja/styles.css` (`#FAFAF8` bg, `#FFFFFF` card, `#1E3A5F` navy, `#163C68` icon stroke, `#D29713` / `#E9C46A` gold, `#B45309` amber, `#0F766E` free teal, `#E5E7EB` divider, `Playfair Display` + `Inter`).
+     - Updated `apps/client/tailwind.config.js` so `brand.*`, `surface.*`, `ink.*`, `divider.*`, `font-headline`, and `font-body` map directly to CSS custom properties for instant future UI updates.
+     - Added shared `.ds-card`, `.ds-row`, and `.ds-tick` utility classes in `globals.css`.
+  2. **Backend Uniform Blue & Gold Icon Library (`apps/api`):**
+     - Created `models/IconAsset.ts`, `data/uniformIcons.ts` (58 uniform line-diagram SVGs extracted from `ShailajaIAS Website v1.0/assets/` + Home/Menu icons), `controllers/icon.controller.ts` (lazy-seeding + public `GET /api/icons` + Admin `POST/DELETE /api/icons` & `POST /api/icons/seed-defaults`), `routes/icon.routes.ts`, and `scripts/seed-icons.ts`. Mounted at `/api/icons` in `index.ts`.
+  3. **Frontend Icon System & Shared UI Primitives (`apps/client/components/`):**
+     - Created `icons/iconRegistry.ts`, `icons/UniformIcon.tsx` (sync registry + backend `/api/icons` cache), and `admin/IconPicker.tsx` (searchable picker + Admin SVG upload).
+     - Created reusable UI primitives under `components/ui/`: `AppCard.tsx`, `AppButton.tsx`, `AppTag.tsx`, `AppTabs.tsx`, `SectionHeading.tsx`, and `MobileMenuDrawer.tsx` (`Menu-Mobile.dc.html` account drawer).
+  4. **Global Navigation Shell:**
+     - Updated `Header.tsx` (Desktop `64px` bar + Mobile `52px` bar with `MobileMenuDrawer`), `BottomNav.tsx` (5-tab mobile bottom bar: `Courses`, `Mentorship`, `CA`, `Tests`, `Resources`), and `Breadcrumbs.tsx` to match `ShailajaIAS Website v1.0`.
+- **Verification:** `pnpm --filter api exec tsc --noEmit`, `pnpm --filter client exec tsc --noEmit`, `pnpm --filter api build`, and `pnpm --filter client build` (all 58 routes) exited 0.
+
 ### Session: 2026-07-19 (11) — Bookmark Questions & Review Mode Navigation
 - **Who:** AI (Antigravity)
 - **What:**

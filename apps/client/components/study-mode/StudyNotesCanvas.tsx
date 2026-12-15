@@ -3,6 +3,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback, memo } from 'react';
 import {
     StudySection,
+    StudySectionExtended,
     StudyBlock,
     StudyTheme,
     StudyLang,
@@ -25,12 +26,22 @@ import {
     WordRef,
 } from './annotationHelpers';
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+
+function resolveMediaSrc(url?: string): string {
+    if (!url) return '';
+    if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) return url;
+    return `${API_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+}
+
 interface StudyBlockViewProps {
     block: StudyBlock;
     lang: StudyLang;
     highlights: HighlightAnnotation[];
     inlineNotes: InlineNoteAnnotation[];
     searchQuery: string;
+    isUpdated?: boolean;
+    onSeekVideo?: (seconds: number) => void;
 }
 
 const EMPTY_HIGHLIGHTS: HighlightAnnotation[] = [];
@@ -42,28 +53,87 @@ const StudyBlockView = memo(function StudyBlockView({
     highlights,
     inlineNotes,
     searchQuery,
+    isUpdated,
+    onSeekVideo,
 }: StudyBlockViewProps) {
     const ref = useRef<HTMLDivElement>(null);
     const prevSigRef = useRef<string>('');
-    const canonicalHtml = (lang === 'hi' && block.htmlHi) ? block.htmlHi : block.htmlEn;
+    const mediaSrc = resolveMediaSrc(block.mediaUrl || block.media?.storedUrl);
+    const isMediaBlock = (block.type === 'image' || block.type === 'map' || block.type === 'page') && Boolean(mediaSrc);
+    const canonicalHtml = (lang === 'hi' && block.htmlHi) ? block.htmlHi : (block.htmlEn || block.html || '');
 
     const sig = `${canonicalHtml}\x00${highlights.map((h) => `${h.id}:${h.startOffset}-${h.endOffset}:${h.style}:${h.color}`).join(',')}\x00${inlineNotes.map((n) => `${n.id}:${n.offset}:${n.text}`).join(',')}\x00${searchQuery}`;
 
     useLayoutEffect(() => {
-        if (!ref.current) return;
+        if (isMediaBlock || !ref.current) return;
         // Skip resetting innerHTML if this block's rendered decorations did not change
         // (crucial during active highlight/underline drag previews so start/end Text nodes stay attached)
         if (prevSigRef.current === sig) return;
         prevSigRef.current = sig;
         applyBlockDecorations(ref.current, canonicalHtml, highlights, inlineNotes, searchQuery);
-    }, [sig, canonicalHtml, highlights, inlineNotes, searchQuery]);
+    }, [sig, canonicalHtml, highlights, inlineNotes, searchQuery, isMediaBlock]);
+
+    if (isMediaBlock) {
+        return (
+            <figure data-block-id={block.blockId} className="sm-block sm-media-fig">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={mediaSrc} alt={block.caption || block.media?.caption || 'Study visual'} loading="lazy" />
+                {(block.caption || block.media?.caption) && (
+                    <figcaption className="sm-media-cap">
+                        {block.caption || block.media?.caption}
+                        {isUpdated && (
+                            <span
+                                className="sm-updated-badge"
+                                title={block.updatedOn ? `Updated on ${block.updatedOn}` : 'Block updated since your annotation'}
+                            >
+                                Updated{block.updatedOn ? ` · ${block.updatedOn}` : ''}
+                            </span>
+                        )}
+                    </figcaption>
+                )}
+            </figure>
+        );
+    }
+
+    if (block.type === 'heading' && block.videoStart) {
+        return (
+            <div className="sm-h4-ts">
+                <div ref={ref} data-block-id={block.blockId} className="sm-block" />
+                {isUpdated && (
+                    <span
+                        className="sm-updated-badge"
+                        title={block.updatedOn ? `Updated on ${block.updatedOn}` : 'Block updated since your annotation'}
+                    >
+                        Updated{block.updatedOn ? ` · ${block.updatedOn}` : ''}
+                    </span>
+                )}
+                <button
+                    type="button"
+                    className="tc"
+                    onClick={() => onSeekVideo?.(block.videoStartSeconds || 0)}
+                >
+                    ▶ {block.videoStart}
+                </button>
+            </div>
+        );
+    }
 
     return (
-        <div
-            ref={ref}
-            data-block-id={block.blockId}
-            className="sm-block"
-        />
+        <div className="sm-block-wrap">
+            <div
+                ref={ref}
+                data-block-id={block.blockId}
+                className="sm-block"
+            />
+            {isUpdated && (
+                <span
+                    className="sm-updated-badge"
+                    title={block.updatedOn ? `Updated on ${block.updatedOn}` : 'Block updated since your annotation'}
+                >
+                    Updated{block.updatedOn ? ` · ${block.updatedOn}` : ''}
+                </span>
+            )}
+        </div>
     );
 });
 
@@ -259,6 +329,34 @@ export default function StudyNotesCanvas({
         ro.observe(rd);
         return () => ro.disconnect();
     }, [computeScale, rdRef, onScaledUpdate]);
+
+    const [expandedMains, setExpandedMains] = useState<Record<string, boolean>>({});
+
+    const minAnnotatedVersionByBlock = useMemo(() => {
+        const map = new Map<string, number>();
+        const record = (blockId: string, ver?: number) => {
+            if (typeof ver !== 'number') return;
+            const prev = map.get(blockId);
+            if (prev === undefined || ver < prev) map.set(blockId, ver);
+        };
+        highlights.forEach((h) => record(h.blockId, (h as { blockVersion?: number }).blockVersion));
+        inlineNotes.forEach((n) => record(n.blockId, (n as { blockVersion?: number }).blockVersion));
+        textBoxes.forEach((t) => record(t.blockId, (t as { blockVersion?: number }).blockVersion));
+        inkStrokes.forEach((k) => record(k.blockId, (k as { blockVersion?: number }).blockVersion));
+        return map;
+    }, [highlights, inlineNotes, textBoxes, inkStrokes]);
+
+    const activeBlockIdSet = useMemo(() => {
+        const ids = new Set<string>(['INTRO', 'root']);
+        sections.forEach((s) => s.blocks.forEach((b) => ids.add(b.blockId)));
+        return ids;
+    }, [sections]);
+
+    const orphanedNotes = useMemo(() => {
+        const orphanNotes = inlineNotes.filter((n) => n.blockId && !activeBlockIdSet.has(n.blockId));
+        const orphanBoxes = textBoxes.filter((t) => t.blockId && !activeBlockIdSet.has(t.blockId));
+        return { orphanNotes, orphanBoxes };
+    }, [inlineNotes, textBoxes, activeBlockIdSet]);
 
     // Measure block offsetTops inside the canonical 760px sheet so TextBoxes & Pen Ink stay locked to blocks
     const measureBlocks = useCallback(() => {
@@ -745,10 +843,15 @@ export default function StudyNotesCanvas({
                                 />
                             )}
 
-                            {sections.map((sec, sIdx) => {
+                            {sections.map((rawSec, sIdx) => {
+                                const sec = rawSec as StudySectionExtended;
                                 const secTitle = (hi && sec.titleHi) ? sec.titleHi : sec.titleEn;
                                 const matchNum = secTitle.match(/^(\d+\.\d+)\s*(.*)$/);
                                 const pracCount = getPracticeCountForSection(sIdx);
+                                const isMainsQuestion = Boolean(sec.mainsQuestion);
+                                const mainsKey = sec.parentId || sec.sectionId || String(sIdx);
+                                const isMainsExpanded = Boolean(expandedMains[mainsKey]);
+                                const topicThumbSrc = resolveMediaSrc(sec.topicMeta?.thumbnail?.storedUrl);
 
                                 return (
                                     <section
@@ -775,16 +878,113 @@ export default function StudyNotesCanvas({
                                             </button>
                                         </h2>
 
-                                        {sec.blocks.map((blk) => (
-                                            <StudyBlockView
-                                                key={blk.blockId}
-                                                block={blk}
-                                                lang={lang}
-                                                highlights={highlightsByBlock.get(blk.blockId) ?? EMPTY_HIGHLIGHTS}
-                                                inlineNotes={inlineNotesByBlock.get(blk.blockId) ?? EMPTY_INLINE_NOTES}
-                                                searchQuery={searchQuery}
-                                            />
-                                        ))}
+                                        {/* CA Prelims Topic Metadata Strip */}
+                                        {sec.topicMeta && (
+                                            <div className="sm-ca-topic">
+                                                <div className="sm-ca-pills">
+                                                    {sec.topicMeta.month && <span className="sm-ca-pill">{sec.topicMeta.month}</span>}
+                                                    {sec.topicMeta.subject && <span className="sm-ca-pill">{sec.topicMeta.subject}</span>}
+                                                    {sec.topicMeta.category && <span className="sm-ca-pill">{sec.topicMeta.category}</span>}
+                                                    {typeof sec.topicMeta.pyqScore === 'number' && sec.topicMeta.pyqScore > 0 && (
+                                                        <span className="sm-ca-pill gold">PYQ Relevance · {sec.topicMeta.pyqScore}</span>
+                                                    )}
+                                                    {sec.topicMeta.source && (
+                                                        sec.topicMeta.sourceUrl ? (
+                                                            <a
+                                                                href={sec.topicMeta.sourceUrl}
+                                                                target="_blank"
+                                                                rel="noreferrer"
+                                                                className="sm-ca-pill underline"
+                                                            >
+                                                                {sec.topicMeta.source}
+                                                            </a>
+                                                        ) : (
+                                                            <span className="sm-ca-pill">{sec.topicMeta.source}</span>
+                                                        )
+                                                    )}
+                                                </div>
+                                                {sec.topicMeta.inNews && (
+                                                    <div className="sm-ca-innews">
+                                                        <strong>In the News:</strong> {sec.topicMeta.inNews}
+                                                    </div>
+                                                )}
+                                                {topicThumbSrc && (
+                                                    /* eslint-disable-next-line @next/next/no-img-element */
+                                                    <img
+                                                        src={topicThumbSrc}
+                                                        alt={sec.topicMeta.title}
+                                                        style={{ maxHeight: 160, borderRadius: 8, objectFit: 'contain', alignSelf: 'flex-start' }}
+                                                    />
+                                                )}
+                                            </div>
+                                        )}
+
+                                        {/* CA Mains Question Header + Collapsible Notes */}
+                                        {isMainsQuestion && (
+                                            <div className="sm-mains-q">
+                                                <div className="sm-ca-pills">
+                                                    {sec.gsPaper && <span className="sm-ca-pill">{sec.gsPaper}</span>}
+                                                    {sec.tags?.map((t, ti) => (
+                                                        <span key={ti} className="sm-ca-pill gold">{t}</span>
+                                                    ))}
+                                                </div>
+                                                <p className="sm-mains-q-text">{sec.mainsQuestion}</p>
+                                                <button
+                                                    type="button"
+                                                    className="sm-mains-toggle"
+                                                    onClick={() =>
+                                                        setExpandedMains((prev) => ({ ...prev, [mainsKey]: !prev[mainsKey] }))
+                                                    }
+                                                >
+                                                    {isMainsExpanded ? '▾ Hide Model Answer Notes' : '▸ Show Model Answer Notes'}
+                                                </button>
+                                            </div>
+                                        )}
+
+                                        {(!isMainsQuestion || isMainsExpanded) && (
+                                            <>
+                                                {sec.blocks.map((blk) => {
+                                                    const minVer = minAnnotatedVersionByBlock.get(blk.blockId);
+                                                    const isUpdated = typeof minVer === 'number' && (blk.version ?? 1) > minVer;
+                                                    return (
+                                                        <StudyBlockView
+                                                            key={blk.blockId}
+                                                            block={blk}
+                                                            lang={lang}
+                                                            highlights={highlightsByBlock.get(blk.blockId) ?? EMPTY_HIGHLIGHTS}
+                                                            inlineNotes={inlineNotesByBlock.get(blk.blockId) ?? EMPTY_INLINE_NOTES}
+                                                            searchQuery={searchQuery}
+                                                            isUpdated={isUpdated}
+                                                            onSeekVideo={onSeekVideo}
+                                                        />
+                                                    );
+                                                })}
+
+                                                {sec.inlinePyqs && sec.inlinePyqs.length > 0 && (
+                                                    <>
+                                                        {sec.inlinePyqs.map((pyq) => (
+                                                            <div key={pyq.questionId} className="sm-pyq-inline">
+                                                                <div className="sm-pyq-inline-hdr">
+                                                                    <span>Related UPSC PYQ</span>
+                                                                    {pyq.year && <span>{pyq.year}</span>}
+                                                                </div>
+                                                                <div style={{ fontWeight: 600, marginBottom: 4 }}>{pyq.question}</div>
+                                                                {pyq.statements && pyq.statements.length > 0 && (
+                                                                    <ol style={{ margin: '4px 0 6px', paddingLeft: 18 }}>
+                                                                        {pyq.statements.map((st, si) => <li key={si}>{st}</li>)}
+                                                                    </ol>
+                                                                )}
+                                                                {pyq.answer && (
+                                                                    <div style={{ fontSize: 12.5, color: '#92400E', marginTop: 4 }}>
+                                                                        <strong>Key:</strong> {pyq.answer}
+                                                                    </div>
+                                                                )}
+                                                            </div>
+                                                        ))}
+                                                    </>
+                                                )}
+                                            </>
+                                        )}
 
                                         {pracCount > 0 && (
                                             <button
@@ -795,7 +995,7 @@ export default function StudyNotesCanvas({
                                                 <span>
                                                     {hi
                                                         ? `इस उप-अध्याय का अभ्यास करें · ${pracCount} प्रश्न`
-                                                        : `Practise this subchapter · ${pracCount} ${pracCount === 1 ? 'question' : 'questions'}`}
+                                                        : `Practise this ${sec.topicMeta ? 'topic' : isMainsQuestion ? 'question' : 'subchapter'} · ${pracCount} ${pracCount === 1 ? 'question' : 'questions'}`}
                                                 </span>
                                                 <span>→</span>
                                             </button>
@@ -803,6 +1003,21 @@ export default function StudyNotesCanvas({
                                     </section>
                                 );
                             })}
+
+                            {/* Preserve notes/textboxes from edited or soft-deleted blocks */}
+                            {(orphanedNotes.orphanNotes.length > 0 || orphanedNotes.orphanBoxes.length > 0) && (
+                                <aside className="sm-orphan-callout">
+                                    <strong>Saved margin notes from earlier versions of edited blocks:</strong>
+                                    <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+                                        {orphanedNotes.orphanNotes.map((n) => (
+                                            <li key={n.id}>Note ({n.blockId}): {n.text}</li>
+                                        ))}
+                                        {orphanedNotes.orphanBoxes.map((b) => (
+                                            <li key={b.id}>Text box ({b.blockId}): {b.text}</li>
+                                        ))}
+                                    </ul>
+                                </aside>
+                            )}
 
                             {/* Previous / Next Chapter Navigation */}
                             {(prevChapter || nextChapter) && (

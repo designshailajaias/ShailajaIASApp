@@ -7,6 +7,8 @@ import { getTestSeriesList, getTestSeriesById, API_URL, type TestSeries, type Te
 import { useStudentAuth } from '@/contexts/StudentAuthContext';
 import { useAuthorization } from '@/hooks/useAuthorization';
 import PurchasePrompt from '@/components/PurchasePrompt';
+import TestsSubNav from '@/components/tests/TestsSubNav';
+import UniformIcon from '@/components/icons/UniformIcon';
 
 const optionLabels = ['A', 'B', 'C', 'D'];
 
@@ -1629,12 +1631,13 @@ function PrelimsTestSeriesInner() {
 
     return (
         <div className="min-h-screen bg-[#FAFAF8] pb-24 font-body animate-fade-in">
-            <main className="pt-20 px-4 md:px-8 max-w-5xl 4k:max-w-[2000px] 5k:max-w-[2800px] mx-auto">
+            <TestsSubNav active="pts" />
+            <main className="pt-8 px-4 md:px-8 max-w-5xl 4k:max-w-[2000px] 5k:max-w-[2800px] mx-auto">
                 <section className="animate-fade-in-up">
                     {/* Title Header */}
                     <div className="flex items-center gap-4 mb-8">
-                        <div className="w-16 h-16 rounded-2xl bg-white border border-gray-100 flex items-center justify-center shadow-sm text-3xl">
-                            ⏰
+                        <div className="w-16 h-16 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-center shadow-sm">
+                            <UniformIcon iconKey="test-series-clock" size={34} />
                         </div>
                         <div>
                             <h1 className="text-3xl font-bold text-[#1E3A5F] font-headline">

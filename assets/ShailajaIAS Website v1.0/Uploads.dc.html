@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Uploads</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{ rootStyle }}">
+  <div style="{{ barStyle }}">
+    <label style="position: relative; display: inline-flex; align-items: center">
+      <select aria-label="Filter by subject" value="{{ filter }}" onChange="{{ setFilter }}" style="appearance: none; -webkit-appearance: none; height: 38px; min-width: 220px; padding: 0 36px 0 14px; border: 1px solid #E5E7EB; border-radius: 10px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; color: #1E3A5F; cursor: pointer">
+        <sc-for list="{{ options }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+      </select>
+      <span style="position: absolute; right: 12px; pointer-events: none; color: #64748B; display: inline-flex"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+    </label>
+    <span style="font-size: 12px; color: #94A3B8">Newest first</span>
+  </div>
+  <div style="{{ listStyle }}">
+    <sc-for list="{{ rows }}" as="u" hint-placeholder-count="4">
+      <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px">
+        <button type="button" aria-expanded="{{ u.open }}" onClick="{{ u.toggle }}" style="{{ u.topStyle }}">
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1">
+            <span style="font-size: 10px; font-weight: 700; letter-spacing: .06em; color: #5B7290">{{ u.kicker }}</span>
+            <span style="font-size: 15px; font-weight: 600; color: #1E3A5F">{{ u.title }}</span>
+            <span style="font-size: 11px; color: #94A3B8">{{ u.sub }}</span>
+          </span>
+          <span style="{{ u.statusStyle }}">{{ u.status }}</span>
+          <span style="{{ u.caret }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+        </button>
+        <sc-if value="{{ u.open }}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 2px 18px 10px">
+              <div style="display: flex; flex-direction: column"><a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #1E3A5F"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>Your copy</a><sc-if value="{{ u.ok }}" hint-placeholder-val="{{ true }}"><a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #0F766E"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2"></rect><path d="M8 7.5h8M8 11h5"></path><path d="m8.5 15.8 2 2 4.5-4.5"></path></svg>Evaluated copy</a></sc-if><sc-if value="{{ u.wait }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #94A3B8"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2"></rect><path d="M8 7.5h8M8 11h5"></path><path d="m8.5 15.8 2 2 4.5-4.5"></path></svg>Evaluated copy · being checked</span></sc-if></div>
+              <div style="display: flex; flex-direction: column"><a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #1E3A5F"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex-shrink: 0"><path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h4M19 13V7.5" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2.5v5h5" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2894531250000005 13.0V8.92578125H7.878125000000001Q8.34296875 8.92578125 8.668359375000001 9.1021484375Q8.99375 9.278515625 9.1646484375 9.5888671875Q9.335546875 9.89921875 9.335546875 10.301171875Q9.335546875 10.705859375 9.1619140625 11.0134765625Q8.98828125 11.32109375 8.657421875 11.494726562499999Q8.326562500000001 11.668359375 7.858984375 11.668359375H7.1234375000000005V13.0ZM7.1234375000000005 10.995703125H7.7250000000000005Q8.107812500000001 10.995703125 8.291015625 10.8015625Q8.47421875 10.607421875 8.47421875 10.301171875Q8.47421875 9.9921875 8.291015625 9.803515625Q8.107812500000001 9.61484375 7.722265625 9.61484375H7.1234375000000005ZM11.35078125 13.0H9.91796875V8.92578125H11.364453125Q11.976953125 8.92578125 12.418554687499999 9.1705078125Q12.86015625 9.415234375 13.098046875 9.870507812500001Q13.3359375 10.32578125 13.3359375 10.96015625Q13.3359375 11.597265625 13.098046875 12.05390625Q12.86015625 12.510546875 12.414453125 12.7552734375Q11.96875 13.0 11.35078125 13.0ZM10.751953125 12.280859375H11.309765625Q11.89765625 12.280859375 12.201171875 11.963671875Q12.5046875 11.646484375 12.5046875 10.96015625Q12.5046875 10.2765625 12.2025390625 9.9607421875Q11.900390625 9.644921875 11.315234375 9.644921875H10.751953125ZM13.962109375 13.0V8.92578125H16.641796875V9.617578125H14.79609375V10.755078125H16.461328125V11.4359375H14.79609375V13.0Z" fill="#D29713"/><path d="M17 15v6.5M14.2 18.8 17 21.5l2.8-2.7" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Question booklet</a><a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #1E3A5F"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex-shrink: 0"><path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h4M19 13V7.5" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2.5v5h5" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2894531250000005 13.0V8.92578125H7.878125000000001Q8.34296875 8.92578125 8.668359375000001 9.1021484375Q8.99375 9.278515625 9.1646484375 9.5888671875Q9.335546875 9.89921875 9.335546875 10.301171875Q9.335546875 10.705859375 9.1619140625 11.0134765625Q8.98828125 11.32109375 8.657421875 11.494726562499999Q8.326562500000001 11.668359375 7.858984375 11.668359375H7.1234375000000005V13.0ZM7.1234375000000005 10.995703125H7.7250000000000005Q8.107812500000001 10.995703125 8.291015625 10.8015625Q8.47421875 10.607421875 8.47421875 10.301171875Q8.47421875 9.9921875 8.291015625 9.803515625Q8.107812500000001 9.61484375 7.722265625 9.61484375H7.1234375000000005ZM11.35078125 13.0H9.91796875V8.92578125H11.364453125Q11.976953125 8.92578125 12.418554687499999 9.1705078125Q12.86015625 9.415234375 13.098046875 9.870507812500001Q13.3359375 10.32578125 13.3359375 10.96015625Q13.3359375 11.597265625 13.098046875 12.05390625Q12.86015625 12.510546875 12.414453125 12.7552734375Q11.96875 13.0 11.35078125 13.0ZM10.751953125 12.280859375H11.309765625Q11.89765625 12.280859375 12.201171875 11.963671875Q12.5046875 11.646484375 12.5046875 10.96015625Q12.5046875 10.2765625 12.2025390625 9.9607421875Q11.900390625 9.644921875 11.315234375 9.644921875H10.751953125ZM13.962109375 13.0V8.92578125H16.641796875V9.617578125H14.79609375V10.755078125H16.461328125V11.4359375H14.79609375V13.0Z" fill="#D29713"/><path d="M17 15v6.5M14.2 18.8 17 21.5l2.8-2.7" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Solution</a><a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #1E3A5F"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex-shrink: 0"><rect x="2.5" y="4" width="19" height="13" rx="2" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 21h8M12 17v4" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8.2v5.6l4.6-2.8Z" stroke="#D29713" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Discussion video</a></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ narrow }}" hint-placeholder-val="{{ true }}">
+            <div style="padding: 2px 14px 8px; display: flex; flex-direction: column">
+              <a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #1E3A5F"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>Your copy</a><sc-if value="{{ u.ok }}" hint-placeholder-val="{{ true }}"><a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #0F766E"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2"></rect><path d="M8 7.5h8M8 11h5"></path><path d="m8.5 15.8 2 2 4.5-4.5"></path></svg>Evaluated copy</a></sc-if><sc-if value="{{ u.wait }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #94A3B8"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2"></rect><path d="M8 7.5h8M8 11h5"></path><path d="m8.5 15.8 2 2 4.5-4.5"></path></svg>Evaluated copy · being checked</span></sc-if>
+              <div style="height: 1px; background: #F1F5F9; margin: 4px 0"></div>
+              <a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #1E3A5F"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex-shrink: 0"><path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h4M19 13V7.5" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2.5v5h5" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2894531250000005 13.0V8.92578125H7.878125000000001Q8.34296875 8.92578125 8.668359375000001 9.1021484375Q8.99375 9.278515625 9.1646484375 9.5888671875Q9.335546875 9.89921875 9.335546875 10.301171875Q9.335546875 10.705859375 9.1619140625 11.0134765625Q8.98828125 11.32109375 8.657421875 11.494726562499999Q8.326562500000001 11.668359375 7.858984375 11.668359375H7.1234375000000005V13.0ZM7.1234375000000005 10.995703125H7.7250000000000005Q8.107812500000001 10.995703125 8.291015625 10.8015625Q8.47421875 10.607421875 8.47421875 10.301171875Q8.47421875 9.9921875 8.291015625 9.803515625Q8.107812500000001 9.61484375 7.722265625 9.61484375H7.1234375000000005ZM11.35078125 13.0H9.91796875V8.92578125H11.364453125Q11.976953125 8.92578125 12.418554687499999 9.1705078125Q12.86015625 9.415234375 13.098046875 9.870507812500001Q13.3359375 10.32578125 13.3359375 10.96015625Q13.3359375 11.597265625 13.098046875 12.05390625Q12.86015625 12.510546875 12.414453125 12.7552734375Q11.96875 13.0 11.35078125 13.0ZM10.751953125 12.280859375H11.309765625Q11.89765625 12.280859375 12.201171875 11.963671875Q12.5046875 11.646484375 12.5046875 10.96015625Q12.5046875 10.2765625 12.2025390625 9.9607421875Q11.900390625 9.644921875 11.315234375 9.644921875H10.751953125ZM13.962109375 13.0V8.92578125H16.641796875V9.617578125H14.79609375V10.755078125H16.461328125V11.4359375H14.79609375V13.0Z" fill="#D29713"/><path d="M17 15v6.5M14.2 18.8 17 21.5l2.8-2.7" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Question booklet</a><a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #1E3A5F"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex-shrink: 0"><path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h4M19 13V7.5" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2.5v5h5" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2894531250000005 13.0V8.92578125H7.878125000000001Q8.34296875 8.92578125 8.668359375000001 9.1021484375Q8.99375 9.278515625 9.1646484375 9.5888671875Q9.335546875 9.89921875 9.335546875 10.301171875Q9.335546875 10.705859375 9.1619140625 11.0134765625Q8.98828125 11.32109375 8.657421875 11.494726562499999Q8.326562500000001 11.668359375 7.858984375 11.668359375H7.1234375000000005V13.0ZM7.1234375000000005 10.995703125H7.7250000000000005Q8.107812500000001 10.995703125 8.291015625 10.8015625Q8.47421875 10.607421875 8.47421875 10.301171875Q8.47421875 9.9921875 8.291015625 9.803515625Q8.107812500000001 9.61484375 7.722265625 9.61484375H7.1234375000000005ZM11.35078125 13.0H9.91796875V8.92578125H11.364453125Q11.976953125 8.92578125 12.418554687499999 9.1705078125Q12.86015625 9.415234375 13.098046875 9.870507812500001Q13.3359375 10.32578125 13.3359375 10.96015625Q13.3359375 11.597265625 13.098046875 12.05390625Q12.86015625 12.510546875 12.414453125 12.7552734375Q11.96875 13.0 11.35078125 13.0ZM10.751953125 12.280859375H11.309765625Q11.89765625 12.280859375 12.201171875 11.963671875Q12.5046875 11.646484375 12.5046875 10.96015625Q12.5046875 10.2765625 12.2025390625 9.9607421875Q11.900390625 9.644921875 11.315234375 9.644921875H10.751953125ZM13.962109375 13.0V8.92578125H16.641796875V9.617578125H14.79609375V10.755078125H16.461328125V11.4359375H14.79609375V13.0Z" fill="#D29713"/><path d="M17 15v6.5M14.2 18.8 17 21.5l2.8-2.7" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Solution</a><a href="#" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; font-weight: 600; text-decoration: none; color: #1E3A5F"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex-shrink: 0"><rect x="2.5" y="4" width="19" height="13" rx="2" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 21h8M12 17v4" stroke="#163C68" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8.2v5.6l4.6-2.8Z" stroke="#D29713" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Discussion video</a>
+            </div>
+          </sc-if>
+        </sc-if>
+      </div>
+    </sc-for>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><span style="align-self: center; padding: 24px; font-size: 13px; color: #94A3B8">No uploads for this subject yet.</span></sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wide": {"editor": "boolean", "default": false}, "$preview": {"width": 390, "height": 640}}'>
+const UPLOADS = [
+  { id: 'u1', subj: 'Modern History', task: 2, title: 'Company rule', kind: 'Mains answer', up: '4 Dec', back: '6 Dec' },
+  { id: 'u2', subj: 'Environment', task: 12, title: 'Climate agreements', kind: 'Mains answer', up: '7 Dec', back: '' },
+  { id: 'u3', subj: 'Essay', task: 1, title: 'Institutions and trust', kind: 'Essay', up: '5 Dec', back: '' },
+  { id: 'u4', subj: 'Environment', task: 9, title: 'Wetlands and Ramsar sites', kind: 'Mains answer', up: '27 Nov', back: '29 Nov' },
+  { id: 'u5', subj: 'Economy', task: 11, title: 'Inflation and monetary policy', kind: 'Mains answer', up: '2 Nov', back: '4 Nov' },
+  { id: 'u6', subj: 'Polity', task: 14, title: 'Emergency provisions', kind: 'Mains answer', up: '19 Oct', back: '21 Oct' },
+];
+class Component extends DCLogic {
+  state = { filter: 'all', open: 'u1' };
+  renderVals() {
+    const wide = !!this.props.wide;
+    const st = this.state;
+    const subs = [];
+    UPLOADS.forEach(u => { if (!subs.includes(u.subj)) subs.push(u.subj); });
+    const count = s => UPLOADS.filter(u => u.subj === s).length;
+    const options = [{ value: 'all', label: 'All subjects · ' + UPLOADS.length }].concat(subs.map(s => ({ value: s, label: s + ' · ' + count(s) })));
+    const list = UPLOADS.filter(u => st.filter === 'all' || u.subj === st.filter);
+    const rows = list.map(u => {
+      const open = st.open === u.id, ok = !!u.back;
+      return {
+        open, ok, wait: !ok, title: u.title,
+        kicker: (u.subj + ' · Task ' + u.task).toUpperCase(),
+        sub: u.kind + ' · Uploaded ' + u.up,
+        status: ok ? 'Evaluated · ' + u.back : 'Being checked',
+        statusStyle: { fontSize: '11px', fontWeight: 600, color: ok ? '#0F766E' : '#94A3B8', whiteSpace: 'nowrap' },
+        caret: { color: '#94A3B8', display: 'inline-flex', transform: open ? 'rotate(180deg)' : 'none' },
+        topStyle: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', padding: wide ? '14px 18px' : '12px 14px', border: 'none', background: 'none', fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' },
+        toggle: () => this.setState({ open: open ? '' : u.id }),
+      };
+    });
+    return {
+      wide, narrow: !wide, options, rows, empty: rows.length === 0, filter: st.filter,
+      setFilter: e => this.setState({ filter: e.target.value }),
+      rootStyle: Object.assign({ width: '100%', boxSizing: 'border-box', fontFamily: 'Inter, system-ui, sans-serif', color: '#1E3A5F', background: '#FAFAF8', display: 'flex', flexDirection: 'column' },
+        wide ? { border: '1px solid #E5E7EB', borderRadius: '14px', overflow: 'hidden', minHeight: '560px' } : { minHeight: '600px' }),
+      barStyle: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: wide ? '14px 32px' : '12px 14px', background: '#FFFFFF', borderBottom: '1px solid #E5E7EB' },
+      listStyle: { display: 'flex', flexDirection: 'column', gap: '10px', padding: wide ? '18px 32px 24px' : '14px' },
+    };
+  }
+}
+</script>
+</body>
+</html>

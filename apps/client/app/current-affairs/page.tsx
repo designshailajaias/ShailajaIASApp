@@ -1,179 +1,413 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import Image from 'next/image';
-import { BurningIssuesGallery } from '@/components';
-import { getBurningIssuesList, getMagazines, type BurningIssue, type Magazine } from '@/lib/api';
+import React, { useEffect, useState, useMemo } from 'react';
+import Link from 'next/link';
+import CaSubNav from '@/components/ca/CaSubNav';
+import UniformIcon from '@/components/icons/UniformIcon';
+import Footer from '@/components/Footer';
 
-export default function CurrentAffairsPage() {
-  const router = useRouter();
-  const [burningIssues, setBurningIssues] = useState<BurningIssue[]>([]);
-  const [magazines, setMagazines] = useState<Magazine[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const [issuesData, magsData] = await Promise.all([
-          getBurningIssuesList(),
-          getMagazines()
-        ]);
-        setBurningIssues(issuesData || []);
-        // Only show first 5 magazines for the home page grid
-        setMagazines(magsData?.slice(0, 5) || []);
-      } catch (error) {
-        console.error('Error fetching home data:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    fetchData();
-  }, []);
+interface ArticleRow {
+    _id: string;
+    title: string;
+    articleType?: 'prelims' | 'mains';
+    tags?: string[];
+    date?: string;
+}
 
-  const dailyUpdates = [
-    { title: 'Daily Prelims', href: '/daily-prelims', icon: '/images/icons/daily_prelims.png' },
-    { title: 'Daily Mains', href: '/daily-mains', icon: '/images/icons/daily_mains.png' },
-    { title: 'Daily Quiz', href: '/daily-quiz', icon: '/images/icons/daily_quiz.png' },
-  ];
+interface BurningIssueRow {
+    _id: string;
+    topic?: string;
+    title?: string;
+    gsPaper?: string;
+    date?: string;
+    createdAt?: string;
+    articles?: unknown[];
+}
 
-  const resources = [
-    { title: 'Magazines', href: '/magazines', icon: '/images/icons/magazines.png' },
-    { title: 'CA Videos', href: '/ca-videos', icon: '/images/icons/ca_videos.png' },
-    { title: 'Browse Topic', href: '/topics', icon: '/images/icons/browse_topic.png' },
-  ];
+interface StudyBookRow {
+    bookId: string;
+    title: string;
+    subtitle?: string;
+}
 
-  return (
-    <div className="min-h-screen bg-[#FAFAF8] pb-24 font-body">
-      {/* Main Content — pt-16 accounts for global fixed Header */}
-      <main className="pt-20 px-4 md:px-8 max-w-7xl 4k:max-w-[2400px] 5k:max-w-[3400px] mx-auto space-y-10">
+const GRADIENT_THEMES = [
+    'from-[#1E3A5F] to-[#0F172A]',
+    'from-[#0D9488] to-[#134E4A]',
+    'from-[#4338CA] to-[#312E81]',
+    'from-[#D97706] to-[#92400E]',
+];
 
-        {/* Daily Updates Section */}
-        <section className="animate-fade-in-up">
-          <h2 className="text-[11px] font-bold text-[#64748B] mb-4 tracking-[0.2em] uppercase">
-            Daily Updates
-          </h2>
-          <div className="bg-white rounded-[2rem] p-6 md:p-10 shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-white/50 flex items-center justify-between gap-2 md:gap-8">
-            {dailyUpdates.map((item, idx) => (
-              <button
-                key={idx}
-                onClick={() => router.push(item.href)}
-                className="flex flex-col items-center gap-3 group flex-1"
-              >
-                <div className="relative w-16 h-16 md:w-32 md:h-32 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">
-                  <Image
-                    src={item.icon}
-                    alt={item.title}
-                    fill
-                    className="object-contain"
-                    priority
-                  />
-                </div>
-                <span className="text-[10px] md:text-[15px] font-bold text-[#1E3A5F] text-center leading-tight tracking-tight uppercase group-hover:text-[#D97706] transition-colors">
-                  {item.title}
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
+export default function CurrentAffairsHubPage() {
+    const [prelimsArticles, setPrelimsArticles] = useState<ArticleRow[]>([]);
+    const [mainsArticles, setMainsArticles] = useState<ArticleRow[]>([]);
+    const [quizQCount, setQuizQCount] = useState<number>(10);
+    const [burningIssues, setBurningIssues] = useState<BurningIssueRow[]>([]);
+    const [latestMagazine, setLatestMagazine] = useState<StudyBookRow | null>(null);
+    const [gsChip, setGsChip] = useState<string>('all');
+    const [pIdx, setPIdx] = useState(0);
+    const [mIdx, setMIdx] = useState(0);
 
-        {/* Resources Section */}
-        <section className="animate-fade-in-up" style={{ animationDelay: '100ms' }}>
-          <h2 className="text-[11px] font-bold text-[#64748B] mb-4 tracking-[0.2em] uppercase">
-            Resources
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 4k:grid-cols-4 5k:grid-cols-5 gap-4 4k:gap-6">
-            {resources.map((item, idx) => (
-              <button
-                key={idx}
-                onClick={() => router.push(item.href)}
-                className="w-full bg-white rounded-2xl p-5 shadow-[0_4px_15px_rgba(0,0,0,0.02)] border border-white/60 flex items-center gap-5 group hover:shadow-lg hover:border-[#EEF2FF] transition-all text-left"
-              >
-                <div className="relative w-14 h-14 flex-shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
-                  <Image
-                    src={item.icon}
-                    alt={item.title}
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-                <span className="text-[15px] md:text-[18px] font-bold text-[#1E3A5F] tracking-tight uppercase group-hover:text-[#D97706] transition-colors">
-                  {item.title}
-                </span>
-                <div className="ml-auto w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-[#EEF2FF] transition-all">
-                  <svg className="w-5 h-5 text-slate-300 group-hover:text-[#1E3A5F] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
+    useEffect(() => {
+        let cancelled = false;
 
-        {/* Burning Issues Section */}
-        <section className="animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="text-[11px] font-bold text-[#64748B] tracking-[0.2em] uppercase">
-              Burning Issues
-            </h2>
-            <button
-              onClick={() => router.push('/burning-issues')}
-              className="px-4 py-1.5 rounded-full bg-[#EEF2FF] text-[11px] font-bold text-[#1E3A5F] hover:bg-[#1E3A5F] hover:text-white transition-all uppercase tracking-widest"
-            >
-              View All
-            </button>
-          </div>
-          <BurningIssuesGallery issues={burningIssues} />
-        </section>
+        fetch(`${API_URL}/api/articles?articleType=prelims&limit=8`)
+            .then((r) => r.json())
+            .then((d) => {
+                if (!cancelled && d.success && Array.isArray(d.data)) setPrelimsArticles(d.data);
+            })
+            .catch(() => {});
 
-        {/* Latest Magazines */}
-        <section className="animate-fade-in-up" style={{ animationDelay: '300ms' }}>
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="text-[11px] font-bold text-[#64748B] tracking-[0.2em] uppercase">
-              Latest Magazines
-            </h2>
-            <button
-              onClick={() => router.push('/magazines')}
-              className="px-4 py-1.5 rounded-full bg-[#EEF2FF] text-[11px] font-bold text-[#1E3A5F] hover:bg-[#1E3A5F] hover:text-white transition-all uppercase tracking-widest"
-            >
-              View All
-            </button>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
-            {(magazines.length > 0 ? magazines : Array.from({ length: 5 })).map((mag, idx) => {
-              const isMagazineObject = mag && typeof mag === 'object' && '_id' in mag;
-              const magazine = isMagazineObject ? (mag as Magazine) : null;
+        fetch(`${API_URL}/api/articles?articleType=mains&limit=6`)
+            .then((r) => r.json())
+            .then((d) => {
+                if (!cancelled && d.success && Array.isArray(d.data)) setMainsArticles(d.data);
+            })
+            .catch(() => {});
 
-              return (
-                <div
-                  key={isMagazineObject ? magazine!._id : idx}
-                  onClick={() => isMagazineObject && router.push('/magazines')}
-                  className="group cursor-pointer"
-                >
-                  <div className="relative aspect-[3/4.2] bg-white rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.04)] border border-gray-100 overflow-hidden transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-2 group-active:scale-95 group-active:translate-y-0">
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#FAFAF8] via-[#FAFAF8] to-[#1E3A5F]/5 flex items-center justify-center p-4">
-                      <div className="text-center space-y-4 opacity-50 group-hover:opacity-100 transition-opacity duration-300">
-                        <div className="mx-auto w-12 h-12 border-2 border-slate-200 rounded-xl flex items-center justify-center bg-white shadow-sm">
-                          <svg className="w-6 h-6 text-slate-400 group-hover:text-[#1E3A5F] group-hover:rotate-12 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                          </svg>
-                        </div>
-                        <p className="text-[10px] font-bold text-[#64748B] uppercase tracking-[0.2em]">Mag Edition</p>
-                      </div>
+        fetch(`${API_URL}/api/quizzes?limit=1`)
+            .then((r) => r.json())
+            .then((d) => {
+                if (!cancelled && d.success && Array.isArray(d.data) && d.data[0]?.questions) {
+                    setQuizQCount(d.data[0].questions.length);
+                }
+            })
+            .catch(() => {});
+
+        fetch(`${API_URL}/api/burning-issues?limit=24`)
+            .then((r) => r.json())
+            .then((d) => {
+                if (!cancelled && d.success && Array.isArray(d.data)) setBurningIssues(d.data);
+            })
+            .catch(() => {});
+
+        fetch(`${API_URL}/api/study-books?moduleType=ca_magazine`)
+            .then((r) => r.json())
+            .then((d) => {
+                if (!cancelled && d.success && Array.isArray(d.data) && d.data[0]) {
+                    setLatestMagazine(d.data[0]);
+                }
+            })
+            .catch(() => {});
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    // Subtle rotation across fetched live headlines
+    useEffect(() => {
+        if (prelimsArticles.length <= 1 && mainsArticles.length <= 1) return;
+        const timer = setInterval(() => {
+            if (prelimsArticles.length > 1) setPIdx((i) => (i + 1) % prelimsArticles.length);
+            if (mainsArticles.length > 1) setMIdx((i) => (i + 1) % mainsArticles.length);
+        }, 4000);
+        return () => clearInterval(timer);
+    }, [prelimsArticles.length, mainsArticles.length]);
+
+    const curPrelims = prelimsArticles[pIdx];
+    const curMains = mainsArticles[mIdx];
+
+    const gsChips = useMemo(() => {
+        const counts: Record<string, number> = { all: burningIssues.length };
+        burningIssues.forEach((b) => {
+            const g = String(b.gsPaper || 'GS2').toUpperCase().replace(/[^A-Z0-9]/g, '');
+            const key = g.startsWith('GS1') ? 'GS1' : g.startsWith('GS3') ? 'GS3' : g.startsWith('GS4') ? 'GS4' : 'GS2';
+            counts[key] = (counts[key] || 0) + 1;
+        });
+        return [
+            { key: 'all', label: 'All papers', count: counts.all || 0 },
+            { key: 'GS1', label: 'GS1', count: counts.GS1 || 0 },
+            { key: 'GS2', label: 'GS2', count: counts.GS2 || 0 },
+            { key: 'GS3', label: 'GS3', count: counts.GS3 || 0 },
+            { key: 'GS4', label: 'GS4', count: counts.GS4 || 0 },
+        ];
+    }, [burningIssues]);
+
+    const filteredBurning = useMemo(() => {
+        if (gsChip === 'all') return burningIssues;
+        return burningIssues.filter((b) => {
+            const g = String(b.gsPaper || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+            return g.startsWith(gsChip);
+        });
+    }, [burningIssues, gsChip]);
+
+    return (
+        <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#1E3A5F]">
+            <CaSubNav active="hub" />
+
+            <main className="max-w-[1240px] w-full mx-auto px-4 md:px-6 py-6 md:py-7 pb-14 flex flex-col gap-7 flex-1">
+                {/* ─── DAILY UPDATES ─── */}
+                <section aria-labelledby="ca-daily" className="flex flex-col gap-3">
+                    <h2
+                        id="ca-daily"
+                        className="m-0 font-serif text-[13px] font-bold tracking-[2px] uppercase text-[#64748B]"
+                    >
+                        Daily updates
+                    </h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        {/* Daily Prelims */}
+                        <article className="ds-card flex flex-col bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+                            <Link href="/daily-prelims" className="flex items-center gap-4 p-4 md:px-[18px] no-underline">
+                                <div className="w-[56px] h-[56px] rounded-[14px] bg-[#FFFBEB] border border-[#F3D9A4] flex items-center justify-center shrink-0">
+                                    <UniformIcon iconKey="ca-daily-prelims" size={34} />
+                                </div>
+                                <span className="flex-1 flex flex-col gap-0.5 min-w-0">
+                                    <span className="font-serif text-[21px] leading-[26px] font-bold text-[#1E3A5F]">
+                                        Daily Prelims
+                                    </span>
+                                    <span className="text-[13px] text-[#64748B]">
+                                        {prelimsArticles.length > 0
+                                            ? `${prelimsArticles.length} recent topics`
+                                            : 'Today’s Prelims briefs & PYQ links'}
+                                    </span>
+                                </span>
+                                <span className="w-9 h-9 rounded-full bg-[#FEF3C7] text-[#B45309] inline-flex items-center justify-center shrink-0">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="m9 18 6-6-6-6" />
+                                    </svg>
+                                </span>
+                            </Link>
+                            <Link
+                                href="/daily-prelims"
+                                className="flex items-center gap-2.5 border-t border-[#F1F5F9] px-4 py-1.5 min-h-[52px] bg-[#FFFDF7] no-underline"
+                            >
+                                {curPrelims ? (
+                                    <>
+                                        <span className="shrink-0 text-[10px] font-bold tracking-[0.6px] uppercase text-[#64748B]">
+                                            {curPrelims.tags?.[0] || 'Prelims'}
+                                        </span>
+                                        <span className="text-[14px] font-medium text-[#1E3A5F] truncate flex-1">
+                                            {curPrelims.title}
+                                        </span>
+                                        <span className="shrink-0 text-[12px] text-[#64748B]">
+                                            {pIdx + 1}/{prelimsArticles.length}
+                                        </span>
+                                    </>
+                                ) : (
+                                    <span className="text-[13px] text-[#64748B]">Open today&apos;s Prelims current affairs →</span>
+                                )}
+                            </Link>
+                        </article>
+
+                        {/* Daily Mains */}
+                        <article className="ds-card flex flex-col bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+                            <Link href="/daily-mains" className="flex items-center gap-4 p-4 md:px-[18px] no-underline">
+                                <div className="w-[56px] h-[56px] rounded-[14px] bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center shrink-0">
+                                    <UniformIcon iconKey="ca-daily-mains" size={34} />
+                                </div>
+                                <span className="flex-1 flex flex-col gap-0.5 min-w-0">
+                                    <span className="font-serif text-[21px] leading-[26px] font-bold text-[#1E3A5F]">
+                                        Daily Mains
+                                    </span>
+                                    <span className="text-[13px] text-[#64748B]">
+                                        {mainsArticles.length > 0
+                                            ? `${mainsArticles.length} recent issues`
+                                            : 'Issues, questions & value additions'}
+                                    </span>
+                                </span>
+                                <span className="w-9 h-9 rounded-full bg-[#FEF3C7] text-[#B45309] inline-flex items-center justify-center shrink-0">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="m9 18 6-6-6-6" />
+                                    </svg>
+                                </span>
+                            </Link>
+                            <Link
+                                href="/daily-mains"
+                                className="flex items-center gap-2.5 border-t border-[#F1F5F9] px-4 py-1.5 min-h-[52px] bg-[#FFFDF7] no-underline"
+                            >
+                                {curMains ? (
+                                    <>
+                                        <span className="shrink-0 text-[10px] font-bold tracking-[0.6px] uppercase text-[#64748B]">
+                                            {curMains.tags?.[0] || 'Mains'}
+                                        </span>
+                                        <span className="text-[14px] font-medium text-[#1E3A5F] truncate flex-1">
+                                            {curMains.title}
+                                        </span>
+                                        <span className="shrink-0 text-[12px] text-[#64748B]">
+                                            {mIdx + 1}/{mainsArticles.length}
+                                        </span>
+                                    </>
+                                ) : (
+                                    <span className="text-[13px] text-[#64748B]">Open today&apos;s Mains issues →</span>
+                                )}
+                            </Link>
+                        </article>
+
+                        {/* Daily Quiz */}
+                        <article className="ds-card flex flex-col bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+                            <Link href="/daily-quiz" className="flex items-center gap-4 p-4 md:px-[18px] no-underline">
+                                <div className="w-[56px] h-[56px] rounded-[14px] bg-[#EFF6FF] border border-[#DBEAFE] flex items-center justify-center shrink-0">
+                                    <UniformIcon iconKey="ca-daily-quiz" size={34} />
+                                </div>
+                                <span className="flex-1 flex flex-col gap-0.5 min-w-0">
+                                    <span className="font-serif text-[21px] leading-[26px] font-bold text-[#1E3A5F]">
+                                        Daily Quiz
+                                    </span>
+                                    <span className="text-[13px] text-[#64748B]">On today’s Prelims topics</span>
+                                </span>
+                                <span className="w-9 h-9 rounded-full bg-[#FEF3C7] text-[#B45309] inline-flex items-center justify-center shrink-0">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="m9 18 6-6-6-6" />
+                                    </svg>
+                                </span>
+                            </Link>
+                            <div className="flex items-center justify-between gap-2.5 border-t border-[#F1F5F9] px-4 py-1.5 min-h-[52px] bg-[#FFFDF7]">
+                                <span className="text-[14px] font-medium text-[#1E3A5F]">
+                                    {quizQCount} MCQs · ~{Math.max(5, Math.round(quizQCount * 0.8))} min
+                                </span>
+                                <Link
+                                    href="/daily-quiz"
+                                    className="inline-flex items-center h-9 px-4 rounded-full border border-[#D97706] text-[#B45309] text-[13px] font-bold no-underline hover:bg-[#FEF3C7]/40"
+                                >
+                                    Start quiz
+                                </Link>
+                            </div>
+                        </article>
                     </div>
-                    {/* Subtle gloss effect */}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                  <p className="mt-3.5 text-[12px] md:text-[14px] font-bold text-[#1E3A5F] line-clamp-1 group-hover:text-[#D97706] transition-colors uppercase tracking-tight">
-                    {isMagazineObject ? magazine!.title : `Magazine v.${idx + 1}`}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+                </section>
 
-      </main>
-    </div>
-  );
+                {/* ─── RESOURCES (MAGAZINES · CA VIDEOS · BROWSE TOPIC) ─── */}
+                <section aria-labelledby="ca-res" className="flex flex-col gap-3">
+                    <h2
+                        id="ca-res"
+                        className="m-0 font-serif text-[13px] font-bold tracking-[2px] uppercase text-[#64748B]"
+                    >
+                        Resources
+                    </h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <Link
+                            href="/magazines"
+                            className="ds-card flex items-center gap-3.5 bg-white border border-[#E5E7EB] rounded-[14px] px-4 py-3 min-h-[76px] no-underline"
+                        >
+                            <UniformIcon iconKey="ca-magazines" size={42} />
+                            <span className="flex-1 min-w-0 flex flex-col gap-0.5">
+                                <span className="text-[16px] font-semibold text-[#1E3A5F]">Magazines</span>
+                                <span className="text-[12px] text-[#64748B] truncate">
+                                    {latestMagazine ? (
+                                        <span className="text-[#0F766E] font-semibold">{latestMagazine.title}</span>
+                                    ) : (
+                                        'Monthly & Yearly compilations in Study Mode'
+                                    )}
+                                </span>
+                            </span>
+                            <span aria-hidden="true" className="relative shrink-0 w-9 h-12 rounded bg-[#163C68] overflow-hidden shadow-sm">
+                                <span className="absolute inset-x-0 bottom-0 h-[30%] bg-[#FCF4E2]" />
+                                <span className="absolute left-1.5 top-1.5 w-5 h-0.5 rounded bg-[#D29713]" />
+                                <span className="absolute left-1.5 top-3 w-6 h-1 rounded bg-white" />
+                            </span>
+                            <span className="go text-[#94A3B8]">›</span>
+                        </Link>
+
+                        <Link
+                            href="/current-affairs/videos"
+                            className="ds-card flex items-center gap-3.5 bg-white border border-[#E5E7EB] rounded-[14px] px-4 py-3 min-h-[76px] no-underline"
+                        >
+                            <UniformIcon iconKey="ca-videos" size={42} />
+                            <span className="flex-1 min-w-0 flex flex-col gap-0.5">
+                                <span className="text-[16px] font-semibold text-[#1E3A5F]">CA Videos</span>
+                                <span className="text-[12px] text-[#64748B]">Monthly &amp; subject-wise classes in Study Mode</span>
+                            </span>
+                            <span className="go text-[#94A3B8]">›</span>
+                        </Link>
+
+                        <Link
+                            href="/current-affairs/browse"
+                            className="ds-card flex items-center gap-3.5 bg-white border border-[#E5E7EB] rounded-[14px] px-4 py-3 min-h-[76px] no-underline"
+                        >
+                            <UniformIcon iconKey="ca-browse-topic" size={42} />
+                            <span className="flex-1 min-w-0 flex flex-col gap-0.5">
+                                <span className="text-[16px] font-semibold text-[#1E3A5F]">Browse Topic</span>
+                                <span className="text-[12px] text-[#64748B]">Every topic, filed by subject &amp; PYQ rating</span>
+                            </span>
+                            <span className="go text-[#94A3B8]">›</span>
+                        </Link>
+                    </div>
+                </section>
+
+                {/* ─── BURNING ISSUES ─── */}
+                <section aria-labelledby="ca-burning" className="flex flex-col gap-3.5 pt-2">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                        <h2
+                            id="ca-burning"
+                            className="m-0 font-serif text-[13px] font-bold tracking-[2px] uppercase text-[#64748B]"
+                        >
+                            Burning issues
+                        </h2>
+                        <div role="group" aria-label="Filter by GS paper" className="flex flex-wrap gap-2">
+                            {gsChips.map((c) => {
+                                const on = gsChip === c.key;
+                                return (
+                                    <button
+                                        key={c.key}
+                                        type="button"
+                                        aria-pressed={on}
+                                        onClick={() => setGsChip(c.key)}
+                                        className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-full border text-[13px] cursor-pointer transition ${
+                                            on
+                                                ? 'border-[#1E3A5F] bg-[#1E3A5F] text-white font-semibold'
+                                                : 'border-[#E5E7EB] bg-white text-[#1E3A5F] font-medium hover:border-[#1E3A5F]'
+                                        }`}
+                                    >
+                                        <span>{c.label}</span>
+                                        <span className={`text-[11px] ${on ? 'text-[#CBD5E1]' : 'text-[#64748B]'}`}>
+                                            {c.count}
+                                        </span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+
+                    {filteredBurning.length === 0 ? (
+                        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-8 text-center">
+                            <p className="text-[14px] text-[#64748B] m-0">
+                                {burningIssues.length === 0
+                                    ? 'No burning issue compilations published yet. Check back or browse Daily Mains issues.'
+                                    : `No burning issues matching ${gsChip}.`}
+                            </p>
+                        </div>
+                    ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            {filteredBurning.map((b, i) => {
+                                const grad = GRADIENT_THEMES[i % GRADIENT_THEMES.length];
+                                const label = b.topic || b.title || 'Burning Issue';
+                                const count = Array.isArray(b.articles) ? b.articles.length : 1;
+                                const dateStr = b.date || b.createdAt;
+                                const fmt = dateStr
+                                    ? new Date(dateStr).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
+                                    : '';
+                                return (
+                                    <Link
+                                        key={b._id}
+                                        href={`/burning-issues?id=${encodeURIComponent(b._id)}`}
+                                        className={`relative h-[280px] md:h-[310px] rounded-2xl overflow-hidden bg-gradient-to-br ${grad} text-white no-underline block group`}
+                                    >
+                                        <span className="absolute top-2.5 left-2.5 h-[22px] px-2 inline-flex items-center rounded-md bg-white/15 text-[11px] font-bold tracking-wide">
+                                            {b.gsPaper || 'GS'}
+                                        </span>
+                                        <span className="absolute top-2.5 right-2.5 h-[22px] px-2 inline-flex items-center gap-1 rounded-md bg-slate-900/55 text-[11px] font-semibold">
+                                            {count} articles
+                                        </span>
+                                        <span className="absolute inset-x-0 bottom-0 pt-9 px-3.5 pb-3.5 bg-gradient-to-t from-slate-950/90 via-slate-900/60 to-transparent flex flex-col gap-1.5">
+                                            <span className="w-6 h-[3px] rounded bg-[#D97706]" />
+                                            <span className="font-serif text-[20px] leading-snug font-bold group-hover:underline">
+                                                {label}
+                                            </span>
+                                            {fmt && <span className="text-[12px] text-slate-200">{fmt}</span>}
+                                        </span>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    )}
+                </section>
+            </main>
+
+            <Footer />
+        </div>
+    );
 }

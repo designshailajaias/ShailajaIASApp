@@ -34,6 +34,8 @@ import {
   taskCardSetRoutes,
   taskCardGroupRoutes,
   studyAnnotationRoutes,
+  iconRoutes,
+  studyBookRoutes,
 } from "./routes/index.js";
 
 
@@ -119,6 +121,8 @@ app.use('/api/master-tags', masterTagRoutes);
 app.use('/api/task-card-sets', taskCardSetRoutes);
 app.use('/api/task-card-groups', taskCardGroupRoutes);
 app.use('/api/study-annotations', studyAnnotationRoutes);
+app.use('/api/icons', iconRoutes);
+app.use('/api/study-books', studyBookRoutes);
 
 
 // 404 handler

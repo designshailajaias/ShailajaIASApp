@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Current Affairs hub v3.1 (Mobile)</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF8}
+a{color:#1E3A5F}a:hover{color:#B45309}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+.rot{animation:rotIn .45s ease both}
+.bar{animation:barIn .25s ease both}
+@keyframes rotIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes barIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.rot,.bar{animation:none}}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 480px; margin: 0 auto; min-height: 0; box-sizing: border-box; background: #FAFAF8; font-family: Inter, system-ui, sans-serif; color: #1E3A5F; display: flex; flex-direction: column">
+  <sc-if value="{{showTop}}" hint-placeholder-val="{{ true }}"><header style="background: #FFFFFF; height: 52px; padding: 0 4px 0 12px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #F1F5F9">
+    <a href="Home-Mobile.dc.html" aria-label="Shailaja IAS home" style="display: inline-flex; align-items: center; gap: 7px; text-decoration: none; flex-grow: 1; min-width: 0"><img src="./assets/ed0f0b5ce52bc9726dca7808d6142f5f.png" alt="" width="30" height="30" style="width: 30px; height: 30px"><img src="./assets/42b1c262658b9abd888e1a17348e4283.png" alt="Shailaja IAS" width="96" height="19" style="width: 96px; height: auto"></a>
+    <a href="Premium-Mobile.dc.html" aria-label="Premium mentorship" title="Premium mentorship" style="width: 36px; height: 36px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #E9C46A; background: #FFFBEB; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z" fill="#D29713"></path><path d="M5 21h14" stroke="#D29713" stroke-width="2" stroke-linecap="round"></path></svg></a>
+    <a href="ComingSoon-Mobile.dc.html" aria-label="Search" style="cursor: pointer; box-sizing: border-box; text-align: center; text-decoration: none; width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #1E3A5F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></a>
+    <a href="Menu-Mobile.dc.html" aria-label="Menu" style="cursor: pointer; box-sizing: border-box; text-align: center; text-decoration: none; width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: #1E3A5F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></a>
+  </header></sc-if>
+  <div style="position: sticky; top: 0; z-index: 30; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; height: 48px; padding: 0 14px; display: flex; align-items: stretch; box-shadow: 0 1px 3px rgba(0,0,0,0.04)"><nav aria-label="Current Affairs sections" style="display: flex; align-items: center; gap: 6px; align-self: stretch; min-width: 0"><span aria-current="page" style="color: #1E3A5F; font-size: 13px; font-weight: 700; white-space: nowrap">CA</span><span aria-hidden="true" style="display: inline-flex"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span><span style="display: flex; align-self: stretch; gap: 14px; margin-left: 2px"><a href="CA-DP-M.dc.html" style="display: inline-flex; align-items: center; align-self: stretch; padding-top: 3px; border-bottom: 3.5px solid transparent; box-sizing: border-box; color: #475569; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap">Daily CA</a><a href="CA-MAG-M.dc.html" style="display: inline-flex; align-items: center; align-self: stretch; padding-top: 3px; border-bottom: 3.5px solid transparent; box-sizing: border-box; color: #475569; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap">Magazines</a><a href="CA-CAV-M.dc.html" style="display: inline-flex; align-items: center; align-self: stretch; padding-top: 3px; border-bottom: 3.5px solid transparent; box-sizing: border-box; color: #475569; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap">Videos</a><a href="CA-BT-M.dc.html" style="display: inline-flex; align-items: center; align-self: stretch; padding-top: 3px; border-bottom: 3.5px solid transparent; box-sizing: border-box; color: #475569; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap">Browse</a></span></nav></div>
+  <main style="padding: 16px 16px 28px; display: flex; flex-direction: column; gap: 22px; flex-grow: 1">
+    <sc-if value="{{showTop}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 22px">
+    <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Current Affairs</h1>
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #64748B; margin: 0; font-size: 12px">Daily updates</h2><article style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; overflow: hidden">
+        <a href="CA-DP-M.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-decoration: none">
+          <img src="./assets/fe7d95014a3581e02b671f51e141b067.svg" alt="" width="48" height="48" style="width: 48px; height: 48px; border-radius: 11px; flex-shrink: 0">
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'Playfair Display', serif; font-size: 18px; line-height: 23px; font-weight: 700; color: #1E3A5F">Daily Prelims</span><span style="font-size: 12px; color: #64748B">6 topics · Sat 21 Nov</span></span>
+          <span style="width: 32px; height: 32px; border-radius: 9999px; background: #FEF3C7; color: #B45309; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
+        </a><div onTouchStart="{{holdP}}" onTouchEnd="{{freeP}}" onFocus="{{holdP}}" onBlur="{{freeP}}" aria-live="polite" style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #F1F5F9; padding: 4px 12px; min-height: 44px; background: #FFFDF7"><sc-if value="{{pEven}}" hint-placeholder-val="{{ true }}"><a href="CA-DP-M.dc.html" class="rot"  style="display: flex; align-items: center; gap: 8px; min-width: 0; flex-grow: 1; min-height: 36px; text-decoration: none"><span style="flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #64748B">{{pt.subject}}</span><span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #1E3A5F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pt.title}}</span></a></sc-if><sc-if value="{{pOdd}}" hint-placeholder-val="{{ false }}"><a href="CA-DP-M.dc.html" class="rot"  style="display: flex; align-items: center; gap: 8px; min-width: 0; flex-grow: 1; min-height: 36px; text-decoration: none"><span style="flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #64748B">{{pt.subject}}</span><span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #1E3A5F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pt.title}}</span></a></sc-if><span style="flex-shrink: 0; font-size: 11px; color: #64748B">{{pPos}}</span></div></article><article style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; overflow: hidden">
+        <a href="CA-DM-M.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-decoration: none">
+          <img src="./assets/8a6d8d654be0b94143a87019d5da6205.svg" alt="" width="48" height="48" style="width: 48px; height: 48px; border-radius: 11px; flex-shrink: 0">
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'Playfair Display', serif; font-size: 18px; line-height: 23px; font-weight: 700; color: #1E3A5F">Daily Mains</span><span style="font-size: 12px; color: #64748B">2 issues · Sat 21 Nov</span></span>
+          <span style="width: 32px; height: 32px; border-radius: 9999px; background: #FEF3C7; color: #B45309; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
+        </a><div onTouchStart="{{holdM}}" onTouchEnd="{{freeM}}" onFocus="{{holdM}}" onBlur="{{freeM}}" aria-live="polite" style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #F1F5F9; padding: 4px 12px; min-height: 44px; background: #FFFDF7"><sc-if value="{{mEven}}" hint-placeholder-val="{{ true }}"><a href="CA-DM-M.dc.html" class="rot"  style="display: flex; align-items: center; gap: 8px; min-width: 0; flex-grow: 1; min-height: 36px; text-decoration: none"><span style="flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #64748B">{{mt.subject}}</span><span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #1E3A5F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{mt.title}}</span></a></sc-if><sc-if value="{{mOdd}}" hint-placeholder-val="{{ false }}"><a href="CA-DM-M.dc.html" class="rot"  style="display: flex; align-items: center; gap: 8px; min-width: 0; flex-grow: 1; min-height: 36px; text-decoration: none"><span style="flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #64748B">{{mt.subject}}</span><span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #1E3A5F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{mt.title}}</span></a></sc-if><span style="flex-shrink: 0; font-size: 11px; color: #64748B">{{mPos}}</span></div></article><article style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; overflow: hidden">
+        <a href="CA-QZ-M.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-decoration: none">
+          <img src="./assets/80ca009a5984df16a1cdc8df315d52c0.svg" alt="" width="48" height="48" style="width: 48px; height: 48px; border-radius: 11px; flex-shrink: 0">
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'Playfair Display', serif; font-size: 18px; line-height: 23px; font-weight: 700; color: #1E3A5F">Daily Quiz</span><span style="font-size: 12px; color: #64748B">10 MCQs · about 8 min</span></span>
+          <span style="width: 32px; height: 32px; border-radius: 9999px; background: #FEF3C7; color: #B45309; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
+        </a></article>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #64748B; margin: 0; font-size: 12px">Resources</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><a href="CA-MAG-M.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px 6px; text-decoration: none; text-align: center">
+        <img src="./assets/10b3a90b3ca301352070078c3bba625a.svg" alt="" width="40" height="40" style="width: 40px; height: 40px; border-radius: 9px">
+        <span style="font-size: 12px; font-weight: 600; color: #1E3A5F">Magazines</span><span style="font-size: 10px; font-weight: 600; color: #0F766E">Nov 2026 out</span></a><a href="CA-CAV-M.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px 6px; text-decoration: none; text-align: center">
+        <img src="./assets/2cb0ad743d98bcf2d7d3ffa2d0bd9d58.svg" alt="" width="40" height="40" style="width: 40px; height: 40px; border-radius: 9px">
+        <span style="font-size: 12px; font-weight: 600; color: #1E3A5F">CA Videos</span></a><a href="CA-BT-M.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px 6px; text-decoration: none; text-align: center">
+        <img src="./assets/27aba9581593990bebebf2ee6a9fc6d7.svg" alt="" width="40" height="40" style="width: 40px; height: 40px; border-radius: 9px">
+        <span style="font-size: 12px; font-weight: 600; color: #1E3A5F">Browse Topic</span></a></div>
+    </section>
+    </div></sc-if>
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #64748B; margin: 0; font-size: 12px">Burning issues</h2>
+      <div role="group" aria-label="Filter by GS paper" style="display: flex; gap: 4px; flex-wrap: nowrap"><sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><sc-if value="{{c.on}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{c.pick}}" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 9px; gap: 4px; border-radius: 9999px; white-space: nowrap; border: 1px solid #1E3A5F; background: #1E3A5F; color: #FFFFFF; font-size: 12px; font-weight: 600">{{c.label}}<span style="font-size: 10px; color: #CBD5E1">{{c.count}}</span></button></sc-if><sc-if value="{{c.off}}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{c.pick}}" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 9px; gap: 4px; border-radius: 9999px; white-space: nowrap; border: 1px solid #E5E7EB; background: #FFFFFF; color: #1E3A5F; font-size: 12px; font-weight: 500">{{c.label}}<span style="font-size: 10px; color: #64748B">{{c.count}}</span></button></sc-if></sc-for></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{burning}}" as="b" hint-placeholder-count="6"><sc-if value="{{b.g1}}" hint-placeholder-val="{{ true }}"><a href="ComingSoon-Mobile.dc.html" aria-label="{{b.aria}}" style="position: relative; height: 250px; border-radius: 16px; overflow: hidden; background: linear-gradient(160deg, #1E3A5F 0%, #0F172A 100%); color: #FFFFFF; text-decoration: none; display: block">
+            
+            <span style="position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 6px; background: rgba(15,23,42,0.55); font-size: 11px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>{{b.count}}</span>
+            <span style="position: absolute; left: 10px; top: 10px; height: 22px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: 6px; background: rgba(255,255,255,0.16); font-size: 11px; font-weight: 700; letter-spacing: 0.4px">{{b.gs}}</span>
+            <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 14px 14px; background: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.85) 55%); display: flex; flex-direction: column; gap: 5px">
+              <span style="width: 24px; height: 3px; border-radius: 2px; background: #D97706"></span>
+              <span style="font-family: 'Playfair Display', serif; font-size: 15px; line-height: 1.25; font-weight: 700">{{b.title}}</span>
+              <span style="font-size: 12px; color: #E2E8F0">{{b.date}} · {{b.count}} articles</span>
+            </span></a></sc-if><sc-if value="{{b.g2}}" hint-placeholder-val="{{ false }}"><a href="ComingSoon-Mobile.dc.html" aria-label="{{b.aria}}" style="position: relative; height: 250px; border-radius: 16px; overflow: hidden; background: linear-gradient(160deg, #0D9488 0%, #134E4A 100%); color: #FFFFFF; text-decoration: none; display: block">
+            
+            <span style="position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 6px; background: rgba(15,23,42,0.55); font-size: 11px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>{{b.count}}</span>
+            <span style="position: absolute; left: 10px; top: 10px; height: 22px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: 6px; background: rgba(255,255,255,0.16); font-size: 11px; font-weight: 700; letter-spacing: 0.4px">{{b.gs}}</span>
+            <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 14px 14px; background: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.85) 55%); display: flex; flex-direction: column; gap: 5px">
+              <span style="width: 24px; height: 3px; border-radius: 2px; background: #D97706"></span>
+              <span style="font-family: 'Playfair Display', serif; font-size: 15px; line-height: 1.25; font-weight: 700">{{b.title}}</span>
+              <span style="font-size: 12px; color: #E2E8F0">{{b.date}} · {{b.count}} articles</span>
+            </span></a></sc-if><sc-if value="{{b.g3}}" hint-placeholder-val="{{ false }}"><a href="ComingSoon-Mobile.dc.html" aria-label="{{b.aria}}" style="position: relative; height: 250px; border-radius: 16px; overflow: hidden; background: linear-gradient(160deg, #4338CA 0%, #312E81 100%); color: #FFFFFF; text-decoration: none; display: block">
+            
+            <span style="position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 6px; background: rgba(15,23,42,0.55); font-size: 11px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>{{b.count}}</span>
+            <span style="position: absolute; left: 10px; top: 10px; height: 22px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: 6px; background: rgba(255,255,255,0.16); font-size: 11px; font-weight: 700; letter-spacing: 0.4px">{{b.gs}}</span>
+            <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 14px 14px; background: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.85) 55%); display: flex; flex-direction: column; gap: 5px">
+              <span style="width: 24px; height: 3px; border-radius: 2px; background: #D97706"></span>
+              <span style="font-family: 'Playfair Display', serif; font-size: 15px; line-height: 1.25; font-weight: 700">{{b.title}}</span>
+              <span style="font-size: 12px; color: #E2E8F0">{{b.date}} · {{b.count}} articles</span>
+            </span></a></sc-if><sc-if value="{{b.g4}}" hint-placeholder-val="{{ false }}"><a href="ComingSoon-Mobile.dc.html" aria-label="{{b.aria}}" style="position: relative; height: 250px; border-radius: 16px; overflow: hidden; background: linear-gradient(160deg, #D97706 0%, #92400E 100%); color: #FFFFFF; text-decoration: none; display: block">
+            
+            <span style="position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 6px; background: rgba(15,23,42,0.55); font-size: 11px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>{{b.count}}</span>
+            <span style="position: absolute; left: 10px; top: 10px; height: 22px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: 6px; background: rgba(255,255,255,0.16); font-size: 11px; font-weight: 700; letter-spacing: 0.4px">{{b.gs}}</span>
+            <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 14px 14px; background: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.85) 55%); display: flex; flex-direction: column; gap: 5px">
+              <span style="width: 24px; height: 3px; border-radius: 2px; background: #D97706"></span>
+              <span style="font-family: 'Playfair Display', serif; font-size: 15px; line-height: 1.25; font-weight: 700">{{b.title}}</span>
+              <span style="font-size: 12px; color: #E2E8F0">{{b.date}} · {{b.count}} articles</span>
+            </span></a></sc-if></sc-for>
+      </div>
+      <sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{loadMore}}" style="height: 44px; border-radius: 12px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #1E3A5F; font-size: 14px; font-weight: 600">Load more issues</button></sc-if>
+      <p style="margin: 0; font-size: 12px; color: #64748B; text-align: center">{{shownLabel}}</p>
+    </section>
+  </main>
+  <nav aria-label="Bottom" style="position: sticky; bottom: 0; background: #FFFFFF; border-top: 1px solid #E5E7EB; height: 64px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<a href="VC-Landing-M.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #64748B; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Courses</a>
+<a href="MS-Landing-M.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #64748B; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Mentorship</a>
+<a href="CA-Hub-M.dc.html" aria-current="page" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: #1E3A5F; text-decoration: none"><span aria-hidden="true" style="position: absolute; top: 0; left: 50%; width: 32px; margin-left: -16px; height: 3px; border-radius: 0 0 3px 3px; background: #D97706"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5"/></svg>CA</a>
+<a href="T-Landing-M.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #64748B; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Tests</a>
+<a href="R-Landing-M.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #64748B; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Resources</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stuck": {"editor": "boolean", "default": false}, "$preview": {"width": 390, "height": 2000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { p: 0, m: 0, holdP: false, holdM: false, gs: 'all', shown: 6, scrolled: false };
+  }
+  componentDidMount() {
+    var self = this;
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.timer = setInterval(function () {
+      if (self.reduce) return;
+      var s = self.state, o = {};
+      if (!s.holdP) o.p = (s.p + 1) % 6;
+      if (!s.holdM) o.m = (s.m + 1) % 2;
+      self.setState(o);
+    }, 4000);
+    this.onScroll = function () {
+      var y = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
+      var sc = y > 420;
+      if (sc !== self.state.scrolled) self.setState({ scrolled: sc });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+  }
+  componentWillUnmount() { clearInterval(this.timer); window.removeEventListener('scroll', this.onScroll); }
+  renderVals() {
+    var self = this, S = this.state, PAGE = 6;
+    var ICON = {
+      polity: ['./assets/14ed4789bbec896550b3c83f89c574da.svg', 'Polity'], economy: ['./assets/7525b9a6ee8baf5ef06389a00431abc9.svg', 'Economy'],
+      ir: ['./assets/2ab54be47657c613e8d7faa8823eff06.svg', 'IR'], geography: ['./assets/205787f3c70e7e50a3e3a51bfcbe487f.svg', 'Geography'],
+      environment: ['./assets/c8175a91456a1e0907ffa4a018a1c220.svg', 'Environment'], scitech: ['./assets/ea4f94387653c8ed46ceae0cda70e449.svg', 'Sci & Tech'],
+      amac: ['./assets/ce78af307142f5edd4a4524c8286d16c.svg', 'Art & Culture'], society: ['./assets/8771d561a9c0abd77c4b9a361f7ed45b.svg', 'Society'],
+      ethics: ['./assets/69732fffeeffb5cc6c01545c3e4e3b3e.svg', 'Ethics'], security: ['./assets/386d2906ee5108e6b1fca59be1397ca9.svg', 'Internal Security'],
+      disaster: ['./assets/ee0dc8c40b6797437dbf7e70e75d45db.svg', 'Disaster Mgmt']
+    };
+    var T = function (k, t) { return { icon: ICON[k][0], subject: ICON[k][1], title: t }; };
+    var prelims = [
+      T('polity', 'Anti-defection law and the Speaker’s powers'), T('economy', 'RBI monetary policy: repo rate decision'),
+      T('environment', 'Coral bleaching in Lakshadweep'), T('scitech', 'India Semiconductor Mission: new fab approvals'),
+      T('ir', 'India–ASEAN trade agreement review'), T('amac', 'GI tags for handloom crafts')
+    ];
+    var mains = [T('polity', 'Should the Speaker decide disqualification petitions?'), T('environment', 'Heatwaves as a disaster: is India’s response enough?')];
+    var pt = prelims[S.p % 6], mt = mains[S.m % 2];
+    var B = function (k, g, gs, t, date, n) { return { icon: ICON[k][0], subject: ICON[k][1], g1: g === 1, g2: g === 2, g3: g === 3, g4: g === 4, gs: gs, title: t, date: date, count: n, aria: t + ', ' + n + ' articles' }; };
+    var all = [
+      B('ir', 1, 'GS2', 'India–China border talks', '18 Nov', 6), B('environment', 2, 'GS3', 'Climate finance after COP', '17 Nov', 5),
+      B('polity', 3, 'GS2', 'Delimitation and federalism', '14 Nov', 4), B('scitech', 4, 'GS3', 'Regulating AI in India', '12 Nov', 7),
+      B('economy', 1, 'GS3', 'Inflation and the RBI’s rate path', '10 Nov', 3), B('security', 3, 'GS3', 'Left-wing extremism: the last mile', '07 Nov', 4),
+      B('society', 2, 'GS1', 'Ageing India and elder care', '05 Nov', 3), B('disaster', 4, 'GS3', 'Urban floods in Indian cities', '02 Nov', 5),
+      B('polity', 1, 'GS2', 'One Nation, One Election', '30 Oct', 6), B('ir', 3, 'GS2', 'India in the Indian Ocean', '27 Oct', 4),
+      B('geography', 2, 'GS1', 'Himalayan glacial lakes', '24 Oct', 3), B('ethics', 4, 'GS4', 'Ethics of AI in governance', '21 Oct', 3),
+      B('society', 1, 'GS1', 'Women in the workforce', '18 Oct', 5), B('economy', 3, 'GS3', 'MSP and farm incomes', '15 Oct', 4),
+      B('amac', 2, 'GS1', 'Protecting intangible heritage', '12 Oct', 3), B('environment', 4, 'GS3', 'Cheetah reintroduction review', '09 Oct', 3)
+    ];
+    var list = S.gs === 'all' ? all : all.filter(function (b) { return b.gs === S.gs; });
+    var chips = [['all', 'All'], ['GS1', 'GS1'], ['GS2', 'GS2'], ['GS3', 'GS3'], ['GS4', 'GS4']].map(function (c) {
+      var n = c[0] === 'all' ? all.length : all.filter(function (b) { return b.gs === c[0]; }).length;
+      return { label: c[1], count: n, on: S.gs === c[0], off: S.gs !== c[0], pick: function () { self.setState({ gs: c[0], shown: PAGE }); } };
+    });
+    var stuck = !!this.props.stuck || S.scrolled;
+    return {
+      pt: pt, pEven: S.p % 2 === 0, pOdd: S.p % 2 === 1, pPos: (S.p % 6 + 1) + ' of 6',
+      mt: mt, mEven: S.m % 2 === 0, mOdd: S.m % 2 === 1, mPos: (S.m % 2 + 1) + ' of 2',
+      holdP: function () { self.setState({ holdP: true }); }, freeP: function () { self.setState({ holdP: false }); },
+      holdM: function () { self.setState({ holdM: true }); }, freeM: function () { self.setState({ holdM: false }); },
+      chips: chips, burning: list.slice(0, S.shown), hasMore: list.length > S.shown,
+      shownLabel: 'Showing ' + Math.min(S.shown, list.length) + ' of ' + list.length + ' issues',
+      loadMore: function () { self.setState({ shown: S.shown + PAGE }); },
+      stuck: stuck, notStuck: !stuck, showTop: !this.props.stuck
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,34 +1,45 @@
 {
     "meta": {
         "project": "Shailaja IAS",
-        "type": "Figma Design Asset Kit",
-        "version": "1.0",
-        "date": "February 2026",
-        "platform": "Mobile-First Web Application",
+        "type": "ShailajaIAS Website v1.0 Design System",
+        "version": "2.0",
+        "date": "December 2026",
+        "platform": "Responsive Web & Mobile Application",
         "baseUnit": "4px"
     },
     "colors": {
         "primary": {
             "deepNavy": "#1E3A5F",
+            "iconNavy": "#163C68",
+            "gold": "#D29713",
+            "goldSoft": "#E9C46A",
+            "goldTint": "#FFFBEB",
+            "amberText": "#B45309",
+            "amberButton": "#B45309",
+            "amberButtonHover": "#92400E",
             "refinedOrange": "#D97706",
             "offWhite": "#FAFAF8",
             "white": "#FFFFFF"
         },
         "secondary": {
             "warmGray": "#64748B",
+            "bodySlate": "#475569",
+            "darkSlate": "#334155",
             "lightGray": "#94A3B8",
             "borderGray": "#E5E7EB",
-            "surfaceGray": "#F5F5F5"
+            "surfaceGray": "#F8FAFC",
+            "surfaceSoft": "#F1F5F9"
         },
         "semantic": {
+            "freeTeal": "#0F766E",
             "success": "#0D9488",
-            "successLight": "#D1FAE5",
+            "successLight": "#F0FDFA",
             "error": "#DC2626",
             "errorLight": "#FEE2E2",
             "warning": "#F59E0B",
-            "warningLight": "#FEF3C7",
-            "info": "#4338CA",
-            "infoLight": "#EEF2FF"
+            "warningLight": "#FFF7ED",
+            "info": "#163C68",
+            "infoLight": "#F3F6FA"
         }
     },
     "typography": {
@@ -153,23 +164,22 @@
     },
     "icons": {
         "library": [
-            "Lucide",
-            "Heroicons"
+            "Shailaja Uniform Line-Diagram SVG Set (Backend IconAsset Registry)"
         ],
-        "style": "outline",
-        "strokeWidth": "1.5px-2px",
+        "style": "line-diagram",
+        "strokeWidth": "1.5px",
         "sizes": [
-            "16px",
-            "20px",
+            "18px",
             "24px",
-            "32px",
-            "48px"
+            "30px",
+            "40px",
+            "44px"
         ],
         "colors": {
-            "primary": "#1E3A5F",
-            "accent": "#D97706",
+            "primary": "#163C68",
+            "accent": "#D29713",
             "secondary": "#64748B",
-            "onDark": "#FFFFFF",
+            "onDark": "#E9C46A",
             "disabled": "#94A3B8"
         }
     },

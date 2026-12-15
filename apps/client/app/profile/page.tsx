@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useState, useEffect, useCallback } from 'react';
 import { API_URL, formatDisplayDate } from '@/lib/api';
 import type { IDoubt } from '@repo/types';
+import UniformIcon from '@/components/icons/UniformIcon';
 
 export default function ProfilePage() {
     const { user, isLoggedIn, isLoading, updateProfile, logout, logoutAllDevices, getActiveDevices, removeDevice } = useStudentAuth();
@@ -462,19 +463,19 @@ export default function ProfilePage() {
                     {/* Features Preview */}
                     <div className="mt-6 space-y-3">
                         {[
-                            { icon: '📊', title: 'Test Reports', desc: 'View detailed analysis of all your tests', color: '#EEF2FF' },
-                            { icon: '📱', title: 'Course Enrolments', desc: 'Manage your active UPSC course access', color: '#D1FAE5' },
-                            { icon: '❓', title: 'My Doubts', desc: 'Track questions you\'ve asked mentors', color: '#FEF3C7' },
+                            { iconKey: 'evaluations', title: 'Test Reports', desc: 'View detailed analysis of all your tests', color: '#F1F5F9' },
+                            { iconKey: 'my-books', title: 'Course Enrolments', desc: 'Manage your active UPSC course access', color: '#F1F5F9' },
+                            { iconKey: 'my-doubts', title: 'My Doubts', desc: 'Track questions you\'ve asked mentors', color: '#FFFBEB' },
                         ].map((item) => (
                             <div
                                 key={item.title}
-                                className="bg-white rounded-xl p-4 flex items-center gap-3 opacity-60 border border-gray-50"
+                                className="bg-white rounded-xl p-4 flex items-center gap-3 border border-[#E5E7EB]"
                             >
                                 <div
                                     className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
                                     style={{ background: item.color }}
                                 >
-                                    <span className="text-xl">{item.icon}</span>
+                                    <UniformIcon iconKey={item.iconKey} size={22} />
                                 </div>
                                 <div className="flex-1">
                                     <p className="text-sm font-medium text-[#1E3A5F]">{item.title}</p>

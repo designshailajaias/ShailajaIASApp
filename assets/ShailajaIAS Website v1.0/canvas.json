@@ -1,0 +1,1134 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 760,
+      "title": "Start · pick Desktop or Phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Home-Desktop.dc.html",
+      "x": 0,
+      "y": 1200,
+      "w": 1440,
+      "h": 2220,
+      "title": "Home · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Home-Mobile.dc.html",
+      "x": 1520,
+      "y": 1200,
+      "w": 390,
+      "h": 2230,
+      "title": "Home · Phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Premium-Desktop.dc.html",
+      "x": 0,
+      "y": 3900,
+      "w": 760,
+      "h": 1320,
+      "title": "Premium pop-up · Desktop",
+      "is_interactive": true
+    },
+    {
+      "file": "Premium-Mobile.dc.html",
+      "x": 840,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "Premium pop-up · Phone (B, list)",
+      "is_interactive": true
+    },
+    {
+      "file": "ComingSoon-Desktop.dc.html",
+      "x": 1310,
+      "y": 3900,
+      "w": 1440,
+      "h": 900,
+      "title": "Coming soon · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ComingSoon-Mobile.dc.html",
+      "x": 2830,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "Coming soon · Phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Account-Desktop.dc.html",
+      "x": 3300,
+      "y": 3900,
+      "w": 1440,
+      "h": 900,
+      "title": "My account (Sign in) · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Menu-Mobile.dc.html",
+      "x": 4820,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "Menu (☰) · Phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "VC-Landing-D.dc.html",
+      "x": 0,
+      "y": 5700,
+      "w": 1440,
+      "h": 640,
+      "title": "VC · Landing · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "VC-Landing-M.dc.html",
+      "x": 1520,
+      "y": 5700,
+      "w": 390,
+      "h": 720,
+      "title": "VC · Landing · Phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "VC-Foundation-D.dc.html",
+      "x": 1990,
+      "y": 5700,
+      "w": 1440,
+      "h": 1100,
+      "title": "VC · Foundation · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "VC-Foundation-M.dc.html",
+      "x": 3510,
+      "y": 5700,
+      "w": 390,
+      "h": 2000,
+      "title": "VC · Foundation · Phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "VC-Revision-D.dc.html",
+      "x": 3980,
+      "y": 5700,
+      "w": 1440,
+      "h": 1100,
+      "title": "VC · Advanced Revision · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "VC-Revision-M.dc.html",
+      "x": 5500,
+      "y": 5700,
+      "w": 390,
+      "h": 2000,
+      "title": "VC · Advanced Revision · Phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "VC-StudyPreview.dc.html",
+      "x": 5970,
+      "y": 5700,
+      "w": 1440,
+      "h": 640,
+      "title": "VC · Study preview (Foundation)",
+      "is_interactive": true
+    },
+    {
+      "file": "VC-StudyPreview-Revision.dc.html",
+      "x": 7490,
+      "y": 5700,
+      "w": 1440,
+      "h": 640,
+      "title": "VC · Study preview (Revision)",
+      "is_interactive": true
+    },
+    {
+      "file": "VC-PMarathon-Study.dc.html",
+      "x": 9010,
+      "y": 5700,
+      "w": 1440,
+      "h": 900,
+      "title": "VC · Prelims Marathon · Study (desktop)",
+      "is_interactive": true
+    },
+    {
+      "file": "VC-MMarathon-Study.dc.html",
+      "x": 10530,
+      "y": 5700,
+      "w": 1440,
+      "h": 900,
+      "title": "VC · Mains Marathon · Study (desktop)",
+      "is_interactive": true
+    },
+    {
+      "file": "VC-Essay-Study.dc.html",
+      "x": 12050,
+      "y": 5700,
+      "w": 1440,
+      "h": 900,
+      "title": "VC · Essay · Study (desktop)",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Landing-D.dc.html",
+      "x": 0,
+      "y": 8120,
+      "w": 1440,
+      "h": 560,
+      "title": "Tests · Tests landing · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Landing-M.dc.html",
+      "x": 1520,
+      "y": 8120,
+      "w": 390,
+      "h": 640,
+      "title": "Tests · Tests landing · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-PTS-Desktop.dc.html",
+      "x": 1990,
+      "y": 8120,
+      "w": 1440,
+      "h": 620,
+      "title": "Tests · Prelims Test Series · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-PTS-Mobile.dc.html",
+      "x": 3510,
+      "y": 8120,
+      "w": 390,
+      "h": 760,
+      "title": "Tests · Prelims Test Series · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Series-Desktop.dc.html",
+      "x": 3980,
+      "y": 8120,
+      "w": 1440,
+      "h": 1300,
+      "title": "Tests · 2027 Year-long Prelims Test Series · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Series-Mobile.dc.html",
+      "x": 5500,
+      "y": 8120,
+      "w": 390,
+      "h": 2100,
+      "title": "Tests · 2027 Year-long Prelims Test Series · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Marathon-Desktop.dc.html",
+      "x": 5970,
+      "y": 8120,
+      "w": 1440,
+      "h": 1950,
+      "title": "Tests · 50-Day Prelims Marathon · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Marathon-Mobile.dc.html",
+      "x": 7490,
+      "y": 8120,
+      "w": 390,
+      "h": 4300,
+      "title": "Tests · 50-Day Prelims Marathon · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Mocks-Desktop.dc.html",
+      "x": 7960,
+      "y": 8120,
+      "w": 1440,
+      "h": 1100,
+      "title": "Tests · Open Mocks 2027 · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Mocks-Mobile.dc.html",
+      "x": 9480,
+      "y": 8120,
+      "w": 390,
+      "h": 1600,
+      "title": "Tests · Open Mocks 2027 · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Revision-Desktop.dc.html",
+      "x": 9950,
+      "y": 8120,
+      "w": 1440,
+      "h": 1150,
+      "title": "Tests · Revision Tests Subject-wise · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Revision-Mobile.dc.html",
+      "x": 11470,
+      "y": 8120,
+      "w": 390,
+      "h": 1800,
+      "title": "Tests · Revision Tests Subject-wise · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Monthly-Desktop.dc.html",
+      "x": 11940,
+      "y": 8120,
+      "w": 1440,
+      "h": 1500,
+      "title": "Tests · Current Affairs Monthly · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Monthly-Mobile.dc.html",
+      "x": 13460,
+      "y": 8120,
+      "w": 390,
+      "h": 3300,
+      "title": "Tests · Current Affairs Monthly · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CASub-Desktop.dc.html",
+      "x": 13930,
+      "y": 8120,
+      "w": 1440,
+      "h": 720,
+      "title": "Tests · Current Affairs Subject-wise · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CASub-Mobile.dc.html",
+      "x": 15450,
+      "y": 8120,
+      "w": 390,
+      "h": 1100,
+      "title": "Tests · Current Affairs Subject-wise · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CASubject-Desktop.dc.html",
+      "x": 15920,
+      "y": 8120,
+      "w": 1440,
+      "h": 760,
+      "title": "Tests · CA Subject-wise · Polity page · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CASubject-Mobile.dc.html",
+      "x": 17440,
+      "y": 8120,
+      "w": 390,
+      "h": 844,
+      "title": "Tests · CA Subject-wise · Polity page · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Practice-Desktop.dc.html",
+      "x": 17910,
+      "y": 8120,
+      "w": 1440,
+      "h": 2150,
+      "title": "Tests · Prelims Practice · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Practice-Mobile.dc.html",
+      "x": 19430,
+      "y": 8120,
+      "w": 390,
+      "h": 4288,
+      "title": "Tests · Prelims Practice · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MTS-Desktop.dc.html",
+      "x": 0,
+      "y": 12840,
+      "w": 1440,
+      "h": 760,
+      "title": "Tests · Mains Test Series · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MTS-Mobile.dc.html",
+      "x": 1520,
+      "y": 12840,
+      "w": 390,
+      "h": 1000,
+      "title": "Tests · Mains Test Series · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MSeries-Desktop.dc.html",
+      "x": 1990,
+      "y": 12840,
+      "w": 1440,
+      "h": 1500,
+      "title": "Tests · 2027 Year-long Mains · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MSeries-Mobile.dc.html",
+      "x": 3510,
+      "y": 12840,
+      "w": 390,
+      "h": 2600,
+      "title": "Tests · 2027 Year-long Mains · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MMarathon-Desktop.dc.html",
+      "x": 3980,
+      "y": 12840,
+      "w": 1440,
+      "h": 2300,
+      "title": "Tests · 50-Day Mains Marathon · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MMarathon-Mobile.dc.html",
+      "x": 5500,
+      "y": 12840,
+      "w": 390,
+      "h": 4900,
+      "title": "Tests · 50-Day Mains Marathon · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MMocks-Desktop.dc.html",
+      "x": 5970,
+      "y": 12840,
+      "w": 1440,
+      "h": 1700,
+      "title": "Tests · Mains Open Mocks 2027 · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MMocks-Mobile.dc.html",
+      "x": 7490,
+      "y": 12840,
+      "w": 390,
+      "h": 2900,
+      "title": "Tests · Mains Open Mocks 2027 · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MRevision-Desktop.dc.html",
+      "x": 7960,
+      "y": 12840,
+      "w": 1440,
+      "h": 1150,
+      "title": "Tests · Mains Revision Tests · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MRevision-Mobile.dc.html",
+      "x": 9480,
+      "y": 12840,
+      "w": 390,
+      "h": 2200,
+      "title": "Tests · Mains Revision Tests · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MEthics-Desktop.dc.html",
+      "x": 9950,
+      "y": 12840,
+      "w": 1440,
+      "h": 900,
+      "title": "Tests · Ethics Tests · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MEthics-Mobile.dc.html",
+      "x": 11470,
+      "y": 12840,
+      "w": 390,
+      "h": 1500,
+      "title": "Tests · Ethics Tests · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MEssay-Desktop.dc.html",
+      "x": 11940,
+      "y": 12840,
+      "w": 1440,
+      "h": 1000,
+      "title": "Tests · Essay Tests · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MEssay-Mobile.dc.html",
+      "x": 13460,
+      "y": 12840,
+      "w": 390,
+      "h": 1900,
+      "title": "Tests · Essay Tests · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MMonthly-Desktop.dc.html",
+      "x": 13930,
+      "y": 12840,
+      "w": 1440,
+      "h": 1500,
+      "title": "Tests · Mains CA Monthly · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MMonthly-Mobile.dc.html",
+      "x": 15450,
+      "y": 12840,
+      "w": 390,
+      "h": 3400,
+      "title": "Tests · Mains CA Monthly · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MCASub-Desktop.dc.html",
+      "x": 15920,
+      "y": 12840,
+      "w": 1440,
+      "h": 640,
+      "title": "Tests · Mains CA Subject-wise · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MCASub-Mobile.dc.html",
+      "x": 17440,
+      "y": 12840,
+      "w": 390,
+      "h": 700,
+      "title": "Tests · Mains CA Subject-wise · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MCASubject-Desktop.dc.html",
+      "x": 17910,
+      "y": 12840,
+      "w": 1440,
+      "h": 900,
+      "title": "Tests · Mains CA Subject-wise · GS Paper 2 · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MCASubject-Mobile.dc.html",
+      "x": 19430,
+      "y": 12840,
+      "w": 390,
+      "h": 1100,
+      "title": "Tests · Mains CA Subject-wise · GS Paper 2 · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MPractice-Desktop.dc.html",
+      "x": 19900,
+      "y": 12840,
+      "w": 1440,
+      "h": 1000,
+      "title": "Tests · Mains Practice · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MPractice-Mobile.dc.html",
+      "x": 21420,
+      "y": 12840,
+      "w": 390,
+      "h": 1500,
+      "title": "Tests · Mains Practice · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MPracticeTopic-Desktop.dc.html",
+      "x": 21890,
+      "y": 12840,
+      "w": 1440,
+      "h": 900,
+      "title": "Tests · Mains Practice · topic page (Gandhian Movements) · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "T-MPracticeTopic-Mobile.dc.html",
+      "x": 23410,
+      "y": 12840,
+      "w": 390,
+      "h": 1200,
+      "title": "Tests · Mains Practice · topic page (Gandhian Movements) · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-Hub-D.dc.html",
+      "x": 0,
+      "y": 18160,
+      "w": 1440,
+      "h": 1720,
+      "title": "CA · v3.1 · Desktop (no icon on Burning Issues tiles)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-Hub-M.dc.html",
+      "x": 1520,
+      "y": 18160,
+      "w": 390,
+      "h": 2000,
+      "title": "CA · v3.1 · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-DP-D.dc.html",
+      "x": 1990,
+      "y": 18160,
+      "w": 1440,
+      "h": 1700,
+      "title": "CA · Daily Prelims article v3 · Desktop (v2 icons)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-DP-M.dc.html",
+      "x": 3510,
+      "y": 18160,
+      "w": 390,
+      "h": 1550,
+      "title": "CA · Daily Prelims article v3 · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-DM-D.dc.html",
+      "x": 3980,
+      "y": 18160,
+      "w": 1440,
+      "h": 1700,
+      "title": "CA · Daily Mains v5 · Desktop (final icons)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-DM-M.dc.html",
+      "x": 5500,
+      "y": 18160,
+      "w": 390,
+      "h": 1500,
+      "title": "CA · Daily Mains v5 · Mobile (final icons)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-QZ-D.dc.html",
+      "x": 5970,
+      "y": 18160,
+      "w": 1440,
+      "h": 1000,
+      "title": "CA · Daily Quiz · Desktop (latest, question 1)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-QZ-M.dc.html",
+      "x": 7490,
+      "y": 18160,
+      "w": 390,
+      "h": 844,
+      "title": "CA · Daily Quiz · Mobile (latest, question 1)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-MAG-D.dc.html",
+      "x": 7960,
+      "y": 18160,
+      "w": 1440,
+      "h": 1000,
+      "title": "CA · v2 · Magazines landing · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-MAG-M.dc.html",
+      "x": 9480,
+      "y": 18160,
+      "w": 390,
+      "h": 1100,
+      "title": "CA · v2 · Magazines landing · Mobile",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-MAG-Monthly-D.dc.html",
+      "x": 9950,
+      "y": 18160,
+      "w": 1440,
+      "h": 1200,
+      "title": "CA · v2 · Monthly magazines · Desktop (Prelims; tap Mains to switch)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-MAG-Monthly-M.dc.html",
+      "x": 11470,
+      "y": 18160,
+      "w": 390,
+      "h": 1250,
+      "title": "CA · v2 · Monthly magazines · Mobile (Prelims)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-MAG-Monthly-Mains-M.dc.html",
+      "x": 0,
+      "y": 20580,
+      "w": 390,
+      "h": 1250,
+      "title": "CA · v2 · Monthly magazines · Mobile (Mains)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-MAG-Yearly-D.dc.html",
+      "x": 470,
+      "y": 20580,
+      "w": 1440,
+      "h": 1300,
+      "title": "CA · v2 · Yearly compilations · Desktop (Prelims)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-MAG-Yearly-M.dc.html",
+      "x": 1990,
+      "y": 20580,
+      "w": 390,
+      "h": 1250,
+      "title": "CA · v2 · Yearly compilations · Mobile (Prelims)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-MAG-Yearly-Mains-D.dc.html",
+      "x": 2460,
+      "y": 20580,
+      "w": 1440,
+      "h": 1300,
+      "title": "CA · v2 · Yearly compilations · Desktop (Mains)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-CAV-D.dc.html",
+      "x": 3980,
+      "y": 20580,
+      "w": 1440,
+      "h": 1150,
+      "title": "CA · CA Videos · Desktop (Prelims, Monthly; tap Mains / Yearly to switch)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-CAV-M.dc.html",
+      "x": 5500,
+      "y": 20580,
+      "w": 390,
+      "h": 1180,
+      "title": "CA · CA Videos · Mobile (Prelims, Monthly; tap Yearly to switch)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-CAV-Mains-D.dc.html",
+      "x": 5970,
+      "y": 20580,
+      "w": 1440,
+      "h": 1300,
+      "title": "CA · CA Videos · Desktop (Mains, Monthly; tap Yearly to switch)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-CAV-Mains-M.dc.html",
+      "x": 7490,
+      "y": 20580,
+      "w": 390,
+      "h": 1250,
+      "title": "CA · CA Videos · Mobile (Mains, Monthly; tap Yearly to switch)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-CAV-Month-Study.dc.html",
+      "x": 7960,
+      "y": 20580,
+      "w": 1440,
+      "h": 900,
+      "title": "CA · CA Videos · Monthly → study mode (chapters = subjects)",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-CAV-Year-Study.dc.html",
+      "x": 9480,
+      "y": 20580,
+      "w": 1440,
+      "h": 900,
+      "title": "CA · CA Videos · Yearly → study mode (chapters = months)",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-BT-D.dc.html",
+      "x": 11000,
+      "y": 20580,
+      "w": 1440,
+      "h": 1900,
+      "title": "CA · Browse Topic · Desktop (Prelims; tabs and filters work)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-BT-M.dc.html",
+      "x": 12520,
+      "y": 20580,
+      "w": 390,
+      "h": 2300,
+      "title": "CA · Browse Topic · Mobile (Prelims)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-BT-Mains-D.dc.html",
+      "x": 12990,
+      "y": 20580,
+      "w": 1440,
+      "h": 1900,
+      "title": "CA · Browse Topic · Desktop (Mains)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CA-BT-Burning-M.dc.html",
+      "x": 14510,
+      "y": 20580,
+      "w": 390,
+      "h": 2100,
+      "title": "CA · Browse Topic · Mobile (Burning Issues)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "R-Landing-D.dc.html",
+      "x": 0,
+      "y": 23300,
+      "w": 1440,
+      "h": 2720,
+      "title": "Resources · Landing · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "R-Landing-M.dc.html",
+      "x": 1520,
+      "y": 23300,
+      "w": 390,
+      "h": 3200,
+      "title": "Resources · Landing · Phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "R-SeeAll-D.dc.html",
+      "x": 1990,
+      "y": 23300,
+      "w": 1440,
+      "h": 2200,
+      "title": "Resources · See all · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "R-SeeAll-M.dc.html",
+      "x": 3510,
+      "y": 23300,
+      "w": 390,
+      "h": 844,
+      "title": "Resources · See all · Phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MS-Landing-D.dc.html",
+      "x": 0,
+      "y": 26920,
+      "w": 1440,
+      "h": 1250,
+      "title": "Mentorship · Landing · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MS-Landing-M.dc.html",
+      "x": 1520,
+      "y": 26920,
+      "w": 390,
+      "h": 1420,
+      "title": "Mentorship · Landing · Phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MS-Mentee-D.dc.html",
+      "x": 1990,
+      "y": 26920,
+      "w": 1440,
+      "h": 1250,
+      "title": "Mentee · Today · Roadmap · Chat · Uploads · Sessions · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MS-Mentee-M.dc.html",
+      "x": 3510,
+      "y": 26920,
+      "w": 390,
+      "h": 1300,
+      "title": "Mentee · Phone",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DailyLog.dc.html",
+      "x": 3980,
+      "y": 26920,
+      "w": 390,
+      "h": 560,
+      "title": "Component · Daily log",
+      "is_interactive": true
+    },
+    {
+      "file": "TaskCard.dc.html",
+      "x": 4450,
+      "y": 26920,
+      "w": 390,
+      "h": 560,
+      "title": "Component · Task card",
+      "is_interactive": true
+    },
+    {
+      "file": "Roadmap.dc.html",
+      "x": 4920,
+      "y": 26920,
+      "w": 390,
+      "h": 760,
+      "title": "Component · Roadmap",
+      "is_interactive": true
+    },
+    {
+      "file": "Chat.dc.html",
+      "x": 5390,
+      "y": 26920,
+      "w": 390,
+      "h": 680,
+      "title": "Component · Chat",
+      "is_interactive": true
+    },
+    {
+      "file": "Uploads.dc.html",
+      "x": 5860,
+      "y": 26920,
+      "w": 390,
+      "h": 640,
+      "title": "Component · Uploads",
+      "is_interactive": true
+    },
+    {
+      "file": "Sessions.dc.html",
+      "x": 6330,
+      "y": 26920,
+      "w": 390,
+      "h": 760,
+      "title": "Component · Sessions",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t0",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 1910,
+      "text": "ShailajaIAS Website v1.0 — linked",
+      "kind": "title1"
+    },
+    {
+      "id": "n0",
+      "x": 1520,
+      "y": 0,
+      "w": 520,
+      "text": "How to use\n• Opens on the Start page. Press Play (or open full screen) and click through.\n• Desktop site and Phone site are separate sets of pages.\n• Study mode opens in a new tab (its own v1.0 copy).\n• Pages not built yet open “Coming soon”.\n• Originals of every module are unchanged; this is version 1.0.",
+      "size": 24,
+      "fill": "blue"
+    },
+    {
+      "id": "t1",
+      "x": 0,
+      "y": 900,
+      "w": 240,
+      "maxW": 1910,
+      "text": "Home",
+      "kind": "title1"
+    },
+    {
+      "id": "t2",
+      "x": 0,
+      "y": 3600,
+      "w": 240,
+      "maxW": 5210,
+      "text": "Shared — Premium pop-up, Coming soon, Account menu",
+      "kind": "title1"
+    },
+    {
+      "id": "tVC",
+      "x": 0,
+      "y": 5400,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Video Courses",
+      "kind": "title1"
+    },
+    {
+      "id": "tT1",
+      "x": 0,
+      "y": 7820,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Tests — landing and Prelims",
+      "kind": "title1"
+    },
+    {
+      "id": "tT2",
+      "x": 0,
+      "y": 12540,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Tests — Mains",
+      "kind": "title1"
+    },
+    {
+      "id": "tCA1",
+      "x": 0,
+      "y": 17860,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Current Affairs",
+      "kind": "title1"
+    },
+    {
+      "id": "tCA2",
+      "x": 0,
+      "y": 20280,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Current Affairs — Magazines, CA Videos, Browse Topic",
+      "kind": "title1"
+    },
+    {
+      "id": "tR",
+      "x": 0,
+      "y": 23000,
+      "w": 240,
+      "maxW": 3900,
+      "text": "Resources",
+      "kind": "title1"
+    },
+    {
+      "id": "tMS",
+      "x": 0,
+      "y": 26620,
+      "w": 240,
+      "maxW": 6720,
+      "text": "Mentorship (cards open the mentee pages as a demo)",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "focused",
+    "file": "Main.dc.html"
+  }
+}

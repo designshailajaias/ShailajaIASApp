@@ -81,6 +81,7 @@ const TaskCardIcon = () => (
 
 const navItems = [
     { href: '/admin', icon: HomeIcon, label: 'Dashboard' },
+    { href: '/admin/study-books', icon: CourseIcon, label: 'Study Books' },
     { href: '/admin/articles', icon: ArticleIcon, label: 'Articles' },
     { href: '/admin/burning-issues', icon: BurningIssueIcon, label: 'Burning Issues' },
     { href: '/admin/magazines', icon: MagazineIcon, label: 'Magazines' },

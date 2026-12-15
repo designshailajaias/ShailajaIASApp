@@ -3,23 +3,41 @@
 @tailwind utilities;
 
 :root {
-  /* Colors - Primary */
-  --primary-navy: #1E3A5F;
-  --primary-orange: #D97706;
-  --off-white: #FAFAF8;
-  --white: #FFFFFF;
+  /* ShailajaIAS v1.0 Theme Tokens (Single Source of Truth) */
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F8FAFC;
+  --color-surface-muted: #F1F5F9;
+  --color-text: #1E3A5F;
+  --color-text-body: #334155;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+  --color-accent: #1E3A5F;
+  --color-accent-icon: #163C68;
+  --color-accent-2: #0F766E;
+  --color-gold: #D29713;
+  --color-gold-soft: #E9C46A;
+  --color-gold-bg: #FFFBEB;
+  --color-amber: #B45309;
+  --color-amber-hover: #92400E;
+  --color-divider: #E5E7EB;
+  --color-divider-soft: #F1F5F9;
 
-  /* Colors - Secondary */
-  --warm-gray: #64748B;
+  /* Legacy variable mappings for compatibility */
+  --primary-navy: var(--color-text);
+  --primary-orange: #D97706;
+  --off-white: var(--color-bg);
+  --white: var(--color-surface);
+  --warm-gray: var(--color-text-muted);
   --light-gray: #94A3B8;
-  --border-gray: #E5E7EB;
+  --border-gray: var(--color-divider);
   --surface-gray: #F5F5F5;
 
   /* Colors - Semantic */
   --success: #0D9488;
   --error: #DC2626;
   --warning: #F59E0B;
-  --info: #4338CA;
+  --info: #163C68;
 
   /* Spacing Scale (4px base) */
   --space-xs: 4px;
@@ -40,16 +58,21 @@
   --radius-2xl: 20px;
   --radius-full: 9999px;
 
-  /* Legacy variable mappings for compatibility */
-  --background: var(--off-white);
-  --foreground: var(--primary-navy);
-  --primary: var(--primary-navy);
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-card-hover: 0 6px 16px rgba(15, 23, 42, 0.08);
+
+  /* Legacy variable mappings */
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+  --primary: var(--color-accent);
   --primary-dark: #152C4A;
-  --secondary: var(--warm-gray);
-  --accent: var(--primary-orange);
-  --card-bg: var(--white);
-  --card-border: var(--border-gray);
-  --text-muted: var(--warm-gray);
+  --secondary: var(--color-text-muted);
+  --accent: var(--color-gold);
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-divider);
+  --text-muted: var(--color-text-muted);
 }
 
 /* Force light mode — this app has no dark theme.
@@ -64,13 +87,53 @@
 
 html,
 body {
-  background: var(--background);
-  color: #1E293B;
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font-inter), system-ui, sans-serif;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* ShailajaIAS v1.0 Reference Utilities */
+.ds-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-xl);
+  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.ds-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+.ds-card:hover .ds-go {
+  color: var(--color-amber);
+}
+
+.ds-row:hover {
+  background: var(--color-surface-soft);
+}
+
+.ds-row:hover .ds-go {
+  color: var(--color-amber);
+}
+
+.ds-tick {
+  animation: dsTick 28s linear infinite;
+}
+
+@keyframes dsTick {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-card { transition: none; }
+  .ds-card:hover { transform: none; }
+  .ds-tick { animation: none; padding-left: 0; }
 }
 
 /* Typography Helpers */

@@ -36,4 +36,16 @@ export {
     type ITextBoxAnnotation,
     type IInkStrokeAnnotation,
 } from './StudyAnnotation.js';
+export { IconAsset, type IIconAsset, type IconCategory } from './IconAsset.js';
+export {
+    StudyBook,
+    StudyChapter,
+    StudySubchapter,
+    StudyTopic,
+    StudyPlacement,
+    StudyBlockRecord,
+    StudyPractice,
+    StudyMedia,
+    StudyParentAnnotation,
+} from './StudyBook.js';
 

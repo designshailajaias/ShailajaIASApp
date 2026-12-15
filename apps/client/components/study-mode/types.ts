@@ -13,10 +13,41 @@ export interface FaqItem {
 
 export interface StudyBlock {
     blockId: string;
-    type: 'paragraph' | 'heading3' | 'list' | 'ordered_list' | 'box' | 'grid2' | 'html';
+    type:
+        | 'paragraph'
+        | 'heading3'
+        | 'heading'
+        | 'list'
+        | 'ordered_list'
+        | 'bullet'
+        | 'sub_bullet'
+        | 'box'
+        | 'table'
+        | 'image'
+        | 'map'
+        | 'page'
+        | 'grid2'
+        | 'html';
     htmlEn: string;
     htmlHi?: string;
     boxLabel?: string;
+    // StudyBook workbook fields
+    text?: string;
+    html?: string;
+    version?: number;
+    updatedOn?: string;
+    mediaId?: string;
+    mediaUrl?: string;
+    caption?: string;
+    videoStart?: string;
+    videoStartSeconds?: number;
+    isDeleted?: boolean;
+    media?: {
+        mediaId?: string;
+        storedUrl?: string;
+        caption?: string;
+        mimeType?: string;
+    } | null;
 }
 
 export interface StudySection {
@@ -136,9 +167,97 @@ export interface FetchedMpt {
     pdfUrl?: string;
 }
 
+export type StudyBookKind = 'textbook' | 'ca_prelims' | 'ca_mains';
+export type StudyModuleKind = 'course' | 'ca_magazine' | 'resource';
+
+export interface StudyTopicMeta {
+    topicId: string;
+    month?: string;
+    subject?: string;
+    category?: string;
+    title: string;
+    source?: string;
+    sourceUrl?: string;
+    inNews?: string;
+    pyqScore?: number;
+    thumbnailMediaId?: string;
+    thumbnail?: { storedUrl?: string; caption?: string } | null;
+}
+
+export interface StudyPracticeItem {
+    questionId: string;
+    parentId: string;
+    kind: 'mcq' | 'pyq' | 'mains' | 'flashcard';
+    year?: string;
+    question: string;
+    statements?: string[];
+    optionA?: string;
+    optionB?: string;
+    optionC?: string;
+    optionD?: string;
+    answer?: string;
+    explanation?: string;
+    showInNotes?: boolean;
+    order?: number;
+}
+
+export interface StudySectionExtended extends StudySection {
+    parentId?: string;
+    topicMeta?: StudyTopicMeta;
+    mainsQuestion?: string;
+    gsPaper?: string;
+    tags?: string[];
+    inlinePyqs?: StudyPracticeItem[];
+}
+
+export interface StudyBookUnit {
+    parentId: string;
+    order: number;
+    title: string;
+    videoStart?: string;
+    videoStartSeconds: number;
+    question?: string;
+    gsPaper?: string;
+    tags?: string[];
+    topic?: StudyTopicMeta;
+    blocks: StudyBlock[];
+    practice: StudyPracticeItem[];
+}
+
+export interface StudyBookChapter {
+    chapterId: string;
+    bookId: string;
+    order: number;
+    title: string;
+    youtubeUrl?: string;
+    videoDuration?: string;
+    durationSeconds: number;
+    units: StudyBookUnit[];
+}
+
+export interface StudyBookMeta {
+    _id: string;
+    bookId: string;
+    stage: 'draft' | 'published';
+    bookType: StudyBookKind;
+    moduleType: StudyModuleKind;
+    title: string;
+    subtitle?: string;
+    category?: string;
+    gsPaper?: string;
+    subject?: string;
+    iconKey?: string;
+    version: number;
+    isPublished?: boolean;
+    publishedAt?: string;
+    chapterCount?: number;
+    totalDurationSeconds?: number;
+}
+
 export interface HighlightAnnotation {
     id: string;
     blockId: string;
+    blockVersion?: number;
     startOffset: number;
     endOffset: number;
     style: 'hl' | 'ul';

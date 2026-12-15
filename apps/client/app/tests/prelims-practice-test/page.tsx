@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { getQuizzesByTag, API_URL } from '@/lib/api';
 import { useStudentAuth } from '@/contexts/StudentAuthContext';
 import confetti from 'canvas-confetti';
+import TestsSubNav from '@/components/tests/TestsSubNav';
+import UniformIcon from '@/components/icons/UniformIcon';
 
 interface Question {
     question: string;
@@ -1255,12 +1257,13 @@ function PrelimsPracticeTestInner() {
 
     return (
         <div className="min-h-screen bg-[#FAFAF8] pb-24 font-body animate-fade-in">
-            <main className="pt-20 px-4 md:px-8 max-w-5xl 4k:max-w-[2000px] 5k:max-w-[2800px] mx-auto">
+            <TestsSubNav active="pp" />
+            <main className="pt-8 px-4 md:px-8 max-w-5xl 4k:max-w-[2000px] 5k:max-w-[2800px] mx-auto">
                 <section className="animate-fade-in-up">
                     {/* Header Section */}
                     <div className="flex items-center gap-4 mb-8">
-                        <div className="w-16 h-16 rounded-2xl bg-white border border-gray-100 flex items-center justify-center shadow-sm">
-                            <span className="text-3xl">📋</span>
+                        <div className="w-16 h-16 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-center shadow-sm">
+                            <UniformIcon iconKey="tests" size={34} />
                         </div>
                         <div>
                             <h1 className="text-3xl font-bold text-[#1E3A5F] font-headline">

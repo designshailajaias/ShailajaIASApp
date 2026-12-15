@@ -2,109 +2,274 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import UniformIcon from '@/components/icons/UniformIcon';
+import Footer from '@/components/Footer';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+
+interface PublishedBookSummary {
+    bookId: string;
+    title: string;
+    subtitle?: string;
+    category?: string;
+    gsPaper?: string;
+    chapterCount?: number;
+    iconKey?: string;
+}
 
 interface CourseNode {
     _id: string;
     title: string;
     description?: string;
-    level: string;
     isPublished: boolean;
-    isLocked: boolean;
-    order: number;
+    iconKey?: string;
 }
 
+const TRACK_CARDS = [
+    {
+        key: 'foundation',
+        href: '/courses/foundation',
+        title: 'Foundation Course',
+        desc: 'Full syllabus from the basics',
+        audience: 'For absolute freshers',
+        iconKey: 'res-books',
+        badgeText: 'FREE',
+        badgeColor: '#0F766E',
+        overlay: 'play' as const,
+    },
+    {
+        key: 'revision',
+        href: '/courses/revision',
+        title: 'Advanced Revision',
+        desc: 'Quick revision with answer writing',
+        audience: "For those who've done Foundation",
+        iconKey: 'tests',
+        badgeText: 'FREE',
+        badgeColor: '#0F766E',
+        overlay: 'play' as const,
+    },
+    {
+        key: 'prelims-marathon',
+        href: '/courses/prelims-marathon',
+        title: '50-Day Prelims Marathon',
+        desc: 'Daily notes, class and test',
+        audience: "For this year's Prelims attempt",
+        iconKey: 'mcq-sheet',
+        badgeText: 'MARATHON',
+        badgeColor: '#B45309',
+        overlay: 'flag' as const,
+    },
+    {
+        key: 'mains-marathon',
+        href: '/courses/mains-marathon',
+        title: '50-Day Mains Marathon',
+        desc: 'Daily test and value-addition class',
+        audience: "For those who've cleared Prelims",
+        iconKey: 'ethics-case-studies',
+        badgeText: 'MARATHON',
+        badgeColor: '#B45309',
+        overlay: 'flag' as const,
+    },
+    {
+        key: 'essay',
+        href: '/courses/essay',
+        title: 'Essay Course',
+        desc: 'Themes, structure and model essays',
+        audience: 'Mains & Interview value-add',
+        iconKey: 'essay',
+        badgeText: 'FREE',
+        badgeColor: '#0F766E',
+        overlay: 'play' as const,
+    },
+    {
+        key: 'ca-videos',
+        href: '/current-affairs?tab=ca-videos',
+        title: 'Current Affairs',
+        desc: "Each month's magazine, by subject",
+        audience: 'For every aspirant, all year round',
+        iconKey: 'ca-videos',
+        badgeText: 'FREE',
+        badgeColor: '#0F766E',
+        overlay: 'external' as const,
+    },
+];
+
 export default function StudentCoursesPage() {
-    const [courses, setCourses] = useState<CourseNode[]>([]);
+    const [studyBooks, setStudyBooks] = useState<PublishedBookSummary[]>([]);
+    const [legacyCourses, setLegacyCourses] = useState<CourseNode[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        fetchCourses();
+        let cancelled = false;
+        Promise.all([
+            fetch(`${API_URL}/api/study-books?moduleType=course`)
+                .then((r) => r.json())
+                .catch(() => ({ success: false, data: [] })),
+            fetch(`${API_URL}/api/courses`)
+                .then((r) => r.json())
+                .catch(() => ({ success: false, data: [] })),
+        ])
+            .then(([sbData, cnData]) => {
+                if (cancelled) return;
+                if (sbData?.success && Array.isArray(sbData.data)) {
+                    setStudyBooks(sbData.data);
+                }
+                if (cnData?.success && Array.isArray(cnData.data)) {
+                    setLegacyCourses((cnData.data as CourseNode[]).filter((c) => c.isPublished));
+                }
+            })
+            .finally(() => {
+                if (!cancelled) setIsLoading(false);
+            });
+
+        return () => {
+            cancelled = true;
+        };
     }, []);
 
-    const fetchCourses = async () => {
-        try {
-            const res = await fetch(`${API_URL}/api/courses`);
-            const data = await res.json();
-            if (data.success) {
-                // Filter only published root courses for students
-                const published = (data.data || []).filter((c: CourseNode) => c.isPublished);
-                setCourses(published);
+    // If only 1 StudyBook exists directly for prelims-marathon / mains-marathon / essay, link directly to /study/[bookId] matching VC-Landing-D
+    const resolveTrackHref = (key: string, defaultHref: string): string => {
+        if (key === 'prelims-marathon' || key === 'mains-marathon' || key === 'essay') {
+            const matched = studyBooks.filter((b) =>
+                String(b.category || '').toLowerCase().includes(key.replace('-marathon', ''))
+            );
+            if (matched.length === 1) {
+                return `/study/${encodeURIComponent(matched[0].bookId)}`;
             }
-        } catch (err) {
-            console.error('Failed to fetch student courses:', err);
-        } finally {
-            setIsLoading(false);
         }
+        return defaultHref;
     };
 
     return (
-        <div className="min-h-screen bg-[#FAFAF8] py-8 px-4 sm:px-6 lg:px-8 4k:px-16">
-            <div className="max-w-6xl 4k:max-w-[2400px] 5k:max-w-[3400px] mx-auto">
-                {/* Header Banner */}
-                <div className="bg-[#1E3A5F] text-white rounded-3xl p-8 4k:p-12 mb-10 shadow-lg relative overflow-hidden">
-                    <div className="relative z-10 max-w-2xl 4k:max-w-4xl">
-                        <span className="inline-block px-3 py-1 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs 4k:text-sm font-semibold rounded-full mb-3 uppercase tracking-widest">
-                            UPSC CSE Comprehensive Video Courses
+        <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#1E3A5F]">
+            {/* Sticky Section Bar (matches VC-Landing-D) */}
+            <div className="hidden md:block sticky top-0 z-20 bg-white border-b border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+                <div className="max-w-[1240px] mx-auto px-6 h-[52px] flex items-stretch">
+                    <nav aria-label="Courses sections" className="flex items-stretch">
+                        <span className="inline-flex items-center pt-[3px] border-b-[3.5px] border-[#D97706] text-[#1E3A5F] font-bold text-[14px]">
+                            Video Courses
                         </span>
-                        <h1 className="text-3xl sm:text-4xl 4k:text-5xl font-serif font-bold text-white mb-3">
-                            Video Lecture Series &amp; Study Modules
-                        </h1>
-                        <p className="text-slate-300 text-sm 4k:text-base leading-relaxed">
-                            Structured subject lectures, class notes, Prelims practice tests, and Mains answer writing modules tailored for UPSC Civil Services Preparation.
-                        </p>
-                    </div>
+                    </nav>
+                </div>
+            </div>
+
+            <main className="max-w-[1240px] w-full mx-auto px-3.5 md:px-6 pt-3.5 md:pt-6 pb-10 md:pb-16 flex flex-col gap-6 flex-1">
+                <h1 className="sr-only">Video Courses</h1>
+
+                {/* 6 Core Video Course Track Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-4">
+                    {TRACK_CARDS.map((card) => {
+                        const targetHref = resolveTrackHref(card.key, card.href);
+                        return (
+                            <Link
+                                key={card.key}
+                                href={targetHref}
+                                className="ds-card relative overflow-hidden flex items-center gap-3 md:gap-4 px-4 md:pl-[22px] md:pr-[18px] py-4 md:py-5 min-h-[80px] md:min-h-[100px] rounded-[14px] md:rounded-2xl bg-white border border-[#E5E7EB] no-underline"
+                            >
+                                {/* Uniform Icon + Play / Flag Micro-Badge */}
+                                <span className="relative shrink-0 inline-flex">
+                                    <UniformIcon iconKey={card.iconKey} size={40} className="w-[34px] h-[34px] md:w-[44px] md:h-[44px]" />
+                                    {card.overlay === 'play' && (
+                                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" className="absolute -top-1 -right-1.5 w-[18px] h-[18px] md:w-[22px] md:h-[22px]">
+                                            <circle cx="12" cy="12" r="9.6" fill="#FFFFFF" stroke="#163C68" strokeWidth="2.4" />
+                                            <path d="M10 8.3v7.4l5.8-3.7Z" fill="#D29713" stroke="#D29713" strokeWidth="1.6" strokeLinejoin="round" />
+                                        </svg>
+                                    )}
+                                    {card.overlay === 'flag' && (
+                                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" className="absolute -top-1 -right-1.5 w-[18px] h-[18px] md:w-[22px] md:h-[22px]">
+                                            <circle cx="12" cy="12" r="9.6" fill="#FFFFFF" stroke="#163C68" strokeWidth="2.4" />
+                                            <path d="M9 17.5V6.5" stroke="#163C68" strokeWidth="2.2" strokeLinecap="round" />
+                                            <path d="M9 7.2h7l-1.7 2.4 1.7 2.4H9Z" fill="#D29713" stroke="#D29713" strokeWidth="1.4" strokeLinejoin="round" />
+                                        </svg>
+                                    )}
+                                </span>
+
+                                <span className="flex-1 min-w-0 flex flex-col gap-0.5 md:gap-[3px]">
+                                    <span className="text-[15px] md:text-[17px] font-semibold text-[#1E3A5F] pr-14">
+                                        {card.title}
+                                    </span>
+                                    <span className="text-[13px] md:text-[14px] text-[#475569]">{card.desc}</span>
+                                    <span className="text-[12px] md:text-[13px] text-[#5B7290]">{card.audience}</span>
+                                </span>
+
+                                <span className="go text-[#94A3B8] inline-flex shrink-0">
+                                    {card.overlay === 'external' ? (
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                            <path d="M7 17 17 7" />
+                                            <path d="M8 7h9v9" />
+                                        </svg>
+                                    ) : (
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    )}
+                                </span>
+
+                                <span
+                                    className="absolute top-2 md:top-2.5 right-3 md:right-4 text-[10px] md:text-[11px] font-bold tracking-[0.8px]"
+                                    style={{ color: card.badgeColor }}
+                                >
+                                    {card.badgeText}
+                                </span>
+                            </Link>
+                        );
+                    })}
                 </div>
 
-                {/* Course Grid */}
-                {isLoading ? (
-                    <div className="flex items-center justify-center p-12">
-                        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#1E3A5F]"></div>
-                    </div>
-                ) : courses.length === 0 ? (
-                    <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center text-gray-500 shadow-sm">
-                        <div className="text-6xl mb-4">🎓</div>
-                        <h3 className="text-lg font-bold text-gray-900 mb-1">No Video Courses Available Yet</h3>
-                        <p className="text-sm text-gray-600">
-                            Check back soon as new video lecture modules are published by our faculty.
-                        </p>
-                    </div>
-                ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 4k:grid-cols-4 5k:grid-cols-5 gap-6 4k:gap-8">
-                        {courses.map((course) => (
-                            <div
-                                key={course._id}
-                                className="bg-white rounded-2xl border border-gray-200 p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300 group"
-                            >
-                                <div>
-                                    <div className="w-12 h-12 rounded-xl bg-[#1E3A5F] text-amber-400 flex items-center justify-center text-2xl font-bold mb-4 group-hover:scale-105 transition-transform">
-                                        📖
+                {/* Published Course Modules Ready in Study Mode */}
+                {!isLoading && (studyBooks.length > 0 || legacyCourses.length > 0) && (
+                    <section className="flex flex-col gap-3 pt-2">
+                        <h2 className="m-0 font-serif text-[20px] md:text-[24px] font-bold text-[#1E3A5F]">
+                            Published Video Course Modules
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                            {studyBooks.map((b) => (
+                                <Link
+                                    key={b.bookId}
+                                    href={`/study/${encodeURIComponent(b.bookId)}`}
+                                    className="ds-card flex items-center gap-3.5 p-4 rounded-[14px] bg-white border border-[#E5E7EB] no-underline"
+                                >
+                                    <UniformIcon iconKey={b.iconKey || 'video-courses'} size={36} />
+                                    <div className="flex-1 min-w-0">
+                                        <div className="text-[11.5px] font-medium text-[#64748B]">
+                                            {b.gsPaper || b.category || 'Study Mode'}
+                                        </div>
+                                        <div className="text-[15.5px] font-semibold text-[#1E3A5F] truncate">
+                                            {b.title}
+                                        </div>
+                                        <div className="text-[11.5px] text-[#5B7290]">
+                                            {b.chapterCount ?? 0} chapters · Study Mode
+                                        </div>
                                     </div>
-                                    <h3 className="text-xl font-bold text-gray-900 mb-2 font-serif group-hover:text-[#1E3A5F] transition-colors">
-                                        {course.title}
-                                    </h3>
-                                    <p className="text-gray-600 text-xs line-clamp-3 mb-6 leading-relaxed">
-                                        {course.description || 'Comprehensive video lectures, notes, and practice tests.'}
-                                    </p>
-                                </div>
+                                    <span className="go text-[#94A3B8]">›</span>
+                                </Link>
+                            ))}
 
-                                <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                                    <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-                                        Full Course Access
-                                    </span>
-                                    <Link
-                                        href={`/courses/${course._id}`}
-                                        className="px-4 py-2 bg-[#1E3A5F] hover:bg-[#152C4A] text-white text-xs font-semibold rounded-xl shadow-sm transition-colors flex items-center gap-1"
-                                    >
-                                        Start Learning ↗
-                                    </Link>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                            {legacyCourses.map((c) => (
+                                <Link
+                                    key={c._id}
+                                    href={`/courses/${c._id}`}
+                                    className="ds-card flex items-center gap-3.5 p-4 rounded-[14px] bg-white border border-[#E5E7EB] no-underline"
+                                >
+                                    <UniformIcon iconKey={c.iconKey || 'video-courses'} size={36} />
+                                    <div className="flex-1 min-w-0">
+                                        <div className="text-[11.5px] font-medium text-[#64748B]">Course Series</div>
+                                        <div className="text-[15.5px] font-semibold text-[#1E3A5F] truncate">
+                                            {c.title}
+                                        </div>
+                                        <div className="text-[11.5px] text-[#5B7290] truncate">
+                                            {c.description || 'Open video & notes'}
+                                        </div>
+                                    </div>
+                                    <span className="go text-[#94A3B8]">›</span>
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
                 )}
-            </div>
+            </main>
+
+            <Footer />
         </div>
     );
 }

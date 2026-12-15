@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily log card</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, system-ui, sans-serif; color: #1E3A5F">
+
+  <sc-if value="{{ narrow }}" hint-placeholder-val="{{ true }}">
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px">
+    <span></span>
+    <span style="display: inline-flex; align-items: center">
+      <button type="button" aria-label="Previous day" onClick="{{ prevDay }}" style="width: 36px; height: 36px; border: none; background: none; color: #475569; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+      <span style="display: flex; flex-direction: column; align-items: center; min-width: 84px">
+        <span style="font-size: 15px; font-weight: 700; color: #1E3A5F">{{ dayLabel }}</span>
+        <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 600; color: #0F766E">Today</span></sc-if>
+        <sc-if value="{{ notToday }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ goToday }}" style="border: none; background: none; padding: 0; font-family: inherit; font-size: 11px; font-weight: 600; color: #B45309; cursor: pointer">Back to today</button></sc-if>
+      </span>
+      <button type="button" aria-label="Next day" onClick="{{ nextDay }}" disabled="{{ isToday }}" style="{{ nextStyle }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+    </span>
+    <button type="button" aria-label="This week" aria-expanded="{{ weekOpen }}" onClick="{{ toggleWeek }}" style="{{ weekBtnStyle }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#5B7290" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span style="font-size: 11px; font-weight: 700; color: #1E3A5F">{{ weekTotal }}</span></button>
+  </div>
+  </sc-if>
+  <sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}">
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center">
+    <div style="justify-self: start; display: flex">
+    <span style="display: inline-flex; align-items: center; margin-left: -8px">
+      <button type="button" aria-label="Previous day" onClick="{{ prevDay }}" style="width: 36px; height: 36px; border: none; background: none; color: #475569; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+      <span style="display: flex; flex-direction: column; align-items: center; min-width: 84px">
+        <span style="font-size: 15px; font-weight: 700; color: #1E3A5F">{{ dayLabel }}</span>
+        <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; font-weight: 600; color: #0F766E">Today</span></sc-if>
+        <sc-if value="{{ notToday }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ goToday }}" style="border: none; background: none; padding: 0; font-family: inherit; font-size: 11px; font-weight: 600; color: #B45309; cursor: pointer">Back to today</button></sc-if>
+      </span>
+      <button type="button" aria-label="Next day" onClick="{{ nextDay }}" disabled="{{ isToday }}" style="{{ nextStyle }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+    </span>
+    </div>
+  <div style="display: flex; align-items: center; justify-content: center; gap: 18px">
+    <button type="button" aria-label="Less" onClick="{{ less }}" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #C9D6E6; background: #FFFFFF; color: #1E3A5F; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+    <span style="display: flex; flex-direction: column; align-items: center; min-width: 76px">
+      <span style="font-size: 22px; font-weight: 700; color: #1E3A5F; line-height: 1.1">{{ hoursText }}</span>
+      <span style="font-size: 11px; color: #64748B">hours studied</span>
+    </span>
+    <button type="button" aria-label="More" onClick="{{ more }}" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #C9D6E6; background: #FFFFFF; color: #1E3A5F; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+  </div>
+    <button type="button" aria-expanded="{{ weekOpen }}" onClick="{{ toggleWeek }}" style="{{ weekWideStyle }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#5B7290" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15"><span style="font-size: 10px; font-weight: 500; color: #64748B">Week</span><span style="font-size: 12px; font-weight: 700; color: #1E3A5F">{{ weekTotal }}</span></span></button>
+  </div>
+  </sc-if>
+  <sc-if value="{{ weekOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; padding: 6px 0">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <button type="button" aria-label="Previous week" onClick="{{ prevWeek }}" style="width: 32px; height: 32px; border: none; background: none; color: #475569; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+        <span style="font-size: 12px; color: #475569">{{ weekRange }}</span>
+        <button type="button" aria-label="Next week" onClick="{{ nextWeek }}" disabled="{{ lastWeek }}" style="{{ nextWeekStyle }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 6px">
+        <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7"><span style="{{ b.nameStyle }}">{{ b.name }}</span></sc-for>
+        <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7">
+          <button type="button" onClick="{{ b.pick }}" disabled="{{ b.future }}" aria-label="{{ b.aria }}" style="{{ b.colStyle }}">
+            <span style="{{ b.topStyle }}">{{ b.top }}</span>
+            <span style="{{ b.barStyle }}"></span>
+            <span style="{{ b.dateStyle }}">{{ b.date }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ true }}">
+  <div style="display: flex; align-items: center; justify-content: center; gap: 22px">
+    <button type="button" aria-label="Less" onClick="{{ less }}" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #C9D6E6; background: #FFFFFF; color: #1E3A5F; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+    <span style="display: flex; flex-direction: column; align-items: center; min-width: 76px">
+      <span style="font-size: 22px; font-weight: 700; color: #1E3A5F; line-height: 1.1">{{ hoursText }}</span>
+      <span style="font-size: 11px; color: #64748B">hours studied</span>
+    </span>
+    <button type="button" aria-label="More" onClick="{{ more }}" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #C9D6E6; background: #FFFFFF; color: #1E3A5F; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+  </div>
+</sc-if>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; margin-top: -4px">
+    <button type="button" aria-expanded="{{ detailsOpen }}" onClick="{{ toggleDetails }}" style="align-self: center; display: inline-flex; align-items: center; gap: 4px; background: none; border: none; padding: 2px 0; font-family: inherit; font-size: 12px; font-weight: 500; color: #94A3B8; cursor: pointer">Add details<span style="{{ caretStyle }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+
+    <sc-if value="{{ detailsOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{ slots }}" as="s" hint-placeholder-count="1">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #F8FAFC; font-size: 13px; color: #1E3A5F">
+            <span><span style="font-weight: 600">{{ s.time }}</span> · {{ s.subject }}<span style="color: #64748B">{{ s.note }}</span></span>
+            <button type="button" aria-label="Remove slot" onClick="{{ s.remove }}" style="border: none; background: none; color: #94A3B8; display: inline-flex; cursor: pointer; padding: 4px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+          </div>
+        </sc-for>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px; background: #F8FAFC">
+          <div style="display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 6px">
+            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.3px; color: #64748B">START TIME</span>
+              <button type="button" aria-expanded="{{ pickerOpen }}" onClick="{{ togglePicker }}" style="width: 100%; height: 40px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 0 6px 0 10px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; color: #1E3A5F; cursor: pointer"><span style="white-space: nowrap">{{ startText }}</span><span style="color: #94A3B8; display: inline-flex"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+            </div>
+            <label style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.3px; color: #64748B">DURATION</span>
+              <select value="{{ dur }}" onChange="{{ setDur }}" style="width: 100%; height: 40px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 0 6px; background: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; color: #1E3A5F">
+                <option value="30">30 min</option><option value="60">1 hour</option><option value="90">1½ hours</option><option value="120">2 hours</option><option value="150">2½ hours</option>
+              </select>
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.3px; color: #64748B">SUBJECT</span>
+              <select value="{{ subj }}" onChange="{{ setSubj }}" style="width: 100%; height: 40px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 0 6px; background: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; color: #1E3A5F">
+                <option value="">Choose</option><option>GS</option><option>Optional</option><option>Essay</option><option>CA</option><option>CSAT</option><option>State Exams</option><option value="Others">Others</option>
+              </select>
+            </label>
+          </div>
+
+          <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="border: 1px solid #E5E7EB; border-radius: 12px; background: #FFFFFF; box-shadow: 0 8px 20px rgba(15,23,42,0.10); padding: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 11px; font-weight: 600; color: #64748B">HOUR</span>
+                <div role="listbox" aria-label="Hour" style="display: flex; flex-direction: column; gap: 2px; height: 132px; overflow-y: auto; width: 100%">
+                  <sc-for list="{{ hourOpts }}" as="o" hint-placeholder-count="12"><button type="button" role="option" aria-selected="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 11px; font-weight: 600; color: #64748B">MIN</span>
+                <div role="listbox" aria-label="Minutes" style="display: flex; flex-direction: column; gap: 2px; width: 100%">
+                  <sc-for list="{{ minOpts }}" as="o" hint-placeholder-count="4"><button type="button" role="option" aria-selected="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 11px; font-weight: 600; color: #64748B">AM / PM</span>
+                <div role="listbox" aria-label="AM or PM" style="display: flex; flex-direction: column; gap: 2px; width: 100%">
+                  <sc-for list="{{ apOpts }}" as="o" hint-placeholder-count="2"><button type="button" role="option" aria-selected="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+                </div>
+                <button type="button" onClick="{{ togglePicker }}" style="margin-top: auto; height: 32px; width: 100%; border-radius: 8px; border: 1px solid #E5E7EB; background: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 600; color: #1E3A5F; cursor: pointer">Done</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isOthers }}" hint-placeholder-val="{{ false }}">
+            <input type="text" aria-label="Write the subject" placeholder="Write the subject" value="{{ other }}" onChange="{{ setOther }}" style="height: 36px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 0 10px; font-family: inherit; font-size: 13px; color: #1E3A5F; background: #FFFFFF">
+          </sc-if>
+
+          <span style="font-size: 12px; color: #475569">{{ startText }} – <span style="font-weight: 700; color: #1E3A5F">{{ endText }}</span></span>
+          <input type="text" aria-label="Note (optional)" placeholder="Note (optional), e.g. Polity ch. 12–14" value="{{ note }}" onChange="{{ setNote }}" style="height: 36px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 0 10px; font-family: inherit; font-size: 13px; color: #1E3A5F; background: #FFFFFF">
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <button type="button" onClick="{{ anotherSlot }}" style="border: none; background: none; padding: 4px 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #1E3A5F; cursor: pointer">+ Another slot</button>
+            <button type="button" onClick="{{ saveSlot }}" disabled="{{ cantSave }}" style="{{ saveStyle }}">Save slot</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wide": {"editor": "boolean", "default": false}, "$preview": {"width": 390, "height": 560}}'>
+const TODAY = new Date(2026, 11, 8);
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const key = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+const mondayOf = d => add(d, -((d.getDay() + 6) % 7));
+const fmtH = h => (h === undefined || h === null) ? '–' : (Number.isInteger(h) ? h + ' h' : h.toFixed(1) + ' h');
+const short = h => Number.isInteger(h) ? String(h) : h.toFixed(1);
+const seed = {};
+[[-8, 8], [-7, 6], [-6, 7.5], [-4, 0.5], [-3, 3.5], [-1, 5], [0, 2]].forEach(([o, h]) => { seed[key(add(TODAY, o))] = h; });
+const seedSlots = {};
+seedSlots[key(TODAY)] = [{ start: 7 * 60, dur: 120, subj: 'GS', note: 'Polity ch. 12' }];
+const tm = mins => { const h24 = Math.floor(mins / 60) % 24, m = mins % 60; const ap = h24 >= 12 ? 'PM' : 'AM'; const h = h24 % 12 || 12; return h + ':' + String(m).padStart(2, '0') + ' ' + ap; };
+
+class Component extends DCLogic {
+  state = { off: 0, weekOpen: false, details: false, picker: false, hours: seed, slots: seedSlots,
+    h: 10, m: 0, ap: 'AM', dur: '120', subj: '', other: '', note: '' };
+
+  renderVals() {
+    const st = this.state;
+    const day = add(TODAY, st.off);
+    const k = key(day);
+    const hv = st.hours[k];
+    const mon = mondayOf(day);
+    let total = 0;
+    const bars = [];
+    for (let i = 0; i < 7; i++) {
+      const d = add(mon, i), dk = key(d), v = st.hours[dk];
+      const future = d > TODAY, sel = dk === k, isT = dk === key(TODAY), sun = i === 6;
+      if (typeof v === 'number') total += v;
+      const h = typeof v === 'number' ? Math.round(Math.min(v, 8) / 8 * 46) : 0;
+      bars.push({
+        name: DOW[d.getDay()], date: String(d.getDate()), future,
+        top: future ? ' ' : (typeof v === 'number' ? short(v) : '–'),
+        aria: d.getDate() + ' ' + MON[d.getMonth()] + ': ' + (typeof v === 'number' ? short(v) + ' hours' : 'not logged'),
+        pick: () => { if (!future) this.setState({ off: Math.round((d - TODAY) / 86400000) }); },
+        nameStyle: Object.assign({ justifySelf: 'center', fontSize: '9px', fontWeight: 500, letterSpacing: '0.2px', paddingBottom: '1px' },
+          sun ? { color: '#C9A24E', borderBottom: '1.5px dotted #D29713' } : { color: '#A3AFBF' }),
+        colStyle: { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', gap: '4px', height: '84px',
+          background: sel ? '#F3F6FA' : 'none', border: 'none', borderRadius: '8px', fontFamily: 'inherit', padding: '0 0 3px',
+          cursor: future ? 'default' : 'pointer', opacity: future ? 0.4 : 1 },
+        topStyle: { fontSize: '12px', fontWeight: 600, color: typeof v === 'number' ? '#1E3A5F' : '#94A3B8' },
+        barStyle: typeof v === 'number'
+          ? { width: '18px', height: h + 'px', borderRadius: '4px 4px 0 0', background: isT || sel ? '#1E3A5F' : '#C9D6E6' }
+          : { width: '18px', height: '2px', background: '#E5E7EB' },
+        dateStyle: Object.assign({ fontSize: '11px', fontWeight: isT ? 700 : 500, paddingBottom: '1px', color: isT ? '#1E3A5F' : (sun ? '#92400E' : '#64748B') },
+          isT ? { borderBottom: '2px solid #D97706' } : {}),
+      });
+    }
+    const lastWeek = key(mon) === key(mondayOf(TODAY));
+    const setH = v => this.setState({ hours: Object.assign({}, st.hours, { [k]: v }) });
+    const cur = typeof hv === 'number' ? hv : 0;
+    const startMins = ((st.h % 12) + (st.ap === 'PM' ? 12 : 0)) * 60 + st.m;
+    const opt = (label, on, pick) => ({ label, on, pick, style: { height: '30px', width: '100%', border: 'none', borderRadius: '8px', cursor: 'pointer',
+      background: on ? '#F3F6FA' : 'transparent', boxShadow: on ? 'inset 0 0 0 1.5px #1E3A5F' : 'none', fontFamily: 'inherit', fontSize: '14px',
+      fontWeight: on ? 700 : 500, color: on ? '#1E3A5F' : '#64748B' } });
+    const subjName = st.subj === 'Others' ? (st.other || 'Others') : st.subj;
+    const cantSave = !st.subj || (st.subj === 'Others' && !st.other.trim());
+    const daySlots = (st.slots[k] || []).map((s, i) => ({
+      time: tm(s.start) + ' – ' + tm(s.start + s.dur), subject: s.subj, note: s.note ? ' · ' + s.note : '',
+      remove: () => { const list = (st.slots[k] || []).filter((_, j) => j !== i); this.setState({ slots: Object.assign({}, st.slots, { [k]: list }) }); },
+    }));
+    const save = (keepOpen) => {
+      if (cantSave) return;
+      const list = (st.slots[k] || []).concat([{ start: startMins, dur: Number(st.dur), subj: subjName, note: st.note.trim() }]);
+      const next = startMins + Number(st.dur);
+      const nh = Math.floor(next / 60) % 24;
+      this.setState({ slots: Object.assign({}, st.slots, { [k]: list }), note: '', other: '', subj: keepOpen ? st.subj : '',
+        h: nh % 12 || 12, m: next % 60, ap: nh >= 12 ? 'PM' : 'AM', picker: false });
+    };
+    const wide = !!this.props.wide;
+    return {
+      wide, narrow: !wide,
+      dayLabel: DOW[day.getDay()] + ' ' + day.getDate() + ' ' + MON[day.getMonth()],
+      isToday: st.off === 0, notToday: st.off !== 0,
+      prevDay: () => this.setState({ off: st.off - 1 }),
+      nextDay: () => { if (st.off < 0) this.setState({ off: st.off + 1 }); },
+      goToday: () => this.setState({ off: 0 }),
+      nextStyle: { width: '36px', height: '36px', border: 'none', background: 'none', color: st.off === 0 ? '#CBD5E1' : '#475569', display: 'inline-flex',
+        alignItems: 'center', justifyContent: 'center', cursor: st.off === 0 ? 'default' : 'pointer' },
+      weekOpen: st.weekOpen,
+      toggleWeek: () => this.setState({ weekOpen: !st.weekOpen }),
+      weekBtnStyle: { display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: '2px', padding: '2px 4px', border: 'none', borderRadius: '8px', cursor: 'pointer', justifySelf: 'end',
+        background: st.weekOpen ? '#F3F6FA' : 'transparent', fontFamily: 'inherit', color: '#1E3A5F', whiteSpace: 'nowrap' },
+      weekWideStyle: { display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 6px', border: 'none', borderRadius: '8px', cursor: 'pointer', justifySelf: 'end',
+        background: st.weekOpen ? '#F3F6FA' : 'transparent', fontFamily: 'inherit', color: '#1E3A5F', whiteSpace: 'nowrap' },
+      weekTotal: short(total) + ' h',
+      weekRange: mon.getDate() + ' ' + MON[mon.getMonth()] + ' – ' + add(mon, 6).getDate() + ' ' + MON[add(mon, 6).getMonth()],
+      prevWeek: () => this.setState({ off: st.off - 7 }),
+      nextWeek: () => { if (!lastWeek) this.setState({ off: Math.min(0, st.off + 7) }); },
+      lastWeek,
+      nextWeekStyle: { width: '32px', height: '32px', border: 'none', background: 'none', color: lastWeek ? '#CBD5E1' : '#475569', display: 'inline-flex',
+        alignItems: 'center', justifyContent: 'center', cursor: lastWeek ? 'default' : 'pointer' },
+      bars,
+      hoursText: fmtH(hv),
+      less: () => setH(Math.max(0, cur - 0.5)),
+      more: () => setH(Math.min(16, (typeof hv === 'number' ? cur + 0.5 : 0.5))),
+      detailsOpen: st.details,
+      toggleDetails: () => this.setState({ details: !st.details }),
+      caretStyle: { display: 'inline-flex', transform: st.details ? 'rotate(180deg)' : 'none', transition: 'transform .15s ease' },
+      slots: daySlots,
+      pickerOpen: st.picker,
+      togglePicker: () => this.setState({ picker: !st.picker }),
+      startText: tm(startMins),
+      endText: tm(startMins + Number(st.dur)),
+      hourOpts: [1,2,3,4,5,6,7,8,9,10,11,12].map(h => opt(String(h), st.h === h, () => this.setState({ h }))),
+      minOpts: [0,15,30,45].map(m => opt(String(m).padStart(2, '0'), st.m === m, () => this.setState({ m }))),
+      apOpts: ['AM','PM'].map(a => opt(a, st.ap === a, () => this.setState({ ap: a }))),
+      dur: st.dur, setDur: e => this.setState({ dur: e.target.value }),
+      subj: st.subj, setSubj: e => this.setState({ subj: e.target.value }),
+      isOthers: st.subj === 'Others',
+      other: st.other, setOther: e => this.setState({ other: e.target.value }),
+      note: st.note, setNote: e => this.setState({ note: e.target.value }),
+      saveSlot: () => save(false),
+      anotherSlot: () => { if (!cantSave) save(true); },
+      cantSave,
+      saveStyle: { height: '36px', padding: '0 16px', borderRadius: '10px', border: 'none', fontFamily: 'inherit', fontSize: '13px', fontWeight: 600,
+        background: cantSave ? '#E5E7EB' : '#B45309', color: cantSave ? '#64748B' : '#FFFFFF', cursor: cantSave ? 'default' : 'pointer' },
+    };
+  }
+}
+</script>
+</body>
+</html>

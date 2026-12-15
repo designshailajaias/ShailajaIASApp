@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
+import { isWorkspaceChromeHidden } from '@/lib/chrome';
 
 /**
  * Route-to-label mapping.
@@ -60,14 +61,7 @@ export default function Breadcrumbs() {
     }, [pathname]);
 
     // Don't show on landing page, admin pages, mentor pages, or full-screen Study Mode
-    if (
-        !pathname ||
-        pathname === '/' ||
-        pathname.startsWith('/admin') ||
-        pathname === '/mentor' ||
-        pathname.startsWith('/mentor/') ||
-        (pathname.startsWith('/courses/') && pathname !== '/courses')
-    ) return null;
+    if (!pathname || pathname === '/' || isWorkspaceChromeHidden(pathname)) return null;
 
     const segments = pathname.split('/').filter(Boolean);
 
@@ -87,30 +81,30 @@ export default function Breadcrumbs() {
     }
 
     return (
-        <div className="pt-16 4k:pt-20 bg-[#F8FAFC] border-b border-slate-200/60 sticky top-0 z-40 backdrop-blur-xs">
+        <div className="pt-[52px] md:pt-16 bg-surface border-b border-subtle sticky top-0 z-40">
             <nav
-                className="max-w-7xl 4k:max-w-[2400px] 5k:max-w-[3400px] mx-auto w-full px-4 md:px-8 4k:px-16 py-2 4k:py-3"
+                className="max-w-[1240px] 2k:max-w-[2000px] 4k:max-w-[2400px] mx-auto w-full px-4 md:px-6 py-2"
                 aria-label="Breadcrumb"
             >
-                <ol className="flex items-center flex-wrap gap-1 text-xs 4k:text-sm font-medium">
+                <ol className="flex items-center flex-wrap gap-1 text-xs font-medium">
                     {crumbs.map((crumb, idx) => {
                         const isLast = idx === crumbs.length - 1;
 
                         return (
                             <li key={crumb.href} className="flex items-center">
                                 {idx > 0 && (
-                                    <span className="mx-1.5 text-gray-300 font-bold select-none">
+                                    <span className="mx-1.5 text-slate-300 font-bold select-none">
                                         ›
                                     </span>
                                 )}
                                 {isLast ? (
-                                    <span className="text-[#1E3A5F] font-bold">
+                                    <span className="text-ink font-semibold">
                                         {crumb.label}
                                     </span>
                                 ) : (
                                     <Link
                                         href={crumb.href}
-                                        className="text-gray-400 hover:text-[#D97706] transition-colors"
+                                        className="text-ink-muted hover:text-brand-amber transition-colors no-underline"
                                     >
                                         {crumb.label}
                                     </Link>
