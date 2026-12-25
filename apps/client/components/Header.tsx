@@ -76,22 +76,6 @@ export default function Header() {
 
                     {/* Right Utility Actions */}
                     <div className="flex items-center gap-1 md:gap-3">
-                        {/* Premium / Mentorship Crown Icon Pill */}
-                        <Link
-                            href="/mentorship"
-                            aria-label="Premium mentorship"
-                            title="Premium mentorship"
-                            className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-brand-gold-soft bg-brand-gold-bg hover:brightness-95 transition-all"
-                        >
-                            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                                <path
-                                    d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z"
-                                    fill="#D29713"
-                                />
-                                <path d="M5 21h14" stroke="#D29713" strokeWidth="2" strokeLinecap="round" />
-                            </svg>
-                        </Link>
-
                         {/* Search */}
                         <button
                             type="button"

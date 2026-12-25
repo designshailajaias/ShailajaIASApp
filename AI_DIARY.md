@@ -40,6 +40,8 @@ shailaja-ias/                    ← Turborepo root (pnpm workspaces)
 │   └── typescript-config/       ← Shared tsconfig
 ├── .agent/workflows/            ← AI agent workflow guides
 │   └── apply_style.md           ← How to apply the design system
+├── docs/                        ← Permanent Knowledge Base specs
+│   └── EXCEL_INPUT_FORMATS.md   ← Complete Excel / Google Sheet schemas (Study Mode, Daily CA, Quizzes)
 ├── .cursorrules                 ← Tells AI to always check style.json first
 ├── turbo.json                   ← Turborepo pipeline config
 └── pnpm-workspace.yaml          ← Workspace definition
@@ -633,6 +635,28 @@ Admin creates content
 1. **[FIXED] Prelims Test Series Multi-Group Navigation** — Client page at `/tests/prelims-test-series` used to auto-select `list[0]` on load. Now shows card-based landing page when multiple groups exist, auto-drills only when 1 group. "← Back to All Series" button in detail view.
 
 ## 📅 CHANGELOG (Update after every session)
+### Session: 2026-12-25 — MoM Feedback Slices: Resources, Current Affairs & Landing/Start-Free Wizard
+- **Who:** AI (Antigravity)
+- **What:**
+  1. **Slice 1 — Free Resources & Minimal Footer (`MoM §5`):**
+     - Added optional `minimal` mode to `apps/client/components/Footer.tsx` (`© ShailajaIAS Guidance Institute` strip without heavy institute columns on sub-pages).
+     - Added a `"Clear"` filter button (`searchQ` / `paperFilter`), a `books -> Revision & Value Notes` (`notes`) cross-link card (`R-SeeAll-D`), and `<Footer minimal />` on `apps/client/app/resources/page.tsx` while keeping Toppers' Copies PDF upload/reader untouched.
+  2. **Slice 2 — Current Affairs Module (`MoM §4`):**
+     - Extended `apps/api/src/models/Article.ts`, `apps/api/src/services/mains-excel.service.ts` (optional Columns `V: Model Answer` & `W: Video URL` with header-name fallback), `apps/api/src/controllers/article.controller.ts` (`createArticle`, `updateArticle`, `importMainsFromExcel`), `apps/client/lib/api.ts`, and Admin article forms (`/admin/articles/new`, `/admin/articles/[id]`, `/admin/articles/import-mains`) + `docs/EXCEL_INPUT_FORMATS.md`.
+     - Created `apps/client/components/ca/PreviousMonthMagazineBanner.tsx` (collapsible `{MONTH} IS COMPLETE` banner backed by live `ca_magazine` StudyBooks & legacy magazines + MCQ test links) and mounted it across `daily-prelims`, `daily-mains`, and `daily-quiz`.
+     - Added `<CaSubNav />`, `?article=` deep-link syncing, on-site Share buttons, Visual Summary + Video Explainer modals on `/daily-mains` (sharing Shailaja IAS URLs directly), collapsible **Practice Model Answer** toggle on `/daily-mains`, 8-card (2-row) Burning Issues initial cap + `"Load more issues"` on `/current-affairs`, and `<Footer minimal />` across Current Affairs routes.
+  3. **Slice 3 — Landing Page, Crown Relocation & `/start-free` Recommendation Wizard (`MoM §3`):**
+     - Removed the global Crown pill from `apps/client/components/Header.tsx` and moved Premium Mentorship access into `apps/client/app/profile/page.tsx` and `apps/client/components/ui/MobileMenuDrawer.tsx`.
+     - Built `apps/client/app/start-free/page.tsx` (4-step wizard covering Experience, Daily Study Bandwidth, Existing Purchases auto-synced with `useStudentAuth()`, and Needs) generating tailored recommendation cards from live APIs (`/api/study-books`, `/api/courses`, `/api/course-groups`, `/api/tests/series`, `/api/mts/series`, `/api/mentorship-courses`) with zero dummy data; updated Home `"Start free"` CTA to `/start-free`.
+- **Verification:**
+  - `apps/api` `npx tsc --noEmit` & `npm run build` and `apps/client` `npx tsc --noEmit` & `npm run build` (`67/67` static pages + dynamic routes) passed cleanly.
+
+### Session: 2026-12-15 (3) — Knowledge Base: Saved All Excel Input Schemas
+- **Who:** AI (Antigravity)
+- **What:**
+  - Created [`docs/EXCEL_INPUT_FORMATS.md`](docs/EXCEL_INPUT_FORMATS.md) capturing the complete Study Mode workbook schemas (`textbook`, `ca_prelims`, `ca_mains` tabs/columns/rules), legacy Study Sheet tabs (`Summary`, `Recall`, Hindi), and standalone Daily Prelims (`A–K`), Daily Mains (`A–U`), and Quiz (`A–H`) Excel formats plus the Toppers’ Copies PDF exception.
+  - Indexed `docs/EXCEL_INPUT_FORMATS.md` in `AI_DIARY.md` monorepo tree so every future session loads the reference path automatically.
+
 ### Session: 2026-12-15 (2) — Slices 1–8: Unified Study-Mode Ingestion & Vertical UI Theme Replication (`ShailajaIAS v1.0`)
 - **Who:** AI (Antigravity)
 - **What:**

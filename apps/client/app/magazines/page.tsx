@@ -378,7 +378,7 @@ export default function MagazinesPage() {
                 )}
             </main>
 
-            <Footer />
+            <Footer minimal />
         </div>
     );
 }

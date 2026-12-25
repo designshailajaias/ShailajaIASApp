@@ -46,6 +46,7 @@ export default function CurrentAffairsHubPage() {
     const [burningIssues, setBurningIssues] = useState<BurningIssueRow[]>([]);
     const [latestMagazine, setLatestMagazine] = useState<StudyBookRow | null>(null);
     const [gsChip, setGsChip] = useState<string>('all');
+    const [showAllBurning, setShowAllBurning] = useState(false);
     const [pIdx, setPIdx] = useState(0);
     const [mIdx, setMIdx] = useState(0);
 
@@ -371,43 +372,59 @@ export default function CurrentAffairsHubPage() {
                             </p>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                            {filteredBurning.map((b, i) => {
-                                const grad = GRADIENT_THEMES[i % GRADIENT_THEMES.length];
-                                const label = b.topic || b.title || 'Burning Issue';
-                                const count = Array.isArray(b.articles) ? b.articles.length : 1;
-                                const dateStr = b.date || b.createdAt;
-                                const fmt = dateStr
-                                    ? new Date(dateStr).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
-                                    : '';
-                                return (
-                                    <Link
-                                        key={b._id}
-                                        href={`/burning-issues?id=${encodeURIComponent(b._id)}`}
-                                        className={`relative h-[280px] md:h-[310px] rounded-2xl overflow-hidden bg-gradient-to-br ${grad} text-white no-underline block group`}
-                                    >
-                                        <span className="absolute top-2.5 left-2.5 h-[22px] px-2 inline-flex items-center rounded-md bg-white/15 text-[11px] font-bold tracking-wide">
-                                            {b.gsPaper || 'GS'}
-                                        </span>
-                                        <span className="absolute top-2.5 right-2.5 h-[22px] px-2 inline-flex items-center gap-1 rounded-md bg-slate-900/55 text-[11px] font-semibold">
-                                            {count} articles
-                                        </span>
-                                        <span className="absolute inset-x-0 bottom-0 pt-9 px-3.5 pb-3.5 bg-gradient-to-t from-slate-950/90 via-slate-900/60 to-transparent flex flex-col gap-1.5">
-                                            <span className="w-6 h-[3px] rounded bg-[#D97706]" />
-                                            <span className="font-serif text-[20px] leading-snug font-bold group-hover:underline">
-                                                {label}
+                        <div className="space-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                {(showAllBurning ? filteredBurning : filteredBurning.slice(0, 8)).map((b, i) => {
+                                    const grad = GRADIENT_THEMES[i % GRADIENT_THEMES.length];
+                                    const label = b.topic || b.title || 'Burning Issue';
+                                    const count = Array.isArray(b.articles) ? b.articles.length : 1;
+                                    const dateStr = b.date || b.createdAt;
+                                    const fmt = dateStr
+                                        ? new Date(dateStr).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
+                                        : '';
+                                    return (
+                                        <Link
+                                            key={b._id}
+                                            href={`/burning-issues?id=${encodeURIComponent(b._id)}`}
+                                            className={`relative h-[280px] md:h-[310px] rounded-2xl overflow-hidden bg-gradient-to-br ${grad} text-white no-underline block group`}
+                                        >
+                                            <span className="absolute top-2.5 left-2.5 h-[22px] px-2 inline-flex items-center rounded-md bg-white/15 text-[11px] font-bold tracking-wide">
+                                                {b.gsPaper || 'GS'}
                                             </span>
-                                            {fmt && <span className="text-[12px] text-slate-200">{fmt}</span>}
-                                        </span>
-                                    </Link>
-                                );
-                            })}
+                                            <span className="absolute top-2.5 right-2.5 h-[22px] px-2 inline-flex items-center gap-1 rounded-md bg-slate-900/55 text-[11px] font-semibold">
+                                                {count} articles
+                                            </span>
+                                            <span className="absolute inset-x-0 bottom-0 pt-9 px-3.5 pb-3.5 bg-gradient-to-t from-slate-950/90 via-slate-900/60 to-transparent flex flex-col gap-1.5">
+                                                <span className="w-6 h-[3px] rounded bg-[#D97706]" />
+                                                <span className="font-serif text-[20px] leading-snug font-bold group-hover:underline">
+                                                    {label}
+                                                </span>
+                                                {fmt && <span className="text-[12px] text-slate-200">{fmt}</span>}
+                                            </span>
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                            {filteredBurning.length > 8 && (
+                                <div className="flex flex-col items-center gap-2 pt-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowAllBurning((v) => !v)}
+                                        className="h-11 px-7 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#FAFAF8] text-[#1E3A5F] text-[14px] font-semibold cursor-pointer"
+                                    >
+                                        {showAllBurning ? 'Show fewer issues' : 'Load more issues'}
+                                    </button>
+                                    <p className="m-0 text-[13px] text-[#64748B]">
+                                        Showing {showAllBurning ? filteredBurning.length : 8} of {filteredBurning.length} burning issues
+                                    </p>
+                                </div>
+                            )}
                         </div>
                     )}
                 </section>
             </main>
 
-            <Footer />
+            <Footer minimal />
         </div>
     );
 }

@@ -15,7 +15,14 @@ export interface Article {
     tags: string[];
     source?: string | { name: string; url: string };
     imageUrl?: string;
-    isPublished: boolean;
+    isPublished?: boolean;
+    context?: string;
+    questions?: { question: string; answer: string }[];
+    practice?: string;
+    practiceModelAnswer?: string;
+    valueAdditions?: string;
+    visualSummaryUrl?: string;
+    videoUrl?: string;
 }
 
 export interface Question {

@@ -190,7 +190,10 @@ export const getArticle = async (req: Request, res: Response): Promise<void> => 
 // @access  Private/Admin
 export const createArticle = async (req: Request, res: Response): Promise<void> => {
     try {
-        const { type, title, date, tags, content, keywords, imageUrl, source } = req.body;
+        const {
+            type, title, date, tags, content, keywords, imageUrl, source,
+            context, questions, practice, practiceModelAnswer, valueAdditions, visualSummaryUrl, videoUrl,
+        } = req.body;
         const user = (req as Request & { user: { _id: string } }).user;
 
         // Parse date as UTC midnight to avoid timezone drift
@@ -207,6 +210,13 @@ export const createArticle = async (req: Request, res: Response): Promise<void> 
             keywords: keywords || [],
             imageUrl,
             source,
+            context,
+            questions,
+            practice,
+            practiceModelAnswer,
+            valueAdditions,
+            visualSummaryUrl,
+            videoUrl,
             createdBy: user._id,
         });
 
@@ -225,7 +235,10 @@ export const createArticle = async (req: Request, res: Response): Promise<void> 
 // @access  Private/Admin
 export const updateArticle = async (req: Request, res: Response): Promise<void> => {
     try {
-        const { type, title, date, tags, content, keywords, imageUrl, source } = req.body;
+        const {
+            type, title, date, tags, content, keywords, imageUrl, source,
+            context, questions, practice, practiceModelAnswer, valueAdditions, visualSummaryUrl, videoUrl,
+        } = req.body;
 
         const article = await Article.findById(req.params.id);
         if (!article) {
@@ -246,6 +259,13 @@ export const updateArticle = async (req: Request, res: Response): Promise<void> 
         if (keywords) article.keywords = keywords;
         if (imageUrl !== undefined) article.imageUrl = imageUrl;
         if (source !== undefined) article.source = source;
+        if (context !== undefined) article.context = context;
+        if (questions !== undefined) article.questions = questions;
+        if (practice !== undefined) article.practice = practice;
+        if (practiceModelAnswer !== undefined) article.practiceModelAnswer = practiceModelAnswer;
+        if (valueAdditions !== undefined) article.valueAdditions = valueAdditions;
+        if (visualSummaryUrl !== undefined) article.visualSummaryUrl = visualSummaryUrl;
+        if (videoUrl !== undefined) article.videoUrl = videoUrl;
 
         await article.save();
 

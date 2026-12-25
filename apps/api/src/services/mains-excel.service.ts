@@ -17,8 +17,10 @@ export interface ParsedMainsArticle {
     context: string;
     questions: ParsedMainsQuestion[];
     practice: string;
+    practiceModelAnswer: string;
     valueAdditions: string;
     visualSummaryUrl: string;
+    videoUrl: string;
 }
 
 export interface ParseMainsExcelResult {
@@ -287,7 +289,8 @@ function isSeparatorRow(title: unknown): boolean {
  *   H(7): Context  |  I(8): Q1  |  J(9): A1  |  K(10): Q2  |  L(11): A2
  *   M(12): Q3  |  N(13): A3  |  O(14): Q4  |  P(15): A4
  *   Q(16): Q5  |  R(17): A5  |  S(18): Q6  |  T(19): A6
- *   U(20): Image
+ *   S(18): Q6  |  T(19): A6  |  U(20): Image
+ *   Optional: V(21): Practice Model Answer  |  W(22): Video URL
  */
 export const parseMainsExcelRows = (
     data: unknown[][],
@@ -302,6 +305,14 @@ export const parseMainsExcelRows = (
             errors.push('Excel file has no data rows (only header or empty)');
             return { articles, errors, skipped };
         }
+
+    const headerRow = (data[0] || []).map((h) => String(h || '').trim().toLowerCase());
+    const findColIdx = (needles: string[], fallbackIdx: number): number => {
+        const found = headerRow.findIndex((h) => needles.some((n) => h.includes(n)));
+        return found >= 0 ? found : fallbackIdx;
+    };
+    const modelAnsIdx = findColIdx(['model answer', 'practice answer', 'practice model'], 21);
+    const videoUrlIdx = findColIdx(['video url', 'reel', 'video'], 22);
 
     const targetDateFormatted = options?.targetDate ? options.targetDate.trim() : null;
 
@@ -389,10 +400,13 @@ export const parseMainsExcelRows = (
             const source = parseSourceValue(sourceVal);
 
             const practice = normalizeListItems(cellToString(practiceVal));
+            const practiceModelAnswer = normalizeListItems(cellToString(row[modelAnsIdx]));
             const valueAdditions = normalizeListItems(cellToString(valueVal));
 
-            // Resolve image
+            // Resolve image & optional video URL
             const visualSummaryUrl = resolveImageUrl(imageVal);
+            const rawVideoUrl = cellToString(row[videoUrlIdx]);
+            const videoUrl = rawVideoUrl || '';
 
             // Build minimal 'content' field (required by schema)
             // Compose from context + first Q&A as a fallback representation
@@ -414,8 +428,10 @@ export const parseMainsExcelRows = (
                 context,
                 questions,
                 practice,
+                practiceModelAnswer,
                 valueAdditions,
                 visualSummaryUrl,
+                videoUrl,
             });
         }
 

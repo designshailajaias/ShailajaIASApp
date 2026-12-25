@@ -341,6 +341,18 @@ function ResourcesInner() {
                                 <option value="ESSAY">Essay</option>
                                 <option value="PRELIMS">Prelims</option>
                             </select>
+                            {(searchQ.trim() !== '' || paperFilter !== 'all') && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setSearchQ('');
+                                        setPaperFilter('all');
+                                    }}
+                                    className="h-10 px-3 rounded-[10px] border border-[#E5E7EB] bg-[#F8FAFC] hover:bg-[#F1F5F9] text-[13px] font-semibold text-[#B45309] cursor-pointer whitespace-nowrap"
+                                >
+                                    Clear
+                                </button>
+                            )}
                             <span className="ml-auto text-[13px] text-[#64748B]">
                                 {filteredBooks.length + filteredLegacyPdfs.length} items
                             </span>
@@ -457,11 +469,32 @@ function ResourcesInner() {
                                 })}
                             </div>
                         )}
+                        {activeTab === 'books' && (
+                            <button
+                                type="button"
+                                onClick={() => setTab('notes')}
+                                className="ds-card flex items-center justify-between gap-4 w-full px-5 md:px-6 py-5 bg-white border border-[#E5E7EB] rounded-2xl text-left cursor-pointer"
+                            >
+                                <span className="flex flex-col gap-1">
+                                    <span className="text-[13px] text-[#64748B]">Revising after the books?</span>
+                                    <span className="font-serif text-[20px] md:text-[22px] font-bold text-[#1E3A5F]">
+                                        Revision &amp; Value Notes
+                                    </span>
+                                </span>
+                                <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#B45309] shrink-0">
+                                    Open
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M5 12h14" />
+                                        <path d="m12 5 7 7-7 7" />
+                                    </svg>
+                                </span>
+                            </button>
+                        )}
                     </main>
                 </>
             )}
 
-            <Footer />
+            <Footer minimal />
         </div>
     );
 }

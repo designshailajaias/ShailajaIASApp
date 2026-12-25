@@ -258,7 +258,7 @@ export default function CaVideosPage() {
                 </div>
             </main>
 
-            <Footer />
+            <Footer minimal />
         </div>
     );
 }

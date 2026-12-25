@@ -303,7 +303,7 @@ export default function CaBrowseTopicPage() {
                 </div>
             </main>
 
-            <Footer />
+            <Footer minimal />
         </div>
     );
 }

@@ -241,7 +241,7 @@ export default function HomePage() {
                         </div>
 
                         <Link
-                            href="/courses"
+                            href="/start-free"
                             className="md:self-start mt-1 md:mt-auto inline-flex items-center justify-center h-[46px] md:h-[48px] px-9 rounded-[12px] border-[1.5px] border-[#E9C46A] text-[#E9C46A] text-[15px] font-semibold no-underline hover:bg-[#E9C46A]/10 transition-colors"
                         >
                             Start free

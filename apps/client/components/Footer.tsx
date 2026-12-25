@@ -5,11 +5,22 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { isWorkspaceChromeHidden } from '@/lib/chrome';
 
-export default function Footer() {
+export default function Footer({ minimal = false }: { minimal?: boolean }) {
     const pathname = usePathname();
 
     if (isWorkspaceChromeHidden(pathname)) {
         return null;
+    }
+
+    if (minimal) {
+        return (
+            <footer className="bg-white border-t border-[#E5E7EB]">
+                <div className="max-w-[1240px] mx-auto px-4 md:px-6 py-4 pb-20 md:pb-5 flex items-center justify-between gap-4 text-[12px] md:text-[13px] text-[#64748B]">
+                    <span>© {new Date().getFullYear()} ShailajaIAS Guidance Institute</span>
+                    <span className="hidden sm:inline">Chandra Layout, Bengaluru</span>
+                </div>
+            </footer>
+        );
     }
 
     return (

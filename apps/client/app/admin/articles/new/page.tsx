@@ -45,8 +45,10 @@ export default function NewArticlePage() {
     // ─── Mains-specific structured fields ─────────────────────────────────
     const [context, setContext] = useState('');
     const [practice, setPractice] = useState('');
+    const [practiceModelAnswer, setPracticeModelAnswer] = useState('');
     const [valueAdditions, setValueAdditions] = useState('');
     const [visualSummaryUrl, setVisualSummaryUrl] = useState('');
+    const [videoUrl, setVideoUrl] = useState('');
     const [qaPairs, setQaPairs] = useState<QAPair[]>([
         { ...EMPTY_QA }, { ...EMPTY_QA }, { ...EMPTY_QA },
         { ...EMPTY_QA }, { ...EMPTY_QA }, { ...EMPTY_QA },
@@ -114,8 +116,10 @@ export default function NewArticlePage() {
                 body.context = context.trim() || undefined;
                 body.questions = questions.length > 0 ? questions : undefined;
                 body.practice = practice.trim() || undefined;
+                body.practiceModelAnswer = practiceModelAnswer.trim() || undefined;
                 body.valueAdditions = valueAdditions.trim() || undefined;
                 body.visualSummaryUrl = visualSummaryUrl.trim() || undefined;
+                body.videoUrl = videoUrl.trim() || undefined;
 
                 // Build minimal content fallback (required field)
                 const contentParts: string[] = [];
@@ -398,20 +402,49 @@ export default function NewArticlePage() {
                         </div>
 
                         {/* Practice */}
-                        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 border-l-4 border-l-teal-500">
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                📝 Practice
-                            </label>
-                            <p className="text-sm text-gray-500 mb-3">
-                                Practice questions or prompts for the student. HTML supported.
-                            </p>
-                            <textarea
-                                value={practice}
-                                onChange={(e) => setPractice(e.target.value)}
-                                rows={3}
-                                placeholder="Enter practice content..."
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm"
-                            />
+                        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 border-l-4 border-l-teal-500 space-y-4">
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    📝 Practice Question
+                                </label>
+                                <p className="text-sm text-gray-500 mb-3">
+                                    Practice questions or prompts for the student. HTML supported.
+                                </p>
+                                <textarea
+                                    value={practice}
+                                    onChange={(e) => setPractice(e.target.value)}
+                                    rows={3}
+                                    placeholder="Enter practice question..."
+                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm"
+                                />
+                            </div>
+                            <div className="pt-3 border-t border-gray-100">
+                                <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    ✅ Practice Model Answer (Optional)
+                                </label>
+                                <p className="text-xs text-gray-500 mb-2">
+                                    Shown inside a collapsible reveal below the Practice Question in Daily Mains. HTML supported.
+                                </p>
+                                <textarea
+                                    value={practiceModelAnswer}
+                                    onChange={(e) => setPracticeModelAnswer(e.target.value)}
+                                    rows={4}
+                                    placeholder="Enter structured model answer / approach..."
+                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm"
+                                />
+                            </div>
+                            <div className="pt-3 border-t border-gray-100">
+                                <label className="block text-sm font-medium text-gray-700 mb-1">
+                                    🎬 Mains Reel / Explainer Video URL (Optional)
+                                </label>
+                                <input
+                                    type="url"
+                                    value={videoUrl}
+                                    onChange={(e) => setVideoUrl(e.target.value)}
+                                    placeholder="https://... (YouTube, Vimeo, or MP4 URL)"
+                                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm"
+                                />
+                            </div>
                         </div>
 
                         {/* Value Additions */}

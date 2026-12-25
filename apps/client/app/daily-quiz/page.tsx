@@ -5,6 +5,8 @@ import { useSearchParams } from 'next/navigation';
 import { getQuizzesByDate, getAdjacentQuizDates, API_URL } from '@/lib/api';
 import { useStudentAuth } from '@/contexts/StudentAuthContext';
 import CaSubNav from '@/components/ca/CaSubNav';
+import PreviousMonthMagazineBanner from '@/components/ca/PreviousMonthMagazineBanner';
+import Footer from '@/components/Footer';
 
 
 interface Question {
@@ -234,7 +236,10 @@ function DailyQuizInner() {
         <div className="min-h-screen bg-[#FAFAF8] flex flex-col font-sans">
             <CaSubNav active="daily" dailySub="quiz" quizCount={totalQuestionsInQuiz || undefined} />
             {/* Header Controls */}
-            <div className="max-w-4xl 4k:max-w-6xl 5k:max-w-7xl mx-auto w-full px-4 pt-4 pb-2">
+            <div className="max-w-4xl 4k:max-w-6xl 5k:max-w-7xl mx-auto w-full px-4 pt-4 pb-2 flex-1">
+                <div className="mb-4">
+                    <PreviousMonthMagazineBanner variant="quiz" selectedDate={date} />
+                </div>
 
                 <div className="flex items-center justify-between gap-4 mb-4">
                     {/* Date Picker Button-style */}
@@ -440,6 +445,7 @@ function DailyQuizInner() {
                     </div>
                 ) : null}
             </div>
+            <Footer minimal />
         </div>
     );
 }

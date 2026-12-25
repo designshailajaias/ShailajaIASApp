@@ -12,6 +12,7 @@ interface MobileMenuDrawerProps {
 
 const ACCOUNT_ROWS = [
     { href: '/profile', label: 'My profile', iconKey: 'my-profile' },
+    { href: '/mentorship', label: 'Premium & Mentorship plans', iconKey: 'mentorship' },
     { href: '/profile?tab=doubts', label: 'My doubts', iconKey: 'my-doubts' },
     { href: '/mentorship/dashboard?tab=uploads', label: 'My uploads', iconKey: 'my-uploads' },
     { href: '/profile?tab=bookmarks', label: 'My books & bookmarks', iconKey: 'my-books' },

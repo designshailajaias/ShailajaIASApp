@@ -6,11 +6,15 @@ import Link from 'next/link';
 import DatePicker from '@/components/DatePicker';
 import TagChips from '@/components/TagChips';
 import RichTextRenderer from '@/components/RichTextRenderer';
+import CaSubNav from '@/components/ca/CaSubNav';
+import PreviousMonthMagazineBanner from '@/components/ca/PreviousMonthMagazineBanner';
+import Footer from '@/components/Footer';
 import { getArticlesByDate, getAdjacentDates, formatDate, type Article } from '@/lib/api';
 import { useRef } from 'react';
 
 function DailyPrelimsInner() {
     const searchParams = useSearchParams();
+    const initialArticleId = searchParams.get('article');
     const [selectedDate, setSelectedDate] = useState(() => {
         const paramDate = searchParams.get('date');
         if (paramDate) return paramDate;
@@ -19,15 +23,20 @@ function DailyPrelimsInner() {
     const [articles, setArticles] = useState<Article[]>([]);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
+    const [copiedShare, setCopiedShare] = useState(false);
     const [adjacentDates, setAdjacentDates] = useState<{ previous: string | null; next: string | null }>({ previous: null, next: null });
     const pendingIndex = useRef<number | null>(null);
+    const initialArticleRef = useRef<string | null>(initialArticleId);
 
-    // Update URL when date changes
+    // Update URL when date or current article changes
     useEffect(() => {
         const url = new URL(window.location.href);
         url.searchParams.set('date', selectedDate);
+        if (articles[currentIndex]?._id) {
+            url.searchParams.set('article', articles[currentIndex]._id);
+        }
         window.history.replaceState(null, '', url.toString());
-    }, [selectedDate]);
+    }, [selectedDate, articles, currentIndex]);
 
     useEffect(() => {
         const fetchAll = async () => {
@@ -43,6 +52,10 @@ function DailyPrelimsInner() {
                 if (pendingIndex.current !== null) {
                     setCurrentIndex(pendingIndex.current === -1 ? articlesData.length - 1 : pendingIndex.current);
                     pendingIndex.current = null;
+                } else if (initialArticleRef.current) {
+                    const matchIdx = articlesData.findIndex((a: Article) => a._id === initialArticleRef.current);
+                    setCurrentIndex(matchIdx >= 0 ? matchIdx : 0);
+                    initialArticleRef.current = null;
                 } else {
                     setCurrentIndex(0);
                 }
@@ -80,20 +93,66 @@ function DailyPrelimsInner() {
         }
     };
 
+    const handleShare = async () => {
+        if (!currentArticle) return;
+        const shareUrl = `${window.location.origin}/daily-prelims?date=${encodeURIComponent(selectedDate)}&article=${encodeURIComponent(currentArticle._id)}`;
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: `${currentArticle.title} | Shailaja IAS`,
+                    url: shareUrl,
+                });
+                return;
+            } catch {
+                // Fall back to clipboard copy on cancel/unsupported
+            }
+        }
+        try {
+            await navigator.clipboard.writeText(shareUrl);
+            setCopiedShare(true);
+            setTimeout(() => setCopiedShare(false), 2000);
+        } catch {
+            // ignore
+        }
+    };
+
     return (
-        <div className="ca-page pt-2">
+        <div className="ca-page min-h-screen flex flex-col">
+            <CaSubNav active="daily" dailySub="prelims" prelimsCount={articles.length || undefined} />
             {/* DatePicker & Counter */}
             <div className="ca-header-inner">
+                <div className="mb-3">
+                    <PreviousMonthMagazineBanner variant="prelims" selectedDate={selectedDate} />
+                </div>
                 <div className="ca-header-row">
                     <DatePicker 
                         selectedDate={new Date(selectedDate)} 
                         onDateChange={(date) => setSelectedDate(date.toISOString().split('T')[0])} 
                     />
-                    {articles.length > 0 && (
-                        <span className="ca-counter">
-                            {currentIndex + 1} / {articles.length}
-                        </span>
-                    )}
+                    <div className="flex items-center gap-2 ml-auto">
+                        {currentArticle && (
+                            <button
+                                type="button"
+                                onClick={handleShare}
+                                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#FAFAF8] text-[#1E3A5F] text-[13px] font-semibold cursor-pointer"
+                                aria-label="Share this Prelims article"
+                            >
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <circle cx="18" cy="5" r="3" />
+                                    <circle cx="6" cy="12" r="3" />
+                                    <circle cx="18" cy="19" r="3" />
+                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                                </svg>
+                                <span>{copiedShare ? 'Link copied' : 'Share'}</span>
+                            </button>
+                        )}
+                        {articles.length > 0 && (
+                            <span className="ca-counter">
+                                {currentIndex + 1} / {articles.length}
+                            </span>
+                        )}
+                    </div>
                 </div>
             </div>
 
@@ -220,6 +279,7 @@ function DailyPrelimsInner() {
                     </div>
                 ) : null}
             </main>
+            <Footer minimal />
         </div>
     );
 }

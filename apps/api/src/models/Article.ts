@@ -26,8 +26,10 @@ export interface IArticle extends Document {
     context?: string; // Context section (HTML)
     questions?: IMainsQuestion[]; // Up to 6 Q&A pairs
     practice?: string; // Practice section (HTML)
+    practiceModelAnswer?: string; // Practice question model answer (HTML)
     valueAdditions?: string; // Value additions section (HTML)
     visualSummaryUrl?: string; // Visual summary image URL
+    videoUrl?: string; // Optional Mains explanation / reel video URL
     createdBy: Types.ObjectId;
     createdAt: Date;
     updatedAt: Date;
@@ -86,12 +88,20 @@ const ArticleSchema = new Schema<IArticle>(
             type: String,
             trim: true,
         },
+        practiceModelAnswer: {
+            type: String,
+            trim: true,
+        },
         valueAdditions: {
             type: String,
             trim: true,
         },
         visualSummaryUrl: {
             type: String,
+        },
+        videoUrl: {
+            type: String,
+            trim: true,
         },
         createdBy: {
             type: Schema.Types.ObjectId,

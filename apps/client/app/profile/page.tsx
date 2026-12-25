@@ -1499,8 +1499,31 @@ export default function ProfilePage() {
                     )}
                 </div>
 
-                {/* Feature Cards placeholders */}
+                {/* Feature Cards */}
                 <div className="space-y-3 mb-6">
+                    {/* Premium Plans & Mentorship Card */}
+                    <Link
+                        href="/mentorship"
+                        className="w-full text-left bg-[#FFFBF0] rounded-xl p-4 flex items-center gap-3 border border-[#E9C46A] hover:border-[#D29713] shadow-sm transition-all no-underline group"
+                    >
+                        <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-white border border-[#F1E2BE] group-hover:scale-105 transition-transform">
+                            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z"
+                                    fill="#D29713"
+                                />
+                                <path d="M5 21h14" stroke="#D29713" strokeWidth="2" strokeLinecap="round" />
+                            </svg>
+                        </div>
+                        <div className="flex-1">
+                            <p className="text-sm font-semibold text-[#1E3A5F]">Premium Plans &amp; Mentorship</p>
+                            <p className="text-xs text-[#64748B]">Explore 1-on-1 mentorship, evaluation &amp; structured plans</p>
+                        </div>
+                        <span className="text-xs font-bold text-[#92400E] bg-white border border-[#E9C46A] px-3 py-1 rounded-xl">
+                            Explore
+                        </span>
+                    </Link>
+
                     {/* Test Reports Card */}
                     <button
                         onClick={() => setActiveTab('reports')}

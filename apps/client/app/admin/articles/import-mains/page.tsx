@@ -164,6 +164,7 @@ export default function ImportMainsArticlesPage() {
                 </div>
                 <div className="mt-3 space-y-1 text-xs text-purple-700">
                     <p>• <strong>Date Filter</strong> → Column A is used to filter matching rows for the selected target date.</p>
+                    <p>• <strong>Optional Columns</strong> → Columns I–T handle Q1–A6, U handles Visual Summary Image, and optional Columns <strong>V (Model Answer)</strong> &amp; <strong>W (Video URL)</strong> add Practice Model Answer and Explainer Video links.</p>
                     <p>• <strong>Smart Update</strong> → Matching articles (same title & date) will be updated; non-existing ones created.</p>
                 </div>
             </div>
